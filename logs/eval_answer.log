@@ -1,0 +1,78 @@
+D:\Anaconda\envs\EduRAG_env\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\Lenovo\AppData\Local\Temp\jieba.cache
+Loading model cost 0.450 seconds.
+Prefix dict has been built successfully.
+2026-12-23 08:58:51 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 24696.90it/s]
+2026-12-23 08:58:53 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 20821.58it/s]
+2026-12-23 08:58:55 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 08:58:55 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 08:58:55 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 08:59:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='毒敌大王的精魄有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:05 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 08:59:12 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='毒敌大王的精魄有啥效果呀？' game=wukong version=1.0 sources=1 answer='毒敌大王的精魄使用后可以召唤毒敌大王协助战斗 20 秒，并附加毒属性伤害[2]。'
+[answer] 1/14 q186 OK 16.947s
+2026-12-23 08:59:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的劈棍重击伤害咋算啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:25 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的劈棍重击伤害咋算啊？' game=wukong version=1.0 sources=1 answer='劈棍重击消耗 3 段棍势可以打出「劈棍·断」，伤害倍率为普通轻棍的 6 倍[1]。灵光点中优先点满「棍势」分支，可以让劈'
+[answer] 2/14 q187 OK 13.394s
+2026-12-23 08:59:31 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，孙悟空开大招（立棍）的时候有啥效果和副作用呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:38 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，孙悟空开大招（立棍）的时候有啥效果和副作用呀？' game=wukong version=1.0 sources=1 answer='立棍可以让角色跳到棍子顶端，躲避地面范围攻击，立棍期间免疫地面伤害，但会持续消耗气力，气力耗尽后自动落下[1]。'
+[answer] 3/14 q188 OK 12.975s
+2026-12-23 08:59:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的戳棍技能往前冲大概多远啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:51 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的戳棍技能往前冲大概多远啊？' game=wukong version=1.0 sources=1 answer='戳棍是向前突进约 8 米的攻击[1]。'
+[answer] 4/14 q189 OK 13.009s
+2026-12-23 08:59:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，定身术打首领怪能定住多久啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:04 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，定身术打首领怪能定住多久啊？' game=wukong version=1.0 sources=1 answer='定身术可以定住敌人6秒，对首领的有效时间减半为3秒[1]。'
+[answer] 5/14 q190 OK 12.938s
+2026-12-23 09:00:12 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的身外身法这个技能要耗啥资源啊？能变出几个分身呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:18 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的身外身法这个技能要耗啥资源啊？能变出几个分身呀？' game=wukong version=1.0 sources=1 answer='身外身法消耗所有棍势，制造 3 个分身协助战斗[1]。'
+[answer] 6/14 q191 OK 14.449s
+2026-12-23 09:00:25 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='禁字法这个技能啊，加的是啥伤害？有啥限制不？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:32 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='禁字法这个技能啊，加的是啥伤害？有啥限制不？大佬求问！' game=wukong version=1.0 sources=1 answer='禁字法使用后20秒内无法使用其他法术，但普通攻击和棍法伤害提高40%，专门用于打破黄眉的金身[1]。'
+[answer] 7/14 q192 OK 13.55s
+2026-12-23 09:00:39 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='猴哥变身能持续多久啊？下一次变身要等多久呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:45 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='猴哥变身能持续多久啊？下一次变身要等多久呀？' game=wukong version=1.0 sources=1 answer='变身持续 30 秒，冷却 120 秒[1]。'
+[answer] 8/14 q193 OK 13.157s
+2026-12-23 09:00:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，初始葫芦能喝几口啊？每口回多少血呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:58 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，初始葫芦能喝几口啊？每口回多少血呀？' game=wukong version=1.0 sources=1 answer='初始葫芦可以喝 3 口，每口恢复 35% 最大生命值[1]。'
+[answer] 9/14 q194 OK 13.043s
+2026-12-23 09:01:05 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，大力套四件套有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:11 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，大力套四件套有啥效果呀？' game=wukong version=1.0 sources=1 answer='大力套四件套提供 30% 防御力并让铜头铁臂反击伤害翻倍[1]。'
+[answer] 10/14 q195 OK 12.866s
+2026-12-23 09:01:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，wukong前三章里各有多少个土地庙呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:25 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，wukong前三章里各有多少个土地庙呀？' game=wukong version=1.0 sources=1 answer='第一章黑风山有5个土地庙，第二章黄风岭有7个，第三章小西天有9个[1]。'
+[answer] 11/14 q196 OK 13.613s
+2026-12-23 09:01:31 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑风山那个钟楼隐藏区域咋进去啊大佬？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:38 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='黑风山那个钟楼隐藏区域咋进去啊大佬？' game=wukong version=1.0 sources=1 answer='在黑风山「观音禅院」的土地庙可以通过敲钟三次进入隐藏区域「钟楼」[1]。'
+[answer] 12/14 q197 OK 13.007s
+2026-12-23 09:01:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='九转还魂丹每周常本固定掉几个呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:51 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='九转还魂丹每周常本固定掉几个呀？' game=wukong version=1.0 sources=1 answer='九转还魂丹是复活道具，每周目固定获得 3 个，分别位于黑风山观音禅院宝箱、黄风岭隐藏洞窟和小西天雪山顶[1]。'
+[answer] 13/14 q198 OK 13.502s
+2026-12-23 09:01:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='广智的试炼咋触发啊？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:02:04 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='广智的试炼咋触发啊？大佬求问！' game=wukong version=1.0 sources=1 answer='在广智战斗前先去观音禅院敲钟三次，可以进入隐藏区域获得「避火罩」的升级材料[3]。'
+[answer] 14/14 q199 OK 13.11s
+[answer] {
+  "rag_total": 142,
+  "rag_answered": 135,
+  "rag_answered_rate": 0.9507,
+  "rag_refused": 7,
+  "rag_refusal_rate": 0.0493,
+  "refusal_breakdown": {
+    "引用核验未通过": 6,
+    "模型判断证据不足": 1
+  },
+  "returned_citation_support_rate": 1.0,
+  "returned_source_version_error_rate": 0.0,
+  "verifier_attempted": 141,
+  "verifier_passed_after_gate": 0.9574,
+  "avg_claim_support_ratio_answered": 1.0,
+  "avg_semantic_answered": 0.5957,
+  "unanswerable_total": 20,
+  "unanswerable_refused": 18,
+  "unanswerable_refusal_rate": 0.9,
+  "avg_answer_latency": 15.56,
+  "p95_answer_latency": 18.66
+}

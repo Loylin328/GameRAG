@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b17">
+<title>GameRAG · 游戏攻略知识库</title>
+<style>
+:root{
+  --bg:#060913;
+  --panel:rgba(14,22,42,.74);
+  --panel-solid:#0d162a;
+  --line:rgba(148,163,184,.14);
+  --line-strong:rgba(148,163,184,.26);
+  --ink:#e8eefc;
+  --ink-2:#c6d2e8;
+  --muted:#8493b0;
+  --faint:#5f6d8b;
+  --cyan:#67e8f9;
+  --indigo:#818cf8;
+  --violet:#c084fc;
+  --grad:linear-gradient(135deg,#67e8f9 0%,#818cf8 55%,#c084fc 100%);
+  --grad-soft:linear-gradient(135deg,rgba(103,232,249,.16),rgba(129,140,248,.18),rgba(192,132,252,.16));
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --danger:#fb7185;
+  --mono:"Cascadia Code","JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--bg);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,textarea{font-family:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+::selection{background:rgba(129,140,248,.35)}
+
+/* ---------------- background ---------------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(1200px 800px at 78% -10%, rgba(76,29,149,.32), transparent 60%),
+  radial-gradient(900px 700px at -10% 110%, rgba(8,145,178,.22), transparent 60%),
+  #060913;}
+.bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.bg .b1{width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,rgba(34,211,238,.55),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bg .b2{width:620px;height:620px;right:-180px;top:10%;background:radial-gradient(circle,rgba(129,140,248,.55),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.bg .b3{width:480px;height:480px;left:38%;bottom:-220px;background:radial-gradient(circle,rgba(192,132,252,.4),transparent 65%);animation:drift3 30s ease-in-out infinite alternate}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 20%,transparent 78%)}
+.bg .noise{position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.25'/></svg>");mix-blend-mode:overlay;pointer-events:none}
+@keyframes drift1{to{transform:translate(90px,70px) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-110px,60px) scale(1.06)}}
+@keyframes drift3{to{transform:translate(60px,-70px) scale(1.12)}}
+
+/* ---------------- layout ---------------- */
+.app{
+  height:100dvh;
+  max-width:1580px;
+  margin:0 auto;
+  padding:16px;
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:16px;
+}
+.sidebar{
+  display:flex;flex-direction:column;min-height:0;
+  background:linear-gradient(180deg,rgba(16,26,48,.92),rgba(9,15,30,.9));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 30px 70px -35px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(20px);
+  overflow:hidden;
+  position:relative;
+  z-index:40;
+}
+.sidebar::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.5),rgba(192,132,252,.4),transparent)}
+.brand{display:flex;align-items:center;gap:11px;padding:18px 16px 14px;flex:none}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);color:#05101d;display:grid;place-items:center;flex:none;box-shadow:0 10px 26px -10px rgba(103,232,249,.65)}
+.brand-mark svg{width:24px;height:24px}
+.brand-text h1{font-size:18px;font-weight:800;letter-spacing:.02em;line-height:1.2;background:linear-gradient(90deg,#e0f7ff,#c7d2fe 55%,#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text p{font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+.icon-btn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:.18s;border:1px solid transparent}
+.icon-btn:hover{color:var(--ink);background:rgba(148,163,184,.1);border-color:var(--line)}
+.icon-btn svg{width:18px;height:18px}
+.close-drawer{display:none;margin-left:auto}
+
+.side-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 14px 8px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.25) transparent}
+.side-scroll::-webkit-scrollbar{width:6px}
+.side-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.panel{padding:13px 2px;border-bottom:1px solid rgba(148,163,184,.08)}
+.panel:last-child{border-bottom:none}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:10px}
+.panel-title em{font-style:normal;font-weight:500;letter-spacing:0;color:var(--faint);font-size:10.5px;opacity:.8}
+
+/* game list */
+.game-list{display:flex;flex-direction:column;gap:6px}
+.game-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink-2);text-align:left;transition:.18s}
+.game-item:hover{background:rgba(129,140,248,.08)}
+.game-item.active{background:linear-gradient(135deg,rgba(103,232,249,.13),rgba(139,140,255,.15));border-color:rgba(129,140,248,.38);color:#fff;box-shadow:0 10px 26px -16px rgba(103,232,249,.55)}
+.game-glyph{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#05111d;flex:none}
+.g-genshin{background:linear-gradient(135deg,#67e8f9,#38bdf8)}
+.g-starrail{background:linear-gradient(135deg,#c4b5fd,#f0abfc)}
+.g-wukong{background:linear-gradient(135deg,#fcd34d,#fb923c)}
+.game-info{min-width:0;flex:1}
+.game-name{display:block;font-size:13px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-sub{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.version-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-left:2px}
+.ver-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;font-family:var(--mono);border:1px solid var(--line);background:rgba(15,23,42,.55);color:var(--muted);transition:.18s}
+.ver-pill:hover{border-color:var(--line-strong);color:var(--ink-2)}
+.ver-pill.active{background:var(--grad);color:#05101d;border-color:transparent;box-shadow:0 8px 18px -10px rgba(103,232,249,.7)}
+.ver-pill i{width:5px;height:5px;border-radius:50%;background:#059669;display:inline-block}
+.ver-pill.active i{background:#05101d}
+
+/* sessions */
+.mini-btn{padding:4px 9px;border-radius:8px;font-size:11px;font-weight:650;color:#a5f3fc;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.25);transition:.18s}
+.mini-btn:hover{background:rgba(103,232,249,.18);color:#d9fbff}
+.session-list{display:flex;flex-direction:column;gap:3px;max-height:190px;overflow-y:auto;padding-right:2px}
+.session-list::-webkit-scrollbar{width:5px}
+.session-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.2);border-radius:99px}
+.session-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 9px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.16s;text-align:left}
+.session-item:hover{background:rgba(148,163,184,.07)}
+.session-item.active{background:rgba(129,140,248,.12);border-color:rgba(129,140,248,.28)}
+.session-avatar{width:22px;height:22px;border-radius:7px;background:rgba(148,163,184,.12);display:grid;place-items:center;flex:none;color:var(--muted)}
+.session-avatar svg{width:12px;height:12px}
+.session-item.active .session-avatar{background:rgba(103,232,249,.16);color:#a5f3fc}
+.session-main{min-width:0;flex:1}
+.session-title{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-item.active .session-title{color:#fff}
+.session-time{display:block;font-size:10.5px;color:var(--faint);margin-top:1px;font-family:var(--mono)}
+.session-del{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:var(--faint);opacity:0;transition:.15s}
+.session-item:hover .session-del,.session-item.active .session-del{opacity:1}
+.session-del:hover{color:#fda4af;background:rgba(251,113,133,.12)}
+.session-del svg{width:12px;height:12px}
+
+/* stats */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-tile{padding:10px 11px;border-radius:12px;background:rgba(148,163,184,.055);border:1px solid rgba(148,163,184,.07);display:flex;flex-direction:column;gap:3px}
+.stat-tile b{font-family:var(--mono);font-size:19px;font-weight:700;color:#e0f2fe;line-height:1.1;letter-spacing:-.02em}
+.stat-tile span{font-size:11px;color:var(--muted)}
+.meter-row{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:11px 0 5px}
+.meter-row b{font-family:var(--mono);color:#a5f3fc;font-weight:600}
+.meter{height:5px;border-radius:999px;background:rgba(148,163,184,.12);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.meter.warm i{background:linear-gradient(90deg,#fbbf24,#fb923c)}
+
+/* examples */
+.example-list{display:flex;flex-direction:column;gap:5px}
+.example-btn{display:flex;align-items:flex-start;gap:9px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:rgba(148,163,184,.035);text-align:left;transition:.18s;color:var(--ink-2);font-size:12.3px;line-height:1.45}
+.example-btn:hover{background:rgba(103,232,249,.07);border-color:rgba(103,232,249,.25);transform:translateX(2px)}
+.example-btn .ex-dot{width:5px;height:5px;border-radius:50%;margin-top:6px;flex:none;background:var(--grad)}
+.example-btn .ex-body{flex:1;min-width:0}
+.example-btn .ex-tag{display:block;font-size:10px;color:var(--faint);margin-top:3px;letter-spacing:.05em}
+.example-btn .ex-arrow{flex:none;margin-top:2px;color:var(--faint);opacity:0;transition:.18s}
+.example-btn:hover .ex-arrow{opacity:1;transform:translateX(2px)}
+.example-btn .ex-arrow svg{width:12px;height:12px}
+.side-foot{flex:none;padding:10px 16px 13px;font-size:10.5px;color:var(--faint);letter-spacing:.06em;text-align:center;border-top:1px solid rgba(148,163,184,.08);font-family:var(--mono)}
+
+/* ---------------- main stage ---------------- */
+.stage{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:2px 4px;flex:none;min-height:44px}
+.menu-btn{display:none}
+.topbar-title{min-width:0}
+.topbar-title h2{font-size:16px;font-weight:750;letter-spacing:.01em;line-height:1.25;display:flex;align-items:center;gap:8px}
+.topbar-title p{font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ctx-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(17,27,49,.72);border:1px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.ctx-pill i{width:6px;height:6px;border-radius:50%;background:var(--grad);display:inline-block}
+.ctx-pill b{font-family:var(--mono);font-weight:600;color:#a5f3fc}
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(17,27,49,.72);border:1px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap;transition:.2s}
+.status-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#fbbf24;flex:none}
+.status-pill.ok .status-dot{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.14)}
+.status-pill.ok .status-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(52,211,153,.5);animation:pulse 2.2s ease-out infinite}
+.status-pill.off .status-dot{background:#fb7185;box-shadow:0 0 0 3px rgba(251,113,133,.12)}
+.status-pill.loading .status-dot{background:#fbbf24;animation:blink 1.2s ease infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes blink{50%{opacity:.35}}
+
+.chat-card{
+  position:relative;flex:1;min-height:0;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(13,21,40,.82),rgba(8,13,26,.88));
+  border:1px solid var(--line);
+  border-radius:26px;
+  box-shadow:0 40px 90px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(18px);
+  overflow:hidden;
+}
+.chat-card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent 5%,rgba(103,232,249,.4),rgba(192,132,252,.35) 70%,transparent);pointer-events:none;z-index:2}
+.chat-card::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:radial-gradient(600px 120px at 50% -30px,rgba(103,232,249,.08),transparent);pointer-events:none}
+
+.messages{flex:1;min-height:0;overflow-y:auto;padding:22px 24px 10px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent}
+.messages::-webkit-scrollbar{width:7px}
+.messages::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.messages::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.34)}
+
+/* welcome */
+.welcome{margin:auto;max-width:780px;width:100%;padding:18px 8px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px;animation:rise .45s ease both}
+.emblem{position:relative;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(103,232,249,.18),rgba(139,140,255,.18));border:1px solid rgba(103,232,249,.32);color:#d7f7ff;box-shadow:0 20px 50px -20px rgba(103,232,249,.55), inset 0 1px 0 rgba(255,255,255,.15)}
+.emblem::before{content:"";position:absolute;inset:-18px;border-radius:32px;border:1px solid rgba(129,140,248,.18);transform:rotate(12deg);z-index:-1}
+.emblem svg{width:40px;height:40px}
+.welcome h2{font-size:26px;font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#f0f9ff,#c7d2fe 60%,#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{max-width:600px;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.feat-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.feat-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;color:var(--ink-2);background:rgba(17,27,49,.66);border:1px solid var(--line)}
+.feat-chip i{width:5px;height:5px;border-radius:50%;background:var(--grad);display:inline-block}
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:700px;margin-top:4px}
+.prompt-card{display:flex;flex-direction:column;gap:8px;padding:13px 14px;border-radius:15px;border:1px solid rgba(148,163,184,.13);background:linear-gradient(160deg,rgba(20,31,56,.72),rgba(13,21,40,.66));text-align:left;transition:.2s;color:var(--ink)}
+.prompt-card:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.4);box-shadow:0 22px 45px -25px rgba(103,232,249,.55);background:linear-gradient(160deg,rgba(24,38,68,.86),rgba(15,24,46,.78))}
+.prompt-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.prompt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+.prompt-tag{padding:2px 7px;border-radius:6px;font-weight:650;letter-spacing:.02em}
+.tag-faq{background:rgba(52,211,153,.12);color:#6ee7b7;border:1px solid rgba(52,211,153,.24)}
+.tag-faq-soft{background:rgba(103,232,249,.1);color:#7dd3fc;border:1px solid rgba(103,232,249,.22)}
+.tag-rag{background:rgba(129,140,248,.13);color:#a5b4fc;border:1px solid rgba(129,140,248,.28)}
+.prompt-q{font-size:13.5px;line-height:1.5;color:#e6edfb;font-weight:500}
+.prompt-foot{font-size:11px;color:var(--faint);display:flex;align-items:center;gap:5px}
+.prompt-foot svg{width:12px;height:12px}
+
+/* messages */
+.msg{display:flex;gap:11px;width:100%;max-width:920px;margin:0 auto;animation:rise .28s cubic-bezier(.22,1,.36,1) both}
+.msg.user{justify-content:flex-end}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.avatar{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--grad);color:#05101d;box-shadow:0 10px 22px -10px rgba(103,232,249,.6);margin-top:2px}
+.avatar svg{width:20px;height:20px}
+.msg-body{min-width:0;max-width:calc(100% - 46px);display:flex;flex-direction:column;gap:8px}
+.msg.user .bubble{max-width:min(640px,88%);padding:11px 15px;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,#3b6cf6 0%,#6661ee 55%,#9a5cf0 100%);color:#fff;font-size:14px;line-height:1.7;box-shadow:0 16px 36px -18px rgba(99,102,241,.8);white-space:pre-wrap;word-break:break-word}
+.bot-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:20px}
+.bot-name{font-size:12.5px;font-weight:750;letter-spacing:.03em;color:#dbeafe}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:650;letter-spacing:.02em;border:1px solid transparent;white-space:nowrap}
+.b-faq-exact{background:rgba(52,211,153,.12);color:#6ee7b7;border-color:rgba(52,211,153,.28)}
+.b-faq-bm25{background:rgba(103,232,249,.1);color:#7dd3fc;border-color:rgba(103,232,249,.26)}
+.b-rag{background:rgba(129,140,248,.14);color:#a5b4fc;border-color:rgba(129,140,248,.3)}
+.b-chat{background:rgba(148,163,184,.12);color:#cbd5e1;border-color:rgba(148,163,184,.22)}
+.b-refuse{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.3)}
+.b-version{background:rgba(148,163,184,.09);color:#a8b7d3;border-color:rgba(148,163,184,.16);font-family:var(--mono);font-weight:500}
+.b-time{background:transparent;color:var(--faint);border-color:transparent;font-family:var(--mono);font-weight:500;padding-left:2px}
+.b-history{background:rgba(148,163,184,.08);color:var(--faint);border-color:rgba(148,163,184,.14)}
+.msg .bubble{padding:13px 16px;border-radius:6px 18px 18px 18px;background:rgba(17,28,52,.86);border:1px solid rgba(148,163,184,.15);color:var(--ink);font-size:14px;line-height:1.8;word-break:break-word;box-shadow:0 14px 34px -24px rgba(0,0,0,.9);width:fit-content;max-width:100%}
+.msg.bot.refused .bubble{background:linear-gradient(180deg,rgba(251,191,36,.1),rgba(251,146,60,.05));border-color:rgba(251,191,36,.28);color:#fde68a}
+.msg.bot.is-error .bubble{background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.32);color:#fecdd3}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin:0 2px 0 1px;border-radius:5px;background:rgba(103,232,249,.16);border:1px solid rgba(103,232,249,.35);color:#a5f3fc;font-family:var(--mono);font-size:10px;font-weight:700;line-height:1;vertical-align:2px;cursor:pointer;transition:.15s;user-select:none}
+.cite:hover{background:rgba(103,232,249,.3);color:#fff;transform:translateY(-1px)}
+.msg.bot.refused .cite{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.35);color:#fde68a}
+
+/* verification */
+.verify-block{width:100%;max-width:640px;border-radius:13px;border:1px solid rgba(52,211,153,.24);background:rgba(52,211,153,.06);overflow:hidden}
+.verify-block.bad{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.06)}
+.verify-block summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;font-size:12px;color:#a7f3d0;user-select:none}
+.verify-block.bad summary{color:#fcd34d}
+.verify-block summary::-webkit-details-marker{display:none}
+.v-icon{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.v-icon svg{width:14px;height:14px}
+.v-title{font-weight:650;letter-spacing:.01em}
+.v-meta{color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+.v-chev{margin-left:auto;width:14px;height:14px;color:var(--faint);transition:transform .2s}
+.v-chev svg{width:14px;height:14px}
+.verify-block[open] .v-chev{transform:rotate(180deg)}
+.claims{padding:8px 12px 10px;display:flex;flex-direction:column;gap:7px;border-top:1px dashed rgba(148,163,184,.16)}
+.claim{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.claim.no{color:var(--muted)}
+.claim-dot{width:16px;height:16px;border-radius:50%;flex:none;margin-top:2px;display:grid;place-items:center;background:rgba(52,211,153,.18);color:#6ee7b7}
+.claim.no .claim-dot{background:rgba(251,191,36,.18);color:#fcd34d}
+.claim-dot svg{width:9px;height:9px}
+.claim-text{flex:1;min-width:0}
+.claim-metrics{font-size:10.5px;color:var(--faint);font-family:var(--mono);margin-top:2px;display:flex;flex-wrap:wrap;gap:7px}
+.claim-metrics b{font-weight:600;color:#93c5fd}
+.refusal-note{display:inline-flex;align-items:flex-start;gap:7px;max-width:600px;padding:8px 11px;border-radius:11px;font-size:12px;line-height:1.55;color:#fde68a;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2)}
+.refusal-note svg{width:14px;height:14px;flex:none;margin-top:3px;color:#fbbf24}
+
+/* sources */
+.sources-wrap{display:flex;flex-direction:column;gap:7px;width:100%}
+.sources-title{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.sources-title span{font-family:var(--mono);letter-spacing:0;font-weight:600;color:var(--muted);background:rgba(148,163,184,.1);padding:1px 6px;border-radius:6px}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;max-width:720px}
+.source{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:13px;border:1px solid rgba(148,163,184,.12);background:linear-gradient(160deg,rgba(19,30,54,.75),rgba(12,20,38,.7));transition:.18s;cursor:default;position:relative}
+.source:hover{border-color:rgba(103,232,249,.32);transform:translateY(-1px);background:linear-gradient(160deg,rgba(23,37,66,.86),rgba(14,23,44,.78))}
+.source.flash{border-color:rgba(103,232,249,.85);animation:flash 1.15s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(103,232,249,.55)}100%{box-shadow:0 0 0 12px rgba(103,232,249,0)}}
+.src-idx{flex:none;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:#a5f3fc;background:linear-gradient(135deg,rgba(103,232,249,.18),rgba(139,140,255,.22));border:1px solid rgba(103,232,249,.32)}
+.src-main{flex:1;min-width:0}
+.src-title{font-size:12.8px;font-weight:650;color:#e3ebfa;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.src-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:10.8px;color:var(--muted)}
+.src-tag{padding:1px 6px;border-radius:5px;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.08);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.src-score{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:var(--mono);font-size:10.5px;color:#93c5fd;margin-left:2px}
+.score-bar{width:42px;height:4px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.score-bar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+
+/* typing */
+.typing-bubble{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:12.5px}
+.typing-dots{display:inline-flex;gap:4px;align-items:center}
+.typing-dots i{width:5px;height:5px;border-radius:50%;background:#93c5fd;animation:bounce 1.2s ease-in-out infinite}
+.typing-dots i:nth-child(2){animation-delay:.15s}
+.typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+/* composer */
+.composer-wrap{flex:none;padding:10px 20px 13px;border-top:1px solid rgba(148,163,184,.09);background:linear-gradient(180deg,rgba(8,13,26,.55),rgba(8,13,26,.9));backdrop-filter:blur(10px)}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:7px 7px 7px 16px;border-radius:18px;border:1px solid rgba(148,163,184,.17);background:rgba(17,27,49,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 16px 40px -25px rgba(0,0,0,.9);transition:border-color .18s,box-shadow .18s}
+.composer:focus-within{border-color:rgba(103,232,249,.5);box-shadow:0 0 0 3px rgba(103,232,249,.1),0 16px 40px -25px rgba(0,0,0,.9)}
+.composer textarea{flex:1;min-height:24px;max-height:132px;padding:7px 0;border:none;outline:none;resize:none;background:transparent;color:var(--ink);font-size:14px;line-height:1.6;scrollbar-width:thin}
+.composer textarea::placeholder{color:var(--faint)}
+.send-btn{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--grad);color:#05101d;transition:.18s;box-shadow:0 12px 26px -12px rgba(103,232,249,.7)}
+.send-btn svg{width:18px;height:18px}
+.send-btn:hover:not(:disabled){transform:translateY(-1px) scale(1.03);filter:brightness(1.06)}
+.send-btn:disabled{opacity:.35;filter:saturate(.4);cursor:not-allowed;box-shadow:none}
+.composer-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 6px 0;font-size:11px;color:var(--faint);flex-wrap:wrap}
+.composer-hint kbd{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:5px;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.14);color:var(--muted);margin:0 1px}
+.composer-hint .ctx-now{display:inline-flex;align-items:center;gap:6px}
+.composer-hint .ctx-now i{width:5px;height:5px;border-radius:50%;background:var(--grad);display:inline-block}
+.composer-hint .ctx-now b{color:var(--ink-2);font-weight:600}
+
+/* scrim / toast */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(2,6,16,.65);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
+.scrim.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:90;padding:9px 15px;border-radius:999px;background:rgba(13,22,42,.95);border:1px solid var(--line-strong);color:var(--ink-2);font-size:12.5px;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:.22s;max-width:min(88vw,520px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:1024px){
+  .app{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(320px,88vw);border-radius:0 22px 22px 0;transform:translateX(-104%);transition:transform .26s cubic-bezier(.22,1,.36,1);z-index:40}
+  .sidebar.open{transform:none;box-shadow:30px 0 80px -20px rgba(0,0,0,.9)}
+  .close-drawer{display:grid}
+  .menu-btn{display:grid}
+  .topbar{padding:2px}
+}
+@media (max-width:680px){
+  .messages{padding:16px 12px 8px;gap:15px}
+  .msg-body{max-width:calc(100% - 40px)}
+  .avatar{width:30px;height:30px;border-radius:10px}
+  .avatar svg{width:17px;height:17px}
+  .welcome{padding:10px 2px 8px;gap:12px}
+  .welcome h2{font-size:21px}
+  .welcome p{font-size:12.5px;line-height:1.75}
+  .prompt-grid{grid-template-columns:1fr;gap:8px}
+  .prompt-card{padding:11px 12px}
+  .composer-wrap{padding:8px 10px 10px}
+  .composer{padding:6px 6px 6px 13px;border-radius:16px}
+  .send-btn{width:38px;height:38px;border-radius:12px}
+  .composer-hint .hint-keys{display:none}
+  .topbar-title h2{font-size:14.5px}
+  .ctx-pill{display:none}
+  .sources-grid{grid-template-columns:1fr}
+  .msg .bubble{font-size:13.5px;padding:11px 13px}
+  .msg.user .bubble{font-size:13.5px}
+}
+@media (max-width:480px){
+  .topbar-title p{display:none}
+  .topbar-title h2{font-size:15px}
+  .status-pill{padding:5px 10px;font-size:11px}
+  .msg.user .bubble{max-width:92%}
+}
+@media (max-height:720px){
+  .welcome{padding-top:8px}
+  .emblem{width:60px;height:60px;border-radius:19px}
+  .emblem svg{width:32px;height:32px}
+  .feat-chips{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid"></div>
+  <div class="noise"></div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="导航与知识库设置">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.4 7.2v9.6L12 21.4 3.6 16.8V7.2L12 2.6Z"/><path d="M8.2 12.4c1.1-2.7 2.4-4.1 3.8-4.1s2.7 1.4 3.8 4.1"/><path d="M8.2 12.4c1.1 2.7 2.4 4.1 3.8 4.1s2.7-1.4 3.8-4.1"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>GameRAG</h1>
+        <p>游戏攻略知识库 · 版本化客服</p>
+      </div>
+      <button class="icon-btn close-drawer" id="close-drawer" aria-label="关闭侧栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="side-scroll">
+      <section class="panel">
+        <div class="panel-title">游戏与版本 <em>按版本隔离知识</em></div>
+        <div class="game-list" id="game-list"></div>
+        <div class="version-row" id="version-row"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">会话 <button class="mini-btn" id="new-session-btn" type="button">+ 新对话</button></div>
+        <div class="session-list" id="session-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">运行概览</div>
+        <div class="stat-grid">
+          <div class="stat-tile"><b id="stat-chunks">–</b><span>攻略子块</span></div>
+          <div class="stat-tile"><b id="stat-faq">–</b><span>常见问题</span></div>
+          <div class="stat-tile"><b id="stat-total">–</b><span>累计问答</span></div>
+          <div class="stat-tile"><b id="stat-rag">–</b><span>RAG 生成</span></div>
+        </div>
+        <div class="meter-row"><span>FAQ 直达率</span><b id="stat-hit-text">–</b></div>
+        <div class="meter"><i id="stat-hit-bar"></i></div>
+        <div class="meter-row"><span>拒答率</span><b id="stat-refuse-text">–</b></div>
+        <div class="meter warm"><i id="stat-refuse-bar"></i></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">试试这样问</div>
+        <div class="example-list" id="example-list"></div>
+      </section>
+    </div>
+    <div class="side-foot">BGE-M3 · BM25 · RRF · RERANKER</div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="stage">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开侧栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h2>攻略问答</h2>
+        <p>回答逐句核验，并标注来源文档与版本；证据不足则拒答</p>
+      </div>
+      <div class="topbar-right">
+        <div class="ctx-pill" id="ctx-pill"><i></i><span>当前知识域</span><b id="ctx-pill-text">–</b></div>
+        <div class="status-pill loading" id="status-pill" role="status">
+          <span class="status-dot"></span><span id="status-text">连接服务中…</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="chat-card" aria-label="问答对话">
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="user-input" rows="1" placeholder="输入你的攻略问题…" autocomplete="off" spellcheck="false"></textarea>
+          <button class="send-btn" id="send-btn" type="button" aria-label="发送问题" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12 20 4.5l-4.2 15.5-4.3-6.2L4.5 12Z"/><path d="M11.5 13.8 20 4.5"/></svg>
+          </button>
+        </div>
+        <div class="composer-hint">
+          <span class="hint-keys"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+          <span class="ctx-now"><i></i>当前知识域：<b id="ctx-hint-text">–</b></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================== 配置与静态数据 ============================== */
+const GAME_META = {
+  genshin:  { name: "原神",           short: "原神",       glyph: "原", cls: "g-genshin" },
+  starrail: { name: "崩坏：星穹铁道",  short: "星穹铁道",   glyph: "星", cls: "g-starrail" },
+  wukong:   { name: "黑神话：悟空",    short: "黑神话悟空", glyph: "悟", cls: "g-wukong" }
+};
+const FALLBACK_GAMES = [
+  { game_id: "genshin",  name: "原神",          versions: ["4.8", "5.0"], latest: "5.0" },
+  { game_id: "starrail", name: "崩坏：星穹铁道", versions: ["1.6", "2.0"], latest: "2.0" },
+  { game_id: "wukong",   name: "黑神话：悟空",   versions: ["1.0"],        latest: "1.0" }
+];
+const WELCOME_PROMPTS = [
+  { game: "genshin",  version: "5.0", query: "玛拉妮带什么圣遗物？",             tag: "FAQ 精确匹配", tagCls: "tag-faq",      foot: "Redis 精确命中 · 毫秒级返回" },
+  { game: "starrail", version: "2.0", query: "黑天鹅需要堆多少效果命中？",       tag: "FAQ 模糊匹配", tagCls: "tag-faq-soft", foot: "BM25 模糊匹配 · 置信度过滤" },
+  { game: "genshin",  version: "5.0", query: "玛拉妮毕业面板要求是多少？",       tag: "RAG · 逐句核验", tagCls: "tag-rag",     foot: "混合检索 + 重排 + 引用核验" },
+  { game: "wukong",   version: "1.0", query: "黄眉金身阶段应该用什么法术？",     tag: "RAG · 逐句核验", tagCls: "tag-rag",     foot: "子块命中回溯父块 · 输出引用" }
+];
+const SIDEBAR_EXAMPLES = [
+  { game: "genshin",  version: "5.0", query: "玛拉妮毕业面板要求是多少？",       tag: "RAG · 原神 5.0" },
+  { game: "starrail", version: "2.0", query: "黑天鹅需要堆多少效果命中？",       tag: "FAQ · 星铁 2.0" },
+  { game: "wukong",   version: "1.0", query: "黄眉金身阶段应该用什么法术？",     tag: "RAG · 黑神话 1.0" },
+  { game: "genshin",  version: "4.8", query: "艾梅莉埃的专武和四星替代分别是什么？", tag: "RAG · 原神 4.8" },
+  { game: "genshin",  version: "5.0", query: "原神6.0版本什么时候更新？",        tag: "应拒答 · 无依据" }
+];
+const MATCH_BADGE = {
+  faq_exact:  { label: "FAQ 精确匹配", cls: "b-faq-exact" },
+  faq_bm25:   { label: "FAQ 模糊匹配", cls: "b-faq-bm25" },
+  rag:        { label: "RAG 检索生成", cls: "b-rag" },
+  chat:       { label: "对话",         cls: "b-chat" },
+  error:      { label: "连接异常",     cls: "b-refuse" }
+};
+const LS_SESSIONS = "gamerag.sessions.v2";
+
+const ICON = {
+  logo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.4 7.2v9.6L12 21.4 3.6 16.8V7.2L12 2.6Z"/><path d="M8.2 12.4c1.1-2.7 2.4-4.1 3.8-4.1s2.7 1.4 3.8 4.1"/><path d="M8.2 12.4c1.1 2.7 2.4 4.1 3.8 4.1s2.7-1.4 3.8-4.1"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3L12 4Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5c0 4-3.6 7-8 7-1 0-2-.15-2.9-.43L5 19.5l1.2-3.3C4.8 14.9 4 13.3 4 11.5c0-4 3.6-7 8-7s8 3 8 7Z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7.5 7l.8 12h7.4l.8-12"/></svg>'
+};
+
+/* ============================== 全局状态 ============================== */
+const state = {
+  games: FALLBACK_GAMES.slice(),
+  selectedGame: null,
+  selectedVersion: null,
+  sessions: [],          // { id, title, updatedAt }
+  activeSessionId: null,
+  messages: {},          // sessionId -> [message]
+  historyLoaded: new Set(),
+  stats: null,
+  health: { ok: false, status: "loading" },
+  sending: false
+};
+
+/* ============================== DOM 引用 ============================== */
+const $ = id => document.getElementById(id);
+const els = {
+  sidebar: $("sidebar"), scrim: $("scrim"),
+  menuBtn: $("menu-btn"), closeDrawer: $("close-drawer"),
+  gameList: $("game-list"), versionRow: $("version-row"),
+  sessionList: $("session-list"), newSessionBtn: $("new-session-btn"),
+  statChunks: $("stat-chunks"), statFaq: $("stat-faq"), statTotal: $("stat-total"), statRag: $("stat-rag"),
+  statHitText: $("stat-hit-text"), statHitBar: $("stat-hit-bar"),
+  statRefuseText: $("stat-refuse-text"), statRefuseBar: $("stat-refuse-bar"),
+  exampleList: $("example-list"),
+  messages: $("messages"), input: $("user-input"), sendBtn: $("send-btn"),
+  statusPill: $("status-pill"), statusText: $("status-text"),
+  ctxPillText: $("ctx-pill-text"), ctxHintText: $("ctx-hint-text"),
+  toast: $("toast")
+};
+
+/* ============================== 工具函数 ============================== */
+function escapeHtml(text){
+  return String(text == null ? "" : text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function renderRich(text){
+  return escapeHtml(text).replace(/\[(\d+)\]/g, (m, n) => `<sup class="cite" data-cite="${n}" role="button" tabindex="0">[${n}]</sup>`);
+}
+function gameMeta(gameId){
+  const g = state.games.find(x => x.game_id === gameId);
+  const meta = GAME_META[gameId] || { name: g ? g.name : gameId, short: g ? g.name : gameId, glyph: (gameId || "?").slice(0, 1), cls: "g-genshin" };
+  return { ...meta, name: (g && g.name) || meta.name };
+}
+function toast(message){
+  els.toast.textContent = message;
+  els.toast.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => els.toast.classList.remove("show"), 2600);
+}
+function fetchWithTimeout(url, options, timeoutMs){
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs || 15000);
+  return fetch(url, { ...(options || {}), signal: controller.signal })
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .finally(() => clearTimeout(timer));
+}
+function uid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+function formatClock(ts){
+  if (!ts) return "";
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  const today = new Date();
+  const sameDay = d.toDateString() === today.toDateString();
+  return sameDay ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function sessionMessages(id){
+  if (!state.messages[id]) state.messages[id] = [];
+  return state.messages[id];
+}
+function truncate(text, n){
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n) + "…" : t;
+}
+function formatDuration(t){
+  const n = Number(t);
+  if (!isFinite(n)) return "";
+  if (n < 1) return Math.max(0, Math.round(n * 1000)) + "ms";
+  return n.toFixed(1) + "s";
+}
+
+/* ============================== 本地会话持久化 ============================== */
+function loadStoredSessions(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SESSIONS) || "null");
+    if (!raw) return;
+    if (Array.isArray(raw.sessions)) {
+      state.sessions = raw.sessions.filter(s => s && s.id).map(s => ({ id: s.id, title: s.title || "新对话", updatedAt: s.updatedAt || Date.now() }));
+    }
+    if (raw.active && state.sessions.some(s => s.id === raw.active)) state.activeSessionId = raw.active;
+  } catch (e) { /* ignore */ }
+}
+function saveSessions(){
+  try {
+    localStorage.setItem(LS_SESSIONS, JSON.stringify({
+      sessions: state.sessions.map(s => ({ id: s.id, title: s.title, updatedAt: s.updatedAt })),
+      active: state.activeSessionId
+    }));
+  } catch (e) { /* ignore */ }
+}
+
+/* ============================== 侧栏：游戏 / 版本 ============================== */
+function ensureSelection(){
+  if (!state.games.length) { state.games = FALLBACK_GAMES.slice(); }
+  if (!state.games.some(g => g.game_id === state.selectedGame)) {
+    state.selectedGame = state.games[0].game_id;
+    state.selectedVersion = state.games[0].latest || state.games[0].versions.slice(-1)[0];
+  }
+  const g = state.games.find(x => x.game_id === state.selectedGame);
+  if (g && !g.versions.includes(state.selectedVersion)) {
+    state.selectedVersion = g.latest || g.versions.slice(-1)[0];
+  }
+}
+function renderGames(){
+  els.gameList.innerHTML = "";
+  state.games.forEach(g => {
+    const meta = gameMeta(g.game_id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "game-item" + (g.game_id === state.selectedGame ? " active" : "");
+    btn.innerHTML = `<span class="game-glyph ${meta.cls}">${escapeHtml(meta.glyph)}</span>` +
+      `<span class="game-info"><span class="game-name">${escapeHtml(meta.name)}</span>` +
+      `<span class="game-sub">${escapeHtml(g.game_id)} · ${g.versions.length} 个版本</span></span>`;
+    btn.addEventListener("click", () => selectGame(g.game_id));
+    els.gameList.appendChild(btn);
+  });
+}
+function renderVersionPills(){
+  els.versionRow.innerHTML = "";
+  const g = state.games.find(x => x.game_id === state.selectedGame);
+  if (!g) return;
+  const versions = g.versions.slice().reverse();
+  versions.forEach(v => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ver-pill" + (v === state.selectedVersion ? " active" : "");
+    btn.innerHTML = `${v === g.latest ? "<i></i>" : ""}<span>${escapeHtml(v)}</span>`;
+    btn.title = v === g.latest ? "最新版本" : "版本 " + v;
+    btn.addEventListener("click", () => { state.selectedVersion = v; renderVersionPills(); updateContextText(); });
+    els.versionRow.appendChild(btn);
+  });
+}
+function selectGame(gameId){
+  const g = state.games.find(x => x.game_id === gameId);
+  if (!g) return;
+  state.selectedGame = gameId;
+  if (!g.versions.includes(state.selectedVersion)) state.selectedVersion = g.latest || g.versions.slice(-1)[0];
+  renderGames(); renderVersionPills(); updateContextText();
+}
+function updateContextText(){
+  const meta = gameMeta(state.selectedGame);
+  const text = `${meta.name} · ${state.selectedVersion || "–"}`;
+  if (els.ctxPillText) els.ctxPillText.textContent = text;
+  if (els.ctxHintText) els.ctxHintText.textContent = text;
+}
+
+/* ============================== 侧栏：示例问题 ============================== */
+function askExample(ex){
+  if (state.sending) { toast("正在生成回答，请稍候"); return; }
+  if (state.games.some(g => g.game_id === ex.game)) {
+    state.selectedGame = ex.game;
+    const g = state.games.find(x => x.game_id === ex.game);
+    state.selectedVersion = g.versions.includes(ex.version) ? ex.version : (g.latest || g.versions.slice(-1)[0]);
+    renderGames(); renderVersionPills(); updateContextText();
+  }
+  closeDrawer();
+  els.input.value = ex.query;
+  autoResize();
+  sendMessage();
+}
+function renderExamples(){
+  els.exampleList.innerHTML = "";
+  SIDEBAR_EXAMPLES.forEach(ex => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "example-btn";
+    btn.innerHTML = `<span class="ex-dot"></span><span class="ex-body">${escapeHtml(ex.query)}<span class="ex-tag">${escapeHtml(ex.tag)}</span></span><span class="ex-arrow">${ICON.arrow}</span>`;
+    btn.addEventListener("click", () => askExample(ex));
+    els.exampleList.appendChild(btn);
+  });
+}
+
+/* ============================== 侧栏：会话 ============================== */
+function renderSessions(){
+  els.sessionList.innerHTML = "";
+  if (!state.sessions.length) {
+    const empty = document.createElement("div");
+    empty.style.cssText = "font-size:12px;color:var(--faint);padding:6px 4px";
+    empty.textContent = "暂无会话";
+    els.sessionList.appendChild(empty);
+    return;
+  }
+  state.sessions.forEach(s => {
+    const item = document.createElement("div");
+    item.className = "session-item" + (s.id === state.activeSessionId ? " active" : "");
+    item.setAttribute("role", "button");
+    item.tabIndex = 0;
+    item.innerHTML = `<span class="session-avatar">${ICON.chat}</span>` +
+      `<span class="session-main"><span class="session-title">${escapeHtml(s.title || "新对话")}</span>` +
+      `<span class="session-time">${escapeHtml(formatClock(s.updatedAt))}</span></span>` +
+      `<button class="session-del" type="button" aria-label="删除会话">${ICON.trash}</button>`;
+    item.addEventListener("click", e => {
+      if (e.target.closest(".session-del")) return;
+      switchSession(s.id);
+    });
+    item.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchSession(s.id); }
+    });
+    item.querySelector(".session-del").addEventListener("click", e => deleteSession(s.id, e));
+    els.sessionList.appendChild(item);
+  });
+}
+async function createSession(silent){
+  let id = null;
+  try {
+    const res = await fetchWithTimeout("/api/create_session", { method: "POST" }, 5000);
+    if (res && res.session_id) id = res.session_id;
+  } catch (e) { /* offline fallback */ }
+  if (!id) id = uid();
+  state.sessions.unshift({ id, title: "新对话", updatedAt: Date.now() });
+  state.messages[id] = [];
+  state.activeSessionId = id;
+  saveSessions();
+  renderSessions();
+  renderThread();
+  if (!silent) { closeDrawer(); els.input.focus(); }
+  return id;
+}
+async function switchSession(id){
+  if (state.sending) { toast("正在生成回答，请稍候"); return; }
+  if (!state.messages[id]) state.messages[id] = [];
+  state.activeSessionId = id;
+  saveSessions();
+  renderSessions();
+  closeDrawer();
+  renderThread();
+  if (!state.messages[id].length && state.health.ok && !state.historyLoaded.has(id)) {
+    await loadHistoryInto(id);
+  }
+}
+async function deleteSession(id, ev){
+  if (ev) ev.stopPropagation();
+  if (state.sending && id === state.activeSessionId) { toast("回答生成中，暂不能删除会话"); return; }
+  try { await fetchWithTimeout(`/api/history/${encodeURIComponent(id)}`, { method: "DELETE" }, 5000); } catch (e) { /* ignore */ }
+  state.sessions = state.sessions.filter(s => s.id !== id);
+  delete state.messages[id];
+  state.historyLoaded.delete(id);
+  if (!state.sessions.length) {
+    await createSession(true);
+    return;
+  }
+  if (state.activeSessionId === id) {
+    state.activeSessionId = state.sessions[0].id;
+    saveSessions();
+    renderSessions();
+    renderThread();
+    const sid = state.activeSessionId;
+    if (!state.messages[sid].length && state.health.ok && !state.historyLoaded.has(sid)) loadHistoryInto(sid);
+  } else {
+    saveSessions();
+    renderSessions();
+  }
+}
+async function loadHistoryInto(id){
+  if (state.historyLoaded.has(id)) return;
+  state.historyLoaded.add(id);
+  try {
+    const res = await fetchWithTimeout(`/api/history/${encodeURIComponent(id)}`, {}, 12000);
+    const hist = (res && res.history) || [];
+    if (!hist.length) return;
+    const msgs = [];
+    hist.forEach(h => {
+      msgs.push({ role: "user", answer: h.question, ts: null });
+      msgs.push({
+        role: "bot", answer: h.answer, match_type: h.match_type || "rag",
+        refused: !!h.refused, refusal_reason: null, sources: [], verification: null,
+        game_id: h.game_id, version: h.version, processing_time: null,
+        restored: true, ts: null
+      });
+    });
+    state.messages[id] = msgs;
+    if (id === state.activeSessionId) renderThread();
+  } catch (e) { /* ignore history load failure */ }
+}
+
+/* ============================== 侧栏：运行概览 ============================== */
+function renderStats(){
+  const s = state.stats;
+  if (!s) return;
+  els.statChunks.textContent = s.chunks != null ? s.chunks : "–";
+  els.statFaq.textContent = s.faq_count != null ? s.faq_count : "–";
+  els.statTotal.textContent = s.total != null ? s.total : "–";
+  els.statRag.textContent = s.rag != null ? s.rag : "–";
+  const hit = s.total ? Math.max(0, Math.min(100, Math.round((s.faq_hit_rate || 0) * 100))) : null;
+  const refusal = s.total ? Math.max(0, Math.min(100, Math.round((s.refusal_rate || 0) * 100))) : null;
+  els.statHitText.textContent = hit == null ? "–" : hit + "%";
+  els.statHitBar.style.width = (hit == null ? 0 : Math.max(3, hit)) + "%";
+  els.statRefuseText.textContent = refusal == null ? "–" : refusal + "%";
+  els.statRefuseBar.style.width = (refusal == null ? 0 : Math.max(refusal ? 3 : 0, refusal)) + "%";
+}
+async function loadStats(){
+  if (!state.health.ok) return;
+  try {
+    const s = await fetchWithTimeout("/api/stats", {}, 15000);
+    state.stats = s;
+    renderStats();
+  } catch (e) { /* ignore */ }
+}
+
+/* ============================== 健康检查 ============================== */
+function setStatus(mode, text){
+  els.statusPill.classList.remove("ok", "off", "loading");
+  els.statusPill.classList.add(mode);
+  els.statusText.textContent = text;
+}
+function updateComposerState(){
+  const disabled = state.sending || !state.health.ok;
+  els.sendBtn.disabled = disabled;
+  els.input.disabled = !state.health.ok;
+  if (!state.health.ok) {
+    els.input.placeholder = state.health.status === "loading" ? "服务初始化中，正在加载检索模型…" : "服务未连接，请确认后端已启动…";
+  } else {
+    els.input.placeholder = state.sending ? "正在生成回答…" : "输入你的攻略问题…";
+  }
+}
+async function checkHealth(){
+  let delay = 4000;
+  try {
+    const r = await fetchWithTimeout("/health", {}, 90000);
+    if (r && r.status === "healthy") {
+      const wasOk = state.health.ok;
+      state.health = { ok: true, chunks: r.chunks, faq: r.faq_count };
+      setStatus("ok", `在线 · ${r.chunks != null ? r.chunks : "–"} 知识块`);
+      delay = 20000;
+      if (!wasOk) onHealthReady();
+    } else {
+      state.health = { ok: false, status: "loading" };
+      setStatus("loading", "服务启动中…");
+    }
+  } catch (e) {
+    state.health = { ok: false, status: "offline" };
+    setStatus("off", "服务离线");
+  }
+  updateComposerState();
+  clearTimeout(checkHealth._t);
+  checkHealth._t = setTimeout(checkHealth, delay);
+}
+function onHealthReady(){
+  updateComposerState();
+  loadStats();
+  const sid = state.activeSessionId;
+  if (sid && !sessionMessages(sid).length && !state.historyLoaded.has(sid)) loadHistoryInto(sid);
+}
+
+/* ============================== 消息渲染 ============================== */
+function buildAvatar(){
+  const div = document.createElement("div");
+  div.className = "avatar";
+  div.setAttribute("aria-hidden", "true");
+  div.innerHTML = ICON.logo;
+  return div;
+}
+function buildUserNode(m){
+  const row = document.createElement("div");
+  row.className = "msg user";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = m.answer || "";
+  row.appendChild(bubble);
+  return row;
+}
+function buildVerification(m){
+  const v = m.verification;
+  if (!v) return null;
+  const passed = !!v.passed;
+  const details = document.createElement("details");
+  details.className = "verify-block " + (passed ? "ok" : "bad");
+  const total = v.total_claims != null ? v.total_claims : (v.claims ? v.claims.length : 0);
+  const supported = v.supported_claims != null ? v.supported_claims : 0;
+  const ratio = Math.round((Number(v.support_ratio) || 0) * 100);
+  const semantics = Number(v.avg_semantic || 0).toFixed(2);
+  const summary = document.createElement("summary");
+  summary.innerHTML = `<span class="v-icon">${passed ? ICON.shield : ICON.warn}</span>` +
+    `<span class="v-title">${passed ? "引用核验通过" : "引用核验未通过"}</span>` +
+    `<span class="v-meta">${supported}/${total} 句 · 支持率 ${ratio}% · 平均语义 ${semantics}</span>` +
+    `<span class="v-chev">${ICON.chev}</span>`;
+  details.appendChild(summary);
+  const claims = document.createElement("div");
+  claims.className = "claims";
+  (v.claims || []).forEach(c => {
+    const ok = !!c.supported;
+    const row = document.createElement("div");
+    row.className = "claim" + (ok ? "" : " no");
+    const dot = document.createElement("span");
+    dot.className = "claim-dot";
+    dot.innerHTML = ok ? ICON.check : ICON.cross;
+    const body = document.createElement("div");
+    body.className = "claim-text";
+    const text = document.createElement("div");
+    text.textContent = c.claim || "";
+    const meta = document.createElement("div");
+    meta.className = "claim-metrics";
+    const parts = [];
+    parts.push(`语义 <b>${Number(c.semantic || 0).toFixed(2)}</b>`);
+    parts.push(`关键信息 <b>${Number(c.key_info_ratio || 0).toFixed(2)}</b>`);
+    if (ok && c.source_index) parts.push(`引用 <b>[${c.source_index}]</b>`);
+    if (!ok && c.reason) parts.push(`原因：${escapeHtml(c.reason)}`);
+    meta.innerHTML = parts.join(" · ");
+    body.appendChild(text);
+    body.appendChild(meta);
+    row.appendChild(dot);
+    row.appendChild(body);
+    claims.appendChild(row);
+  });
+  details.appendChild(claims);
+  return details;
+}
+function buildSources(m){
+  const list = m.sources || [];
+  if (!list.length) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "sources-wrap";
+  const title = document.createElement("div");
+  title.className = "sources-title";
+  title.innerHTML = `引用来源 <span>${list.length}</span>`;
+  wrap.appendChild(title);
+  const grid = document.createElement("div");
+  grid.className = "sources-grid";
+  list.forEach(s => {
+    const isFaq = s.type === "faq";
+    const card = document.createElement("div");
+    card.className = "source";
+    card.dataset.index = s.index != null ? s.index : "";
+    card.tabIndex = 0;
+
+    const idx = document.createElement("span");
+    idx.className = "src-idx";
+    idx.textContent = `[${s.index != null ? s.index : "?"}]`;
+
+    const main = document.createElement("div");
+    main.className = "src-main";
+    const titleEl = document.createElement("div");
+    titleEl.className = "src-title";
+    titleEl.textContent = s.doc_title || (isFaq ? "常见问题" : "未命名来源");
+    const meta = document.createElement("div");
+    meta.className = "src-meta";
+    const tags = [];
+    if (isFaq) tags.push("FAQ");
+    if (s.version) tags.push("版本 " + s.version);
+    if (!isFaq && s.section) tags.push(s.section);
+    if (s.category) tags.push(s.category);
+    if (isFaq && s.source && s.source !== "常见问题") tags.push(s.source);
+    tags.forEach(t => {
+      const span = document.createElement("span");
+      span.className = "src-tag";
+      span.textContent = t;
+      meta.appendChild(span);
+    });
+    main.appendChild(titleEl);
+    main.appendChild(meta);
+
+    const scoreWrap = document.createElement("div");
+    scoreWrap.className = "src-score";
+    const scoreVal = Number(s.score);
+    const hasScore = isFinite(scoreVal) && scoreVal >= 0;
+    if (hasScore) {
+      const scoreText = document.createElement("span");
+      scoreText.textContent = isFaq
+        ? `置信 ${Math.round(Math.max(0, Math.min(1, scoreVal)) * 100)}%`
+        : `相关度 ${scoreVal.toFixed(2)}`;
+      scoreWrap.appendChild(scoreText);
+      if (!isFaq) {
+        const bar = document.createElement("span");
+        bar.className = "score-bar";
+        const fill = document.createElement("i");
+        fill.style.width = Math.max(4, Math.min(100, Math.round(scoreVal * 100))) + "%";
+        bar.appendChild(fill);
+        scoreWrap.appendChild(bar);
+      }
+    }
+
+    card.appendChild(idx);
+    card.appendChild(main);
+    card.appendChild(scoreWrap);
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        card.classList.remove("flash");
+        void card.offsetWidth;
+        card.classList.add("flash");
+      }
+    });
+    grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+  return wrap;
+}
+function buildBotNode(m){
+  const row = document.createElement("div");
+  row.className = "msg bot" + (m.refused ? " refused" : "") + (m.match_type === "error" ? " is-error" : "");
+  row.appendChild(buildAvatar());
+
+  const body = document.createElement("div");
+  body.className = "msg-body";
+
+  const head = document.createElement("div");
+  head.className = "bot-head";
+  const name = document.createElement("span");
+  name.className = "bot-name";
+  name.textContent = "GameRAG";
+  head.appendChild(name);
+
+  const badge = MATCH_BADGE[m.match_type] || MATCH_BADGE.rag;
+  const badgeEl = document.createElement("span");
+  badgeEl.className = "badge " + badge.cls;
+  badgeEl.textContent = badge.label;
+  head.appendChild(badgeEl);
+
+  if (m.refused && m.match_type !== "error") {
+    const rb = document.createElement("span");
+    rb.className = "badge b-refuse";
+    rb.textContent = "证据不足 · 拒答";
+    head.appendChild(rb);
+  }
+  if (m.game_id && m.version) {
+    const vb = document.createElement("span");
+    vb.className = "badge b-version";
+    const meta = gameMeta(m.game_id);
+    vb.textContent = `${meta.short || meta.name} · ${m.version}`;
+    head.appendChild(vb);
+  }
+  if (m.processing_time != null) {
+    const tb = document.createElement("span");
+    tb.className = "badge b-time";
+    tb.textContent = formatDuration(m.processing_time);
+    if (tb.textContent) head.appendChild(tb);
+  }
+  if (m.restored) {
+    const hb = document.createElement("span");
+    hb.className = "badge b-history";
+    hb.textContent = "历史记录";
+    head.appendChild(hb);
+  }
+  body.appendChild(head);
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = renderRich(m.answer || "");
+  body.appendChild(bubble);
+
+  const verification = buildVerification(m);
+  if (verification) body.appendChild(verification);
+
+  if (m.refusal_reason && m.refused && !m.verification) {
+    const note = document.createElement("div");
+    note.className = "refusal-note";
+    note.innerHTML = `${ICON.warn}<span>拒答原因：${escapeHtml(m.refusal_reason)}</span>`;
+    body.appendChild(note);
+  }
+
+  const sources = buildSources(m);
+  if (sources) body.appendChild(sources);
+
+  row.appendChild(body);
+  return row;
+}
+function buildTypingNode(){
+  const row = document.createElement("div");
+  row.className = "msg bot";
+  row.appendChild(buildAvatar());
+  const body = document.createElement("div");
+  body.className = "msg-body";
+  const head = document.createElement("div");
+  head.className = "bot-head";
+  head.innerHTML = `<span class="bot-name">GameRAG</span><span class="badge b-rag">检索与核验中</span>`;
+  const bubble = document.createElement("div");
+  bubble.className = "bubble typing-bubble";
+  bubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span><span>正在检索攻略、重排并核验引用…</span>`;
+  body.appendChild(head);
+  body.appendChild(bubble);
+  row.appendChild(body);
+  return row;
+}
+function buildStreamNode(gameId, version){
+  const row = document.createElement("div");
+  row.className = "msg bot";
+  row.appendChild(buildAvatar());
+  const body = document.createElement("div");
+  body.className = "msg-body";
+  const head = document.createElement("div");
+  head.className = "bot-head";
+  const meta = gameMeta(gameId);
+  head.innerHTML = `<span class="bot-name">GameRAG</span><span class="badge b-rag">生成中</span>` +
+    `<span class="badge b-version">${escapeHtml(meta.short || meta.name)} · ${escapeHtml(version || "")}</span>`;
+  const bubble = document.createElement("div");
+  bubble.className = "bubble typing-bubble";
+  bubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span><span>正在生成回答…</span>`;
+  body.appendChild(head);
+  body.appendChild(bubble);
+  row.appendChild(body);
+  return row;
+}
+function buildWelcomeNode(){
+  const wrap = document.createElement("div");
+  wrap.className = "welcome";
+  wrap.innerHTML =
+    `<div class="emblem" aria-hidden="true">${ICON.logo}</div>` +
+    `<h2>问点什么攻略？</h2>` +
+    `<p>在左侧选择游戏与版本后提问。回答只依据该版本的攻略片段生成，逐句核验后才输出并标注引用来源；证据不足时会直接拒答。</p>` +
+    `<div class="feat-chips">` +
+      `<span class="feat-chip"><i></i>子块检索 200–300 字</span>` +
+      `<span class="feat-chip"><i></i>父块上下文 800–1200 字</span>` +
+      `<span class="feat-chip"><i></i>RRF 融合 + Reranker 重排</span>` +
+      `<span class="feat-chip"><i></i>逐句引用核验 · 证据不足拒答</span>` +
+    `</div>`;
+  const grid = document.createElement("div");
+  grid.className = "prompt-grid";
+  WELCOME_PROMPTS.forEach(ex => {
+    const meta = gameMeta(ex.game);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "prompt-card";
+    card.innerHTML =
+      `<div class="prompt-top"><span class="prompt-tag ${ex.tagCls}">${escapeHtml(ex.tag)}</span>` +
+      `<span>${escapeHtml(meta.name)} · ${escapeHtml(ex.version)}</span></div>` +
+      `<div class="prompt-q">${escapeHtml(ex.query)}</div>` +
+      `<div class="prompt-foot">${ICON.arrow}<span>${escapeHtml(ex.foot)}</span></div>`;
+    card.addEventListener("click", () => askExample(ex));
+    grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+  return wrap;
+}
+function renderThread(){
+  els.messages.innerHTML = "";
+  const msgs = sessionMessages(state.activeSessionId);
+  if (!msgs.length) {
+    els.messages.appendChild(buildWelcomeNode());
+    return;
+  }
+  msgs.forEach(m => els.messages.appendChild(m.role === "user" ? buildUserNode(m) : buildBotNode(m)));
+  scrollToBottom(true);
+}
+function scrollToBottom(instant){
+  requestAnimationFrame(() => {
+    if (instant) {
+      const prev = els.messages.style.scrollBehavior;
+      els.messages.style.scrollBehavior = "auto";
+      els.messages.scrollTop = els.messages.scrollHeight;
+      els.messages.style.scrollBehavior = prev || "";
+    } else {
+      els.messages.scrollTop = els.messages.scrollHeight;
+    }
+  });
+}
+
+/* 引用编号点击定位来源卡片 */
+els.messages.addEventListener("click", e => {
+  const cite = e.target.closest(".cite");
+  if (!cite) return;
+  const msg = cite.closest(".msg");
+  if (!msg) return;
+  const index = cite.getAttribute("data-cite");
+  const card = msg.querySelector(`.source[data-index="${index}"]`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  card.classList.remove("flash");
+  void card.offsetWidth;
+  card.classList.add("flash");
+});
+els.messages.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("cite")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+/* ============================== 发送问题 ============================== */
+let activeSend = 0;
+function finishSend(msg){
+  const sid = state.activeSessionId;
+  const list = sessionMessages(sid);
+  list.push(msg);
+  const bot = buildBotNode(msg);
+  els.messages.appendChild(bot);
+  scrollToBottom();
+  const sess = state.sessions.find(s => s.id === sid);
+  if (sess) { sess.updatedAt = Date.now(); saveSessions(); renderSessions(); }
+  loadStats();
+}
+
+async function sendMessage(){
+  const text = els.input.value.trim();
+  if (!text) return;
+  if (state.sending) return;
+  if (!state.health.ok) { toast("服务尚未就绪，请稍候再试"); return; }
+  if (!state.selectedGame) { toast("请先选择游戏与版本"); return; }
+
+  const token = ++activeSend;
+  const sid = state.activeSessionId;
+  const gameId = state.selectedGame;
+  const version = state.selectedVersion;
+  const list = sessionMessages(sid);
+
+  // 首条消息：更新会话标题
+  const sess = state.sessions.find(s => s.id === sid);
+  if (sess && (!sess.title || sess.title === "新对话")) {
+    sess.title = truncate(text, 18);
+    sess.updatedAt = Date.now();
+    saveSessions();
+    renderSessions();
+  }
+
+  const welcome = els.messages.querySelector(".welcome");
+  if (welcome) welcome.remove();
+
+  const userMsg = { role: "user", answer: text, ts: Date.now() };
+  list.push(userMsg);
+  els.messages.appendChild(buildUserNode(userMsg));
+  els.input.value = "";
+  autoResize();
+
+  state.sending = true;
+  updateComposerState();
+  const typing = buildTypingNode();
+  els.messages.appendChild(typing);
+  scrollToBottom();
+
+  let finished = false;
+  let streamNode = null;
+  let streamBubble = null;
+  let streamBuffer = "";
+  let hadOutput = false;
+  let httpStarted = false;
+  let ws = null;
+  let guardTimer = null;
+
+  function cleanupTemp(){
+    clearTimeout(guardTimer);
+    if (typing.parentNode) typing.remove();
+    if (streamNode && streamNode.parentNode) streamNode.remove();
+  }
+  function finish(data){
+    if (finished) return;
+    finished = true;
+    cleanupTemp();
+    state.sending = false;
+    updateComposerState();
+    const msg = {
+      role: "bot",
+      answer: data.answer != null ? String(data.answer) : streamBuffer,
+      match_type: data.match_type || "rag",
+      refused: !!data.refused,
+      refusal_reason: data.refusal_reason || null,
+      sources: Array.isArray(data.sources) ? data.sources : [],
+      verification: data.verification || null,
+      processing_time: data.processing_time != null ? data.processing_time : null,
+      game_id: data.game_id || gameId,
+      version: data.version || version,
+      confidence: data.confidence,
+      ts: Date.now()
+    };
+    finishSend(msg);
+  }
+  function fail(err){
+    if (finished) return;
+    finished = true;
+    cleanupTemp();
+    state.sending = false;
+    updateComposerState();
+    const msg = {
+      role: "bot",
+      answer: "请求未完成：" + (err && err.message ? err.message : "服务暂时不可用，请稍后重试。"),
+      match_type: "error",
+      refused: true,
+      refusal_reason: null,
+      sources: [],
+      verification: null,
+      game_id: gameId,
+      version: version,
+      ts: Date.now()
+    };
+    finishSend(msg);
+    toast("请求失败，请检查后端服务");
+  }
+  function startHttpFallback(){
+    if (finished || httpStarted || hadOutput) return;
+    httpStarted = true;
+    fetchWithTimeout("/api/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: text, game_id: gameId, version: version, session_id: sid })
+    }, 180000).then(data => finish(data)).catch(err => fail(err));
+  }
+
+  try {
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    ws = new WebSocket(`${proto}//${location.host}/api/stream`);
+  } catch (e) {
+    startHttpFallback();
+    return;
+  }
+
+  guardTimer = setTimeout(() => {
+    if (!finished && !hadOutput && !httpStarted) {
+      try { ws.close(); } catch (e) { /* ignore */ }
+      startHttpFallback();
+    }
+  }, 12000);
+
+  ws.onopen = () => {
+    if (finished) { try { ws.close(); } catch (e) { /* ignore */ } return; }
+    try {
+      ws.send(JSON.stringify({ query: text, game_id: gameId, version: version, session_id: sid }));
+    } catch (e) {
+      startHttpFallback();
+    }
+  };
+  ws.onmessage = ev => {
+    if (token !== activeSend) return;
+    let data;
+    try { data = JSON.parse(ev.data); } catch (e) { return; }
+    if (data.type === "start") {
+      clearTimeout(guardTimer);
+      hadOutput = true;
+      if (typing.parentNode) typing.remove();
+      streamNode = buildStreamNode(gameId, version);
+      streamBubble = streamNode.querySelector(".bubble");
+      els.messages.appendChild(streamNode);
+      scrollToBottom();
+    } else if (data.type === "token") {
+      hadOutput = true;
+      streamBuffer += data.token || "";
+      if (streamBubble) {
+        streamBubble.innerHTML = renderRich(streamBuffer);
+        scrollToBottom();
+      }
+    } else if (data.type === "end") {
+      try { ws.close(); } catch (e) { /* ignore */ }
+      finish(data);
+    } else if (data.type === "error") {
+      try { ws.close(); } catch (e) { /* ignore */ }
+      fail(new Error(data.error || "服务返回错误"));
+    }
+  };
+  ws.onerror = () => {
+    if (!finished && !hadOutput && !httpStarted) {
+      try { ws.close(); } catch (e) { /* ignore */ }
+      startHttpFallback();
+    }
+  };
+  ws.onclose = () => {
+    if (!finished && !hadOutput && !httpStarted) startHttpFallback();
+  };
+}
+
+/* ============================== 输入与交互 ============================== */
+function autoResize(){
+  els.input.style.height = "auto";
+  els.input.style.height = Math.min(els.input.scrollHeight, 132) + "px";
+}
+function openDrawer(){
+  els.sidebar.classList.add("open");
+  els.scrim.classList.add("show");
+}
+function closeDrawer(){
+  els.sidebar.classList.remove("open");
+  els.scrim.classList.remove("show");
+}
+function bindEvents(){
+  els.input.addEventListener("input", autoResize);
+  els.input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  els.sendBtn.addEventListener("click", sendMessage);
+  els.newSessionBtn.addEventListener("click", () => {
+    if (state.sending) { toast("正在生成回答，请稍候"); return; }
+    createSession(false);
+  });
+  els.menuBtn.addEventListener("click", openDrawer);
+  els.closeDrawer.addEventListener("click", closeDrawer);
+  els.scrim.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeDrawer();
+  });
+}
+
+/* ============================== 初始化 ============================== */
+async function init(){
+  bindEvents();
+  loadStoredSessions();
+  ensureSelection();
+  renderGames();
+  renderVersionPills();
+  updateContextText();
+  renderExamples();
+  renderSessions();
+  renderThread();
+  renderStats();
+  updateComposerState();
+
+  // 从服务端刷新游戏 / 版本列表（失败时保留内置默认列表）
+  fetchWithTimeout("/api/games", {}, 8000).then(res => {
+    if (res && Array.isArray(res.games) && res.games.length) {
+      state.games = res.games;
+      ensureSelection();
+      renderGames();
+      renderVersionPills();
+      updateContextText();
+    }
+  }).catch(() => {});
+
+  // 确保存在会话
+  if (!state.activeSessionId || !state.sessions.some(s => s.id === state.activeSessionId)) {
+    state.sessions = [];
+    await createSession(true);
+  } else {
+    saveSessions();
+    renderSessions();
+    renderThread();
+  }
+
+  // 健康检查（首次请求可能需要加载嵌入/重排模型）
+  checkHealth();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>

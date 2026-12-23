@@ -1,0 +1,738 @@
+2026-12-22 20:13:08 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:13:09 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 104 个，父块 30 个
+2026-12-22 20:13:22 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:13:23 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:16:13 - Game RAG - INFO - main.py:32:ingest - ========== 开始离线数据处理 ==========
+2026-12-22 20:16:14 - Game RAG - INFO - mysql_client.py:111:import_faq_csv - FAQ 导入完成: 69 条
+2026-12-22 20:16:14 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:16:14 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:16:14 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:16:14 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:16:14 - Game RAG - INFO - main.py:49:ingest - 切分统计: 文档 15 篇, 父块 30 个, 子块 107 个, 越界父块 0, 越界子块 0
+2026-12-22 20:16:14 - Game RAG - INFO - vector_store.py:43:_ensure_database - 已创建 Milvus 数据库: gamerag
+2026-12-22 20:16:14 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:16:16 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:16:18 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:16:20 - Game RAG - INFO - vector_store.py:81:_ensure_collection - 已创建集合: gamerag_doc
+2026-12-22 20:16:20 - Game RAG - INFO - vector_store.py:86:drop_collection - 已删除集合: gamerag_doc
+2026-12-22 20:16:22 - Game RAG - INFO - vector_store.py:81:_ensure_collection - 已创建集合: gamerag_doc
+2026-12-22 20:17:12 - Game RAG - INFO - vector_store.py:117:add_chunks - 向量库 upsert 107 个子块
+2026-12-22 20:17:59 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:17:59 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:17:59 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:18:01 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:18:03 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:18:03 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:18:03 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:18:03 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '玛拉妮带什么圣遗物？' -> '玛拉妮带什么圣遗物？'
+2026-12-22 20:18:03 - Game RAG - INFO - qa_system.py:67:query - FAQ 直接回答[faq_exact] query='玛拉妮带什么圣遗物？'
+2026-12-22 20:18:03 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮毕业生命值和暴击伤害目标是多少？' best='玛拉妮的突破材料是什么？' bm25=2.068 softmax=0.263 overlap=0.14
+2026-12-22 20:18:13 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:18:17 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:18:36 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='玛拉妮毕业生命值和暴击伤害目标是多少？' reason=支持比例不足: 0.00 < 0.8
+2026-12-22 20:18:36 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黄眉的金身怎么破？' -> '黄眉的金身怎么破？'
+2026-12-22 20:18:36 - Game RAG - INFO - qa_system.py:67:query - FAQ 直接回答[faq_exact] query='黄眉的金身怎么破？'
+2026-12-22 20:19:11 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:19:13 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:19:15 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:20:14 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:20:16 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:20:18 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:20:18 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:20:18 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:20:30 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:20:35 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:21:13 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:23:03 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:23:04 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:23:04 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:23:06 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:23:08 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:23:08 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:23:08 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:23:08 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮毕业生命值和暴击伤害目标是多少？' best='玛拉妮的突破材料是什么？' bm25=2.055 softmax=0.261 overlap=0.17
+2026-12-22 20:23:18 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:23:21 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:23:29 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='玛拉妮毕业生命值和暴击伤害目标是多少？' reason=支持比例不足: 0.00 < 0.8
+2026-12-22 20:23:29 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄眉金身阶段应该用什么法术？' best='黄眉的金身怎么破？' bm25=2.371 softmax=0.226 overlap=0.17
+2026-12-22 20:23:35 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 mode=full dense=20 bm25=14 fused=21 parents=3
+2026-12-22 20:23:43 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='黄眉金身阶段应该用什么法术？' reason=支持比例不足: 0.33 < 0.8
+2026-12-22 20:23:43 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅需要堆多少效果命中？' best='黑天鹅需要多少效果命中？' bm25=4.823 softmax=0.868 overlap=0.67
+2026-12-22 20:23:43 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_bm25] query='黑天鹅需要堆多少效果命中？'
+2026-12-22 20:24:51 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:24:53 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:24:55 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:24:55 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:24:55 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:25:03 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 mode=full dense=20 bm25=14 fused=21 parents=3
+2026-12-22 20:25:07 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:25:32 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:26:21 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:26:23 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:26:25 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:26:25 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:26:25 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:26:29 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:26:35 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:27:09 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:27:11 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:27:13 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:27:13 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:27:13 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:27:16 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:27:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:28:01 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:28:03 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:28:05 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:28:05 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:28:05 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:28:08 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:28:14 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:29:11 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:29:13 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:29:15 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:29:15 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:29:15 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:29:18 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:29:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:32:02 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:32:02 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:32:02 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:32:04 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:32:06 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:32:06 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:32:06 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:32:06 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮毕业生命值和暴击伤害目标是多少？' best='玛拉妮的突破材料是什么？' bm25=2.055 softmax=0.261 overlap=0.17
+2026-12-22 20:32:14 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=3
+2026-12-22 20:32:18 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 20:32:36 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 sources=1 answer='玛拉妮推荐面板为生命值 42000、暴击率 60%、暴击伤害 180%、元素充能效率 130%[1]。'
+2026-12-22 20:32:36 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄眉金身阶段应该用什么法术？' best='黄眉的金身怎么破？' bm25=2.371 softmax=0.226 overlap=0.17
+2026-12-22 20:32:42 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 mode=full dense=20 bm25=14 fused=21 parents=3
+2026-12-22 20:32:48 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 sources=1 answer='黄眉金身阶段需要使用「禁字法」暂时封印自己的法术，才能打破它的金身[1]。'
+2026-12-22 20:32:48 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅需要堆多少效果命中？' best='黑天鹅需要多少效果命中？' bm25=4.823 softmax=0.868 overlap=0.67
+2026-12-22 20:32:48 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_bm25] query='黑天鹅需要堆多少效果命中？'
+2026-12-22 20:33:13 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:33:14 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:33:30 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:33:30 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:34:02 - Game RAG - INFO - main.py:32:ingest - ========== 开始离线数据处理 ==========
+2026-12-22 20:34:02 - Game RAG - INFO - mysql_client.py:111:import_faq_csv - FAQ 导入完成: 69 条
+2026-12-22 20:34:02 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:34:02 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:34:02 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:34:02 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:34:02 - Game RAG - INFO - main.py:49:ingest - 切分统计: 文档 15 篇, 父块 30 个, 子块 107 个, 越界父块 0, 越界子块 0
+2026-12-22 20:34:02 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:34:04 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:34:06 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:34:06 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:34:06 - Game RAG - INFO - vector_store.py:86:drop_collection - 已删除集合: gamerag_doc
+2026-12-22 20:34:08 - Game RAG - INFO - vector_store.py:81:_ensure_collection - 已创建集合: gamerag_doc
+2026-12-22 20:34:57 - Game RAG - INFO - vector_store.py:117:add_chunks - 向量库 upsert 107 个子块
+2026-12-22 20:39:23 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '艾梅莉埃带什么圣遗物？' -> '艾梅莉埃带什么圣遗物？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '娜维娅的突破材料是什么？' -> '娜维娅的突破材料是什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '夜兰需要多少充能？' -> '夜兰需要多少充能？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '妮露的生命值目标是多少？' -> '妮露的生命值目标是多少？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '4.8活动商店优先兑换什么？' -> '4.8活动商店优先兑换什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '玛拉妮带什么圣遗物？' -> '玛拉妮带什么圣遗物？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '基尼奇需要多少充能？' -> '基尼奇需要多少充能？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '祝圣之霜怎么使用？' -> '祝圣之霜怎么使用？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '5.0新周本叫什么？' -> '5.0新周本叫什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黑曜秘典四件套效果是什么？' -> '黑曜秘典四件套效果是什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '烬城勇者绘卷四件套效果是什么？' -> '烬城勇者绘卷四件套效果是什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '5.0天赋书副本哪天开放角逐系列？' -> '5.0天赋书副本哪天开放角逐系列？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '原神每天恢复多少树脂？' -> '原神每天恢复多少树脂？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '脆弱树脂应该留到什么时候用？' -> '脆弱树脂应该留到什么时候用？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '阮·梅需要多少击破特攻？' -> '阮·梅需要多少击破特攻？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '真理医生带什么遗器？' -> '真理医生带什么遗器？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '雪衣怎么获得？' -> '雪衣怎么获得？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黄金与机械通关难度5有什么奖励？' -> '黄金与机械通关难度5有什么奖励？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黑天鹅需要多少效果命中？' -> '黑天鹅需要多少效果命中？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '花火需要多少速度？' -> '花火需要多少速度？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '匹诺康尼一共有多少宝箱？' -> '匹诺康尼一共有多少宝箱？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '2.0新周本掉落什么材料？' -> '2.0新周本掉落什么材料？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '哈努兄弟越狱记活动奖励有哪些？' -> '哈努兄弟越狱记活动奖励有哪些？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '星铁击破伤害和什么有关？' -> '星铁击破伤害和什么有关？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '星铁混沌回忆满星要求是什么？' -> '星铁混沌回忆满星要求是什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黑熊精推荐多少级挑战？' -> '黑熊精推荐多少级挑战？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黄眉的金身怎么破？' -> '黄眉的金身怎么破？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '毒敌大王怎么触发？' -> '毒敌大王怎么触发？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '玉观音葫芦可以喝几口？' -> '玉观音葫芦可以喝几口？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '三冬虫有什么用？' -> '三冬虫有什么用？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '灵光点优先点什么？' -> '灵光点优先点什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '聚形散气有什么效果？' -> '聚形散气有什么效果？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '二周目会继承什么？' -> '二周目会继承什么？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '定身术冷却时间和持续时间是多少？' -> '定身术冷却时间和持续时间是多少？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '客服电话是多少？' -> '客服电话是多少？'
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃毕业圣遗物选哪套？' best='艾梅莉埃带什么圣遗物？' bm25=5.019 softmax=0.709 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='娜维娅突破都要哪些材料？' best='娜维娅的突破材料是什么？' bm25=6.128 softmax=0.851 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='夜兰充能要求是多少？' best='夜兰需要多少充能？' bm25=5.435 softmax=0.864 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='妮露血量要堆到多少？' best='妮露的生命值目标是多少？' bm25=2.659 softmax=0.457 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮圣遗物怎么配？' best='玛拉妮带什么圣遗物？' bm25=4.672 softmax=0.653 overlap=0.75
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='基尼奇充能要多少？' best='基尼奇需要多少充能？' bm25=5.461 softmax=0.914 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='祝圣之霜的使用方法是什么？' best='祝圣之霜怎么使用？' bm25=3.652 softmax=0.694 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0的新周本是哪个？' best='5.0新周本叫什么？' bm25=4.488 softmax=0.703 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑曜秘典四件套有什么用？' best='黑曜秘典四件套效果是什么？' bm25=4.731 softmax=0.752 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='原神一天能恢复多少树脂？' best='原神每天恢复多少树脂？' bm25=2.496 softmax=0.708 overlap=0.75
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='脆弱树脂什么时候用比较好？' best='脆弱树脂应该留到什么时候用？' bm25=2.830 softmax=0.772 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='阮梅击破特攻堆到多少？' best='阮·梅需要多少击破特攻？' bm25=4.823 softmax=0.868 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='真理医生遗器怎么选？' best='真理医生带什么遗器？' bm25=3.099 softmax=0.466 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄金与机械难度5奖励是什么？' best='黄金与机械通关难度5有什么奖励？' bm25=6.933 softmax=0.982 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅效果命中要多少？' best='黑天鹅需要多少效果命中？' bm25=4.823 softmax=0.868 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='花火速度要求多少？' best='花火需要多少速度？' bm25=4.823 softmax=0.834 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='匹诺康尼宝箱一共几个？' best='匹诺康尼一共有多少宝箱？' bm25=4.823 softmax=0.875 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0周本掉什么材料？' best='2.0新周本掉落什么材料？' bm25=4.743 softmax=0.858 overlap=0.75
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='击破伤害受哪些因素影响？' best='星铁击破伤害和什么有关？' bm25=2.093 softmax=0.670 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='混沌回忆满星有什么要求？' best='星铁混沌回忆满星要求是什么？' bm25=3.139 softmax=0.852 overlap=1.00
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='打黑熊精需要多少级？' best='黑熊精推荐多少级挑战？' bm25=4.193 softmax=0.553 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄眉金身怎么破除？' best='黄眉的金身怎么破？' bm25=2.371 softmax=0.387 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='毒敌大王怎么解锁？' best='毒敌大王怎么触发？' bm25=2.159 softmax=0.281 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玉观音葫芦能喝几次？' best='玉观音葫芦可以喝几口？' bm25=4.743 softmax=0.871 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='三冬虫有什么用途？' best='三冬虫有什么用？' bm25=2.811 softmax=0.494 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='灵光点先加什么？' best='灵光点优先点什么？' bm25=2.811 softmax=0.494 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8上半卡池的两位五星角色是谁？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.381 overlap=0.29
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本每天自然恢复多少原粹树脂？' best='原神每天恢复多少树脂？' bm25=4.686 softmax=0.714 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃突破用的苦离果在哪里采？' best='艾梅莉埃的突破材料是什么？' bm25=3.653 softmax=0.459 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃的专武和四星替代分别是什么？' best='柔灯挽歌是谁的专武？' bm25=2.659 softmax=0.326 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='娜维娅的裂晶弹片最多能存几枚？' best='娜维娅的突破材料是什么？' bm25=2.043 softmax=0.259 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='娜维娅毕业攻击力和暴击率要多少？' best='娜维娅的突破材料是什么？' bm25=2.043 softmax=0.259 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='夜兰的武器怎么选？' best='夜兰需要多少充能？' bm25=3.074 softmax=0.560 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='妮露绽放队为什么不能带风岩角色？' best='妮露的生命值目标是多少？' bm25=2.659 softmax=0.457 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='45级之前要不要用脆弱树脂刷圣遗物？' best='脆弱树脂应该留到什么时候用？' bm25=5.318 softmax=0.883 overlap=0.29
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃需要刻意堆元素精通吗？' best='艾梅莉埃需要多少充能？' bm25=1.862 softmax=0.210 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='水系角色打蒸发是多少倍率？' best='原神一周可以打几次周本半价？' bm25=1.893 softmax=0.281 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8推荐燃烧队带哪四个角色？' best='4.8活动商店优先兑换什么？' bm25=1.116 softmax=0.121 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃元素爆发持续和冷却时间是多少？' best='艾梅莉埃需要多少充能？' bm25=1.862 softmax=0.210 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='胡桃蒸发队的输出顺序是什么？' best='原神4.8版本的卡池顺序是什么？' bm25=2.094 softmax=0.323 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='永冻队不适合打什么类型的敌人？' best='原神一周可以打几次周本半价？' bm25=1.893 softmax=0.281 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8深渊12层上下半各给多少时间？' best='4.8深渊12层的祝福是什么？' bm25=6.795 softmax=0.970 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8主题活动每天最多拿多少欢夏礼券？' best='4.8活动商店优先兑换什么？' bm25=3.459 softmax=0.502 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='欢夏礼券商店搬空总共要多少张？' best='4.8活动商店优先兑换什么？' bm25=2.343 softmax=0.380 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本更新维护补偿多少原石？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.495 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='裁断的突破材料幽邃刻像由什么掉落？' best='艾梅莉埃的突破材料是什么？' bm25=4.085 softmax=0.441 overlap=0.29
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0角色夜魂加持消耗什么资源维持？' best='原神5.0的新角色有哪些？' bm25=3.223 softmax=0.532 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='祝圣之霜几个能指定一次主词条？' best='祝圣之霜怎么使用？' bm25=3.652 softmax=0.694 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮突破用的浪沫羽鳃有多少采集点？' best='玛拉妮的突破材料是什么？' bm25=4.731 softmax=0.761 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮毕业生命值和暴击伤害目标是多少？' best='玛拉妮的突破材料是什么？' bm25=2.055 softmax=0.261 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮的四星武器替代有哪些？' best='玛拉妮的突破材料是什么？' bm25=2.055 softmax=0.261 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='基尼奇突破材料肉龙掌在哪采？' best='玛拉妮的突破材料是什么？' bm25=5.351 softmax=0.869 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='基尼奇的天赋增伤靠谁触发？' best='基尼奇需要多少充能？' bm25=2.372 softmax=0.296 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑曜秘典适合哪些角色使用？' best='黑曜秘典四件套效果是什么？' bm25=2.676 softmax=0.353 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0合成台能合成哪些圣遗物？' best='5.0圣遗物秘境在哪里？' bm25=3.722 softmax=0.429 overlap=0.60
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='纪行50级给的祝圣之霜应该怎么用？' best='祝圣之霜怎么使用？' bm25=3.652 softmax=0.558 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='战斗里纳塔角色消耗的是燃素吗？' best='原神5.0的新角色有哪些？' bm25=2.360 softmax=0.384 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮夜魂加持下最多冲撞几次？' best='玛拉妮的突破材料是什么？' bm25=2.055 softmax=0.219 overlap=0.14
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮队伍里香菱需要多少充能？' best='基尼奇需要多少充能？' bm25=3.088 softmax=0.431 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='基尼奇夜魂值上限和每次旋转消耗是多少？' best='基尼奇需要多少充能？' bm25=2.372 softmax=0.326 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='基尼奇燃烧队的标准四人是谁？' best='基尼奇需要多少充能？' bm25=2.372 softmax=0.326 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0深渊祝福最多叠加几层？' best='5.0深渊祝福是什么？' bm25=5.709 softmax=0.918 overlap=0.43
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0深渊下半首领的弱点是什么元素？' best='5.0深渊祝福是什么？' bm25=3.033 softmax=0.435 overlap=0.29
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='艾梅莉埃燃烧队在5.0伤害提升了多少？' best='5.0深渊祝福是什么？' bm25=0.978 softmax=0.109 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0托马和班尼特各需要多少充能？' best='基尼奇需要多少充能？' bm25=3.088 softmax=0.483 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='纳塔巡礼每天最多能获得多少荣光徽记？' best='原神每天恢复多少树脂？' bm25=2.360 softmax=0.384 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='燧石之火在5.0最高能升到几级？' best='5.0深渊祝福是什么？' bm25=0.978 softmax=0.109 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0新周本深邃拟态在哪里？' best='5.0新周本叫什么？' bm25=4.488 softmax=0.703 overlap=0.60
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6上半卡池有哪两位五星角色？' best='星铁1.6的卡池角色有哪些？' bm25=5.331 softmax=0.920 overlap=0.43
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='阮·梅天赋增伤怎么计算上限？' best='阮·梅需要多少击破特攻？' bm25=2.057 softmax=0.235 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='阮·梅的专武叫什么名字？' best='真理医生的专武是什么？' bm25=2.767 softmax=0.383 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='阮·梅推荐的速度和生命值面板是多少？' best='阮·梅需要多少击破特攻？' bm25=2.057 softmax=0.293 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='真理医生需要几个负面效果吃满追加攻击？' best='真理医生的专武是什么？' bm25=2.057 softmax=0.293 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='真理医生的毕业光锥和四星替代是什么？' best='真理医生的专武是什么？' bm25=2.057 softmax=0.293 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='真理医生毕业攻击力和双暴要求多少？' best='星铁混沌回忆满星要求是什么？' bm25=2.081 softmax=0.238 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='雪衣的核心伤害机制是什么？' best='雪衣怎么获得？' bm25=3.312 softmax=0.566 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='量子属性击破会附加什么状态？' best='星铁击破伤害和什么有关？' bm25=2.081 softmax=0.364 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='虚数属性击破的禁锢降低多少速度？' best='星铁击破伤害和什么有关？' bm25=2.081 softmax=0.364 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='阮·梅结界提供多少击破特攻和抗性穿透？' best='阮·梅需要多少击破特攻？' bm25=4.823 softmax=0.868 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6推荐击破队四名角色是谁？' best='星铁1.6的卡池角色有哪些？' bm25=3.249 softmax=0.507 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='卡芙卡1.6推荐速度和攻击力是多少？' best='星铁1.6的卡池角色有哪些？' bm25=1.168 softmax=0.151 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6混沌回忆记忆紊流效果是什么？' best='星铁混沌回忆满星要求是什么？' bm25=2.081 softmax=0.284 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6混沌回忆满星总回合限制是多少？' best='星铁混沌回忆满星要求是什么？' bm25=4.163 softmax=0.760 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄金与机械一共有几个骰子？' best='黄金与机械通关难度5有什么奖励？' bm25=1.852 softmax=0.313 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄金与机械难度5给几个自塑尘脂？' best='黄金与机械通关难度5有什么奖励？' bm25=5.556 softmax=0.949 overlap=0.60
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='异宠拾遗共有多少种造物？' best='异宠拾遗活动奖励有哪些？' bm25=2.376 softmax=0.435 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6后备开拓力最多能储存多少？' best='星铁1.6开拓力上限是多少？' bm25=3.249 softmax=0.588 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6版本预计能获得多少星琼？' best='星铁1.6的卡池角色有哪些？' bm25=1.168 softmax=0.151 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='模拟宇宙的沉浸器上限是几个？' best='星铁模拟宇宙每周积分上限是多少？' bm25=3.229 softmax=0.588 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='历战余响每周可以挑战几次？' best='星铁模拟宇宙每周积分上限是多少？' bm25=1.852 softmax=0.313 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅的奥迹最多叠加多少层？' best='黑天鹅需要多少效果命中？' bm25=2.057 softmax=0.293 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅奥迹每层使伤害提高多少？' best='星铁击破伤害和什么有关？' bm25=2.081 softmax=0.238 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅专武和四星替代分别是什么？' best='黑天鹅需要多少效果命中？' bm25=2.057 softmax=0.293 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅毕业攻击力和速度目标是多少？' best='花火需要多少速度？' bm25=2.767 softmax=0.383 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='花火暴击伤害按多少比例转化为队友暴伤？' best='星铁击破伤害和什么有关？' bm25=2.081 softmax=0.364 overlap=0.11
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='花火终结技能恢复几个战技点？' best='花火的战技点上限效果是什么？' bm25=3.629 softmax=0.644 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='花火毕业双暴和速度面板是多少？' best='花火需要多少速度？' bm25=4.823 softmax=0.875 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='米沙终结技最高倍率需要几个战技点？' best='花火的战技点上限效果是什么？' bm25=2.081 softmax=0.364 overlap=0.14
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅奥迹每回合减少几层？' best='黑天鹅需要多少效果命中？' bm25=2.057 softmax=0.293 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0持续伤害队的标准四人是谁？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅终结技建议在几层奥迹时释放？' best='黑天鹅需要多少效果命中？' bm25=2.057 softmax=0.293 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0饮月直伤队的阵容是什么？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0真理医生换新遗器后伤害提升多少？' best='2.0新遗器有哪些？' bm25=3.099 softmax=0.426 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0混沌回忆的记忆紊流效果是什么？' best='花火的战技点上限效果是什么？' bm25=2.081 softmax=0.223 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='持续伤害队里卡芙卡和黑天鹅的速度谁更快？' best='花火需要多少速度？' bm25=2.767 softmax=0.383 overlap=0.12
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='哈努兄弟越狱记每天最多获得多少梦境筹码？' best='哈努兄弟越狱记活动奖励有哪些？' bm25=2.376 softmax=0.435 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='匹诺康尼四个区域共有多少宝箱和折纸小鸟？' best='匹诺康尼折纸小鸟一共有多少只？' bm25=5.710 softmax=0.687 overlap=0.43
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='折纸小鸟收集完的最终奖励是什么？' best='匹诺康尼折纸小鸟一共有多少只？' bm25=4.163 softmax=0.730 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0周本前三次挑战消耗多少开拓力？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0版本星琼预计总收入是多少？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='模拟宇宙积分每周几重置？' best='星铁模拟宇宙每周积分上限是多少？' bm25=5.556 softmax=0.949 overlap=0.60
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑风山首领的挑战顺序是什么？' best='黑熊精推荐多少级挑战？' bm25=2.371 softmax=0.387 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑熊精一阶段的输出窗口在什么时候？' best='黑熊精二阶段怎么打？' bm25=3.626 softmax=0.629 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄风大圣推荐多少级挑战？' best='黑熊精推荐多少级挑战？' bm25=4.743 softmax=0.811 overlap=0.67
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄风大圣三阶段分身怎么找本体？' best='黄风大圣的定风珠怎么用？' bm25=2.371 softmax=0.311 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄眉是第三章首领吗，推荐多少级？' best='黑熊精推荐多少级挑战？' bm25=2.371 softmax=0.286 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='毒敌大王毒伤每层每秒损失多少生命？' best='毒敌大王怎么触发？' bm25=2.159 softmax=0.281 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='毒敌大王的弱点部位是什么？' best='毒敌大王怎么触发？' bm25=2.159 softmax=0.281 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='击败黑熊精掉落什么？' best='黑熊精推荐多少级挑战？' bm25=1.821 softmax=0.229 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='毒敌大王的精魄效果是什么？' best='聚形散气有什么效果？' bm25=2.811 softmax=0.358 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='劈棍重击的伤害倍率是多少？' best='劈棍重击需要消耗几段棍势？' bm25=3.613 softmax=0.686 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='立棍期间有什么效果和代价？' best='聚形散气有什么效果？' bm25=2.811 softmax=0.494 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='定身术对首领的有效时间有多久？' best='定身术冷却时间和持续时间是多少？' bm25=4.101 softmax=0.780 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='身外身法消耗什么并制造几个分身？' best='劈棍重击需要消耗几段棍势？' bm25=1.806 softmax=0.264 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='禁字法的增伤和限制分别是什么？' best='禁字法怎么获得？' bm25=3.450 softmax=0.650 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='变身持续多久、冷却多久？' best='定身术冷却时间和持续时间是多少？' bm25=2.051 softmax=0.314 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='初始葫芦可以喝几口，每口回多少血？' best='玉观音葫芦可以喝几口？' bm25=4.743 softmax=0.871 overlap=0.29
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='大力套四件套的效果是什么？' best='聚形散气有什么效果？' bm25=2.811 softmax=0.494 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='广智的试炼怎么触发？' best='毒敌大王怎么触发？' bm25=2.811 softmax=0.494 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='全游戏一共有多少个精魄可以装备？' best='知识库支持哪些游戏？' bm25=2.371 softmax=0.387 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='二周目敌人等级提高多少？' best='二周目会继承什么？' bm25=2.811 softmax=0.494 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='触发真结局需要满足什么条件？' best='毒敌大王怎么触发？' bm25=2.811 softmax=0.494 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本怎么获得火神瞳？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.495 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本玛拉妮怎么冲浪？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.495 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本黑熊精怎么打？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.439 overlap=0.50
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='4.8版本纳塔部族声望怎么提升？' best='原神4.8版本的卡池顺序是什么？' bm25=3.092 softmax=0.495 overlap=0.40
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0版本苦离果在哪里采集？' best='5.0深渊祝福是什么？' bm25=0.978 softmax=0.109 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0版本艾梅莉埃的专武是什么？' best='5.0深渊祝福是什么？' bm25=0.978 softmax=0.109 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0版本胡桃蒸发队怎么配队？' best='5.0深渊祝福是什么？' bm25=0.978 softmax=0.109 overlap=0.17
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='5.0版本娜维娅带哪套新圣遗物？' best='玛拉妮带什么圣遗物？' bm25=4.672 softmax=0.357 overlap=0.38
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='原神6.0版本什么时候更新？' best='原神5.0的新角色有哪些？' bm25=1.124 softmax=0.120 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6版本黑天鹅的奥迹怎么叠加？' best='星铁1.6的卡池角色有哪些？' bm25=1.168 softmax=0.151 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6版本花火需要多少速度？' best='星铁1.6的卡池角色有哪些？' bm25=1.168 softmax=0.151 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='1.6版本匹诺康尼有多少个宝箱？' best='星铁1.6的卡池角色有哪些？' bm25=1.168 softmax=0.151 overlap=0.20
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0版本阮·梅需要多少击破特攻？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0版本黄金与机械怎么通关？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.25
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='2.0版本雪衣怎么获得？' best='2.0新遗器有哪些？' bm25=1.333 softmax=0.174 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑神话悟空1.0怎么联机？' best='黑神话悟空一共有多少宝箱？' bm25=6.152 softmax=0.965 overlap=0.60
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑神话悟空1.0怎么切换中文语音？' best='黑神话悟空一共有多少宝箱？' bm25=6.152 softmax=0.965 overlap=0.43
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='二郎神杨戬怎么打？' best='黑熊精二阶段怎么打？' bm25=2.051 softmax=0.314 overlap=0.33
+2026-12-22 20:39:23 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑神话悟空1.0有没有DLC新地图？' best='黑神话悟空一共有多少宝箱？' bm25=6.152 softmax=0.965 overlap=0.43
+2026-12-22 20:40:18 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:40:20 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:40:22 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:40:52 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-22 20:40:52 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-22 20:41:06 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:41:08 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:41:09 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:41:09 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:41:10 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:41:18 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8上半卡池的两位五星角色是谁？' game=genshin version=4.8 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:41:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8上半卡池的两位五星角色是谁？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=30 parents=5
+2026-12-22 20:41:30 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8版本每天自然恢复多少原粹树脂？' game=genshin version=4.8 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:41:36 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8版本每天自然恢复多少原粹树脂？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=30 parents=5
+2026-12-22 20:41:42 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃突破用的苦离果在哪里采？' game=genshin version=4.8 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:41:49 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃突破用的苦离果在哪里采？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:41:56 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃的专武和四星替代分别是什么？' game=genshin version=4.8 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:42:02 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃的专武和四星替代分别是什么？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=23 parents=5
+2026-12-22 20:42:09 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='娜维娅的裂晶弹片最多能存几枚？' game=genshin version=4.8 mode=full dense=20 bm25=6 fused=20 parents=5
+2026-12-22 20:42:15 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='娜维娅的裂晶弹片最多能存几枚？' game=genshin version=None mode=full_no_version dense=20 bm25=8 fused=21 parents=5
+2026-12-22 20:42:22 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='娜维娅毕业攻击力和暴击率要多少？' game=genshin version=4.8 mode=full dense=20 bm25=12 fused=20 parents=5
+2026-12-22 20:42:28 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='娜维娅毕业攻击力和暴击率要多少？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=29 parents=5
+2026-12-22 20:42:35 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='夜兰的武器怎么选？' game=genshin version=4.8 mode=full dense=20 bm25=14 fused=20 parents=5
+2026-12-22 20:42:41 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='夜兰的武器怎么选？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:42:47 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='妮露绽放队为什么不能带风岩角色？' game=genshin version=4.8 mode=full dense=20 bm25=17 fused=20 parents=5
+2026-12-22 20:42:53 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='妮露绽放队为什么不能带风岩角色？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:43:00 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='45级之前要不要用脆弱树脂刷圣遗物？' game=genshin version=4.8 mode=full dense=20 bm25=10 fused=20 parents=5
+2026-12-22 20:43:06 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='45级之前要不要用脆弱树脂刷圣遗物？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:43:12 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃需要刻意堆元素精通吗？' game=genshin version=4.8 mode=full dense=20 bm25=15 fused=20 parents=4
+2026-12-22 20:43:19 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃需要刻意堆元素精通吗？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:43:25 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='水系角色打蒸发是多少倍率？' game=genshin version=4.8 mode=full dense=20 bm25=16 fused=20 parents=5
+2026-12-22 20:43:31 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='水系角色打蒸发是多少倍率？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:43:37 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='扩散反应能降低多少抗性？' game=genshin version=4.8 mode=full dense=20 bm25=6 fused=20 parents=5
+2026-12-22 20:43:44 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='扩散反应能降低多少抗性？' game=genshin version=None mode=full_no_version dense=20 bm25=12 fused=21 parents=5
+2026-12-22 20:43:50 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='燃烧反应持续几秒？' game=genshin version=4.8 mode=full dense=20 bm25=12 fused=20 parents=5
+2026-12-22 20:43:56 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='燃烧反应持续几秒？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:44:02 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8推荐燃烧队带哪四个角色？' game=genshin version=4.8 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:44:08 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8推荐燃烧队带哪四个角色？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:44:14 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃元素爆发持续和冷却时间是多少？' game=genshin version=4.8 mode=full dense=20 bm25=17 fused=20 parents=5
+2026-12-22 20:44:21 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃元素爆发持续和冷却时间是多少？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:44:27 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='胡桃蒸发队的输出顺序是什么？' game=genshin version=4.8 mode=full dense=20 bm25=16 fused=20 parents=5
+2026-12-22 20:44:33 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='胡桃蒸发队的输出顺序是什么？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=28 parents=5
+2026-12-22 20:44:39 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='永冻队不适合打什么类型的敌人？' game=genshin version=4.8 mode=full dense=20 bm25=8 fused=20 parents=5
+2026-12-22 20:44:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='永冻队不适合打什么类型的敌人？' game=genshin version=None mode=full_no_version dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:44:52 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='双岩共鸣能提供什么加成？' game=genshin version=4.8 mode=full dense=20 bm25=4 fused=20 parents=5
+2026-12-22 20:44:58 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='双岩共鸣能提供什么加成？' game=genshin version=None mode=full_no_version dense=20 bm25=11 fused=25 parents=5
+2026-12-22 20:45:05 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8深渊12层上下半各给多少时间？' game=genshin version=4.8 mode=full dense=20 bm25=12 fused=21 parents=5
+2026-12-22 20:45:11 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8深渊12层上下半各给多少时间？' game=genshin version=None mode=full_no_version dense=20 bm25=19 fused=27 parents=5
+2026-12-22 20:45:18 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='万叶长按元素战技冷却延长到几秒？' game=genshin version=4.8 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:45:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='万叶长按元素战技冷却延长到几秒？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:45:31 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8主题活动每天最多拿多少欢夏礼券？' game=genshin version=4.8 mode=full dense=20 bm25=13 fused=21 parents=5
+2026-12-22 20:45:37 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8主题活动每天最多拿多少欢夏礼券？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=28 parents=5
+2026-12-22 20:45:43 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='欢夏礼券商店搬空总共要多少张？' game=genshin version=4.8 mode=full dense=20 bm25=3 fused=20 parents=5
+2026-12-22 20:45:49 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='欢夏礼券商店搬空总共要多少张？' game=genshin version=None mode=full_no_version dense=20 bm25=5 fused=20 parents=5
+2026-12-22 20:45:56 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='希穆兰卡包含哪三个区域？' game=genshin version=4.8 mode=full dense=20 bm25=6 fused=20 parents=5
+2026-12-22 20:46:02 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='希穆兰卡包含哪三个区域？' game=genshin version=None mode=full_no_version dense=20 bm25=13 fused=24 parents=5
+2026-12-22 20:46:08 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='星轨王城的纸蛙解谜怎么完成？' game=genshin version=4.8 mode=full dense=20 bm25=5 fused=20 parents=5
+2026-12-22 20:46:15 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='星轨王城的纸蛙解谜怎么完成？' game=genshin version=None mode=full_no_version dense=20 bm25=9 fused=21 parents=5
+2026-12-22 20:46:21 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='苦离果全图一共有多少个点位？' game=genshin version=4.8 mode=full dense=20 bm25=11 fused=20 parents=5
+2026-12-22 20:46:27 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='苦离果全图一共有多少个点位？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:46:33 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='初露之源从哪个传送点下水采集？' game=genshin version=4.8 mode=full dense=20 bm25=6 fused=20 parents=5
+2026-12-22 20:46:40 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='初露之源从哪个传送点下水采集？' game=genshin version=None mode=full_no_version dense=20 bm25=10 fused=23 parents=5
+2026-12-22 20:46:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='枫丹声望达到8级有什么奖励？' game=genshin version=4.8 mode=full dense=20 bm25=12 fused=21 parents=5
+2026-12-22 20:46:52 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='枫丹声望达到8级有什么奖励？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:46:58 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8版本更新维护补偿多少原石？' game=genshin version=4.8 mode=full dense=20 bm25=14 fused=21 parents=5
+2026-12-22 20:47:04 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='4.8版本更新维护补偿多少原石？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:47:10 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='没用完的欢夏礼券会怎么处理？' game=genshin version=4.8 mode=full dense=20 bm25=3 fused=20 parents=5
+2026-12-22 20:47:16 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='没用完的欢夏礼券会怎么处理？' game=genshin version=None mode=full_no_version dense=20 bm25=3 fused=20 parents=5
+2026-12-22 20:47:22 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='裁断的突破材料幽邃刻像由什么掉落？' game=genshin version=4.8 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:47:28 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='裁断的突破材料幽邃刻像由什么掉落？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:47:35 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0角色夜魂加持消耗什么资源维持？' game=genshin version=5.0 mode=full dense=20 bm25=20 fused=21 parents=5
+2026-12-22 20:47:41 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0角色夜魂加持消耗什么资源维持？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=28 parents=5
+2026-12-22 20:47:47 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='祝圣之霜几个能指定一次主词条？' game=genshin version=5.0 mode=full dense=20 bm25=10 fused=20 parents=5
+2026-12-22 20:47:53 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='祝圣之霜几个能指定一次主词条？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:48:00 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮突破用的浪沫羽鳃有多少采集点？' game=genshin version=5.0 mode=full dense=20 bm25=17 fused=20 parents=5
+2026-12-22 20:48:06 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮突破用的浪沫羽鳃有多少采集点？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:48:12 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:48:19 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮毕业生命值和暴击伤害目标是多少？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:48:25 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮的四星武器替代有哪些？' game=genshin version=5.0 mode=full dense=20 bm25=16 fused=20 parents=5
+2026-12-22 20:48:31 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮的四星武器替代有哪些？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=23 parents=5
+2026-12-22 20:48:38 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇突破材料肉龙掌在哪采？' game=genshin version=5.0 mode=full dense=20 bm25=17 fused=20 parents=5
+2026-12-22 20:48:44 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇突破材料肉龙掌在哪采？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:48:50 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇的天赋增伤靠谁触发？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:48:57 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇的天赋增伤靠谁触发？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:49:03 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='黑曜秘典适合哪些角色使用？' game=genshin version=5.0 mode=full dense=20 bm25=16 fused=20 parents=5
+2026-12-22 20:49:08 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='黑曜秘典适合哪些角色使用？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=28 parents=5
+2026-12-22 20:49:14 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0合成台能合成哪些圣遗物？' game=genshin version=5.0 mode=full dense=20 bm25=20 fused=21 parents=5
+2026-12-22 20:49:20 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0合成台能合成哪些圣遗物？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:49:27 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纪行50级给的祝圣之霜应该怎么用？' game=genshin version=5.0 mode=full dense=20 bm25=8 fused=21 parents=5
+2026-12-22 20:49:34 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纪行50级给的祝圣之霜应该怎么用？' game=genshin version=None mode=full_no_version dense=20 bm25=13 fused=25 parents=5
+2026-12-22 20:49:40 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='战斗里纳塔角色消耗的是燃素吗？' game=genshin version=5.0 mode=full dense=20 bm25=18 fused=20 parents=5
+2026-12-22 20:49:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='战斗里纳塔角色消耗的是燃素吗？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=31 parents=5
+2026-12-22 20:49:53 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='夜魂伤害破燃素护盾的效率是普通的几倍？' game=genshin version=5.0 mode=full dense=20 bm25=19 fused=22 parents=5
+2026-12-22 20:49:59 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='夜魂伤害破燃素护盾的效率是普通的几倍？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:50:05 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮夜魂加持下最多冲撞几次？' game=genshin version=5.0 mode=full dense=20 bm25=15 fused=20 parents=5
+2026-12-22 20:50:12 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮夜魂加持下最多冲撞几次？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:50:18 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮队伍里香菱需要多少充能？' game=genshin version=5.0 mode=full dense=20 bm25=14 fused=20 parents=5
+2026-12-22 20:50:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='玛拉妮队伍里香菱需要多少充能？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:50:31 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇夜魂值上限和每次旋转消耗是多少？' game=genshin version=5.0 mode=full dense=20 bm25=17 fused=21 parents=5
+2026-12-22 20:50:38 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇夜魂值上限和每次旋转消耗是多少？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=29 parents=5
+2026-12-22 20:50:44 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇燃烧队的标准四人是谁？' game=genshin version=5.0 mode=full dense=20 bm25=12 fused=20 parents=5
+2026-12-22 20:50:50 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='基尼奇燃烧队的标准四人是谁？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:50:56 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0深渊祝福最多叠加几层？' game=genshin version=5.0 mode=full dense=20 bm25=19 fused=22 parents=5
+2026-12-22 20:51:03 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0深渊祝福最多叠加几层？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=29 parents=5
+2026-12-22 20:51:09 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0深渊下半首领的弱点是什么元素？' game=genshin version=5.0 mode=full dense=20 bm25=20 fused=21 parents=5
+2026-12-22 20:51:15 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0深渊下半首领的弱点是什么元素？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:51:22 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃燃烧队在5.0伤害提升了多少？' game=genshin version=5.0 mode=full dense=20 bm25=20 fused=21 parents=5
+2026-12-22 20:51:28 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='艾梅莉埃燃烧队在5.0伤害提升了多少？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=23 parents=5
+2026-12-22 20:51:34 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0托马和班尼特各需要多少充能？' game=genshin version=5.0 mode=full dense=20 bm25=20 fused=21 parents=5
+2026-12-22 20:51:40 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0托马和班尼特各需要多少充能？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=29 parents=5
+2026-12-22 20:51:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔巡礼每天最多能获得多少荣光徽记？' game=genshin version=5.0 mode=full dense=20 bm25=3 fused=20 parents=5
+2026-12-22 20:51:52 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔巡礼每天最多能获得多少荣光徽记？' game=genshin version=None mode=full_no_version dense=20 bm25=5 fused=20 parents=5
+2026-12-22 20:51:59 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔巡礼商店有哪些重要奖励？' game=genshin version=5.0 mode=full dense=20 bm25=5 fused=20 parents=5
+2026-12-22 20:52:05 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔巡礼商店有哪些重要奖励？' game=genshin version=None mode=full_no_version dense=20 bm25=8 fused=21 parents=5
+2026-12-22 20:52:11 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='部族试炼全部通关额外奖励什么？' game=genshin version=5.0 mode=full dense=20 bm25=10 fused=20 parents=5
+2026-12-22 20:52:17 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='部族试炼全部通关额外奖励什么？' game=genshin version=None mode=full_no_version dense=20 bm25=17 fused=26 parents=5
+2026-12-22 20:52:24 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='万火之瓯有多少个宝箱和火神瞳？' game=genshin version=5.0 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:52:30 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='万火之瓯有多少个宝箱和火神瞳？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:52:36 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='燧石之火在5.0最高能升到几级？' game=genshin version=5.0 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:52:42 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='燧石之火在5.0最高能升到几级？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:52:49 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='肉龙掌生长在悬木人的什么位置？' game=genshin version=5.0 mode=full dense=20 bm25=6 fused=20 parents=5
+2026-12-22 20:52:55 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='肉龙掌生长在悬木人的什么位置？' game=genshin version=None mode=full_no_version dense=20 bm25=7 fused=21 parents=5
+2026-12-22 20:53:01 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='虹彩晶石由什么怪物掉落？' game=genshin version=5.0 mode=full dense=20 bm25=9 fused=20 parents=5
+2026-12-22 20:53:08 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='虹彩晶石由什么怪物掉落？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:53:14 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0新周本深邃拟态在哪里？' game=genshin version=5.0 mode=full dense=20 bm25=19 fused=22 parents=5
+2026-12-22 20:53:21 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='5.0新周本深邃拟态在哪里？' game=genshin version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:53:27 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='部族声望4级解锁什么奖励？' game=genshin version=5.0 mode=full dense=20 bm25=9 fused=20 parents=5
+2026-12-22 20:53:33 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='部族声望4级解锁什么奖励？' game=genshin version=None mode=full_no_version dense=20 bm25=17 fused=23 parents=5
+2026-12-22 20:53:39 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔探索度达到100%奖励什么？' game=genshin version=5.0 mode=full dense=20 bm25=11 fused=20 parents=5
+2026-12-22 20:53:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='纳塔探索度达到100%奖励什么？' game=genshin version=None mode=full_no_version dense=20 bm25=18 fused=23 parents=5
+2026-12-22 20:53:52 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6上半卡池有哪两位五星角色？' game=starrail version=1.6 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:53:58 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6上半卡池有哪两位五星角色？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:54:04 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅天赋增伤怎么计算上限？' game=starrail version=1.6 mode=full dense=20 bm25=15 fused=20 parents=5
+2026-12-22 20:54:11 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅天赋增伤怎么计算上限？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=23 parents=5
+2026-12-22 20:54:17 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅的专武叫什么名字？' game=starrail version=1.6 mode=full dense=20 bm25=14 fused=20 parents=5
+2026-12-22 20:54:23 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅的专武叫什么名字？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=22 parents=5
+2026-12-22 20:54:30 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅推荐的速度和生命值面板是多少？' game=starrail version=1.6 mode=full dense=20 bm25=15 fused=20 parents=5
+2026-12-22 20:54:36 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅推荐的速度和生命值面板是多少？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=22 parents=5
+2026-12-22 20:54:42 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生需要几个负面效果吃满追加攻击？' game=starrail version=1.6 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:54:49 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生需要几个负面效果吃满追加攻击？' game=starrail version=None mode=full_no_version dense=20 bm25=19 fused=21 parents=5
+2026-12-22 20:54:55 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生的毕业光锥和四星替代是什么？' game=starrail version=1.6 mode=full dense=20 bm25=16 fused=21 parents=5
+2026-12-22 20:55:01 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生的毕业光锥和四星替代是什么？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:55:07 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生毕业攻击力和双暴要求多少？' game=starrail version=1.6 mode=full dense=20 bm25=16 fused=20 parents=5
+2026-12-22 20:55:13 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='真理医生毕业攻击力和双暴要求多少？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:55:19 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='雪衣的核心伤害机制是什么？' game=starrail version=1.6 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:55:25 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='雪衣的核心伤害机制是什么？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:55:31 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='停云终结技能给队友提供什么增益？' game=starrail version=1.6 mode=full dense=20 bm25=11 fused=20 parents=5
+2026-12-22 20:55:38 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='停云终结技能给队友提供什么增益？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:55:44 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='量子属性击破会附加什么状态？' game=starrail version=1.6 mode=full dense=20 bm25=15 fused=20 parents=5
+2026-12-22 20:55:50 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='量子属性击破会附加什么状态？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:55:56 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='虚数属性击破的禁锢降低多少速度？' game=starrail version=1.6 mode=full dense=20 bm25=17 fused=21 parents=5
+2026-12-22 20:56:02 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='虚数属性击破的禁锢降低多少速度？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=24 parents=5
+2026-12-22 20:56:09 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅结界提供多少击破特攻和抗性穿透？' game=starrail version=1.6 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:56:15 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='阮·梅结界提供多少击破特攻和抗性穿透？' game=starrail version=None mode=full_no_version dense=20 bm25=19 fused=23 parents=5
+2026-12-22 20:56:21 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6推荐击破队四名角色是谁？' game=starrail version=1.6 mode=full dense=20 bm25=19 fused=21 parents=5
+2026-12-22 20:56:28 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6推荐击破队四名角色是谁？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=23 parents=5
+2026-12-22 20:56:34 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='托帕的负债证明有什么增伤效果？' game=starrail version=1.6 mode=full dense=20 bm25=9 fused=20 parents=5
+2026-12-22 20:56:40 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='托帕的负债证明有什么增伤效果？' game=starrail version=None mode=full_no_version dense=20 bm25=13 fused=24 parents=5
+2026-12-22 20:56:46 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='佩拉终结技能降低敌人多少防御？' game=starrail version=1.6 mode=full dense=20 bm25=13 fused=20 parents=5
+2026-12-22 20:56:53 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='佩拉终结技能降低敌人多少防御？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:57:00 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='卡芙卡1.6推荐速度和攻击力是多少？' game=starrail version=1.6 mode=full dense=20 bm25=20 fused=20 parents=5
+2026-12-22 20:57:07 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='卡芙卡1.6推荐速度和攻击力是多少？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=25 parents=5
+2026-12-22 20:57:13 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6混沌回忆记忆紊流效果是什么？' game=starrail version=1.6 mode=full dense=20 bm25=17 fused=20 parents=5
+2026-12-22 20:57:20 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6混沌回忆记忆紊流效果是什么？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=26 parents=5
+2026-12-22 20:57:24 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:57:26 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:57:27 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6混沌回忆满星总回合限制是多少？' game=starrail version=1.6 mode=full dense=20 bm25=18 fused=21 parents=5
+2026-12-22 20:57:33 - Game RAG - INFO - retriever.py:118:retrieve - 检索完成 query='1.6混沌回忆满星总回合限制是多少？' game=starrail version=None mode=full_no_version dense=20 bm25=20 fused=27 parents=5
+2026-12-22 20:57:51 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:57:51 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:57:51 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:58:14 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:58:14 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:58:14 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:59:15 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 20:59:15 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 20:59:15 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 20:59:17 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 20:59:19 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 20:59:19 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 20:59:19 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 20:59:22 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 21:02:38 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:02:39 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:02:49 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:02:49 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:03:30 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:03:30 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:03:30 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 21:03:32 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 21:03:34 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 21:03:34 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 21:03:34 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 21:03:38 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 21:08:14 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 21:09:49 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q164: Connection error.
+2026-12-22 21:09:51 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q165: Connection error.
+2026-12-22 21:09:51 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q128: Connection error.
+2026-12-22 21:09:52 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q133: Connection error.
+2026-12-22 21:09:52 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q166: Connection error.
+2026-12-22 21:09:52 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q167: Connection error.
+2026-12-22 21:09:53 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q168: Connection error.
+2026-12-22 21:09:53 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q169: Connection error.
+2026-12-22 21:09:54 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q170: Connection error.
+2026-12-22 21:09:55 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q172: Connection error.
+2026-12-22 21:09:55 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q171: Connection error.
+2026-12-22 21:09:55 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q173: Connection error.
+2026-12-22 21:09:56 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q174: Connection error.
+2026-12-22 21:09:56 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q175: Connection error.
+2026-12-22 21:09:57 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q176: Connection error.
+2026-12-22 21:09:57 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q177: Connection error.
+2026-12-22 21:09:58 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q178: Connection error.
+2026-12-22 21:09:58 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q179: Connection error.
+2026-12-22 21:09:59 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q180: Connection error.
+2026-12-22 21:09:59 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q181: Connection error.
+2026-12-22 21:09:59 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q182: Connection error.
+2026-12-22 21:10:00 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q183: Connection error.
+2026-12-22 21:10:01 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q185: Connection error.
+2026-12-22 21:10:01 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q184: Connection error.
+2026-12-22 21:10:01 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q186: Connection error.
+2026-12-22 21:10:02 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q188: Connection error.
+2026-12-22 21:10:02 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q187: Connection error.
+2026-12-22 21:10:03 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q189: Connection error.
+2026-12-22 21:10:03 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q190: Connection error.
+2026-12-22 21:10:03 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q191: Connection error.
+2026-12-22 21:10:16 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q193: Connection error.
+2026-12-22 21:10:16 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q192: Connection error.
+2026-12-22 21:10:16 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q194: Connection error.
+2026-12-22 21:10:17 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q163: Connection error.
+2026-12-22 21:10:18 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q196: Connection error.
+2026-12-22 21:10:18 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q197: Connection error.
+2026-12-22 21:10:18 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q195: Connection error.
+2026-12-22 21:10:19 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q198: Connection error.
+2026-12-22 21:10:19 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q199: Connection error.
+2026-12-22 21:10:19 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q200: Connection error.
+2026-12-22 21:10:19 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q201: Connection error.
+2026-12-22 21:10:20 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q202: Connection error.
+2026-12-22 21:10:20 - Game RAG - ERROR - paraphrase_eval.py:94:work - 改写失败 q203: Connection error.
+2026-12-22 21:17:30 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 21:18:01 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:18:01 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:18:01 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:18:01 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:18:01 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 21:18:34 - Game RAG - INFO - document_loader.py:65:load_documents - 加载攻略文档 15 篇
+2026-12-22 21:18:34 - Game RAG - INFO - document_loader.py:76:process_documents - 切分得到子块 107 个，父块 30 个
+2026-12-22 21:18:34 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 21:18:36 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 21:18:38 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 21:18:38 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 21:18:38 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 21:36:04 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 21:36:07 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 21:36:09 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 21:36:09 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 21:36:10 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 21:39:53 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-22 21:39:56 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-22 21:39:58 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-22 21:39:58 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-22 21:39:58 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-22 21:40:06 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问4.8上半卡池抽的是哪两位五星啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:40:11 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-22 21:40:19 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问4.8上半卡池抽的是哪两位五星啊？' game=genshin version=4.8 sources=1 answer='4.8 版本卡池安排是上半艾梅莉埃与夜兰[1]。'
+2026-12-22 21:40:27 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本里，树脂每天自己回多少啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:40:35 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='4.8版本里，树脂每天自己回多少啊？' game=genshin version=4.8 sources=1 answer='每天自然恢复 180 点原粹树脂[1]。'
+2026-12-22 21:40:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='艾梅莉埃突破要的苦离果在哪儿刷啊大佬？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:40:53 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='艾梅莉埃突破要的苦离果在哪儿刷啊大佬？' game=genshin version=4.8 sources=1 answer='艾梅莉埃突破需要的苦离果采集点在枫丹柔灯港西北侧的山坡，每48小时刷新一次，建议标记6条路线一次性采完[1]。'
+2026-12-22 21:41:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='艾梅莉埃用啥武器最好呀？没有专武的话，四星里有啥好替代的不？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:41:09 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='艾梅莉埃用啥武器最好呀？没有专武的话，四星里有啥好替代的不？' game=genshin version=4.8 sources=1 answer='武器首选专武「柔灯挽歌」，四星替代是「决斗之枪」和「匣里灭辰」[1]。'
+2026-12-22 21:41:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='娜维娅的E技能裂晶弹片最多能存几个呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:41:26 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='娜维娅的E技能裂晶弹片最多能存几个呀？' game=genshin version=4.8 sources=1 answer='娜维娅的元素战技最多储存 6 枚裂晶弹片[1]。'
+2026-12-22 21:41:34 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='娜维娅毕业了攻击力和爆率大概要堆多少呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:41:43 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='娜维娅毕业了攻击力和爆率大概要堆多少呀？' game=genshin version=4.8 sources=1 answer='娜维娅的攻击力达到 2800，暴击率建议堆到 75% 以上[1]。'
+2026-12-22 21:41:51 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='夜兰用啥武器好啊？求大佬推荐下！' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:41:59 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='夜兰用啥武器好啊？求大佬推荐下！' game=genshin version=4.8 sources=1 answer='夜兰武器首选「若水」，四星替代为「西风猎弓」或「祭礼弓」[1]。'
+2026-12-22 21:42:08 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='妮露打绽放队为啥不能带风系或者岩系角色啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:42:17 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='妮露打绽放队为啥不能带风系或者岩系角色啊？' game=genshin version=4.8 sources=1 answer='妮露队伍中只能放入水元素和草元素角色，否则天赋无法触发[1]。妮露不能和风元素、岩元素角色组队[1]。'
+2026-12-22 21:42:25 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='45级之前用脆弱树脂刷装备值不值得啊？大佬们给点建议！' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:42:34 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='45级之前用脆弱树脂刷装备值不值得啊？大佬们给点建议！' game=genshin version=4.8 sources=1 answer='45 级之前不建议使用脆弱树脂刷金色圣遗物，因为秘境掉落不保证出金[1]。'
+2026-12-22 21:42:42 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='艾梅莉埃这角色，有必要专门去堆精通吗呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:42:51 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='艾梅莉埃这角色，有必要专门去堆精通吗呀？' game=genshin version=4.8 sources=1 answer='艾梅莉埃不需要刻意堆叠元素精通，她的主要伤害来自攻击力和暴击属性，元素精通靠队友和套装效果补足即可[1]。'
+2026-12-22 21:42:59 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，水C打蒸发伤害是几倍啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:43:07 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，水C打蒸发伤害是几倍啊？' game=genshin version=4.8 sources=1 answer='水元素触发蒸发伤害倍率为 2.0 倍[1]。'
+2026-12-22 21:43:16 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问一下，打怪时触发扩散反应能减多少抗性呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:43:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问一下，打怪时触发扩散反应能减多少抗性呀？' game=genshin version=4.8 sources=1 answer='扩散反应可以降低敌人对应元素抗性 40%，持续 10 秒[1]。'
+2026-12-22 21:43:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='燃烧这个反应能挂几秒啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:43:40 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='燃烧这个反应能挂几秒啊？' game=genshin version=4.8 sources=1 answer='燃烧反应由火元素与草元素接触触发，每秒造成一次火元素伤害，持续 4 秒[1]。'
+2026-12-22 21:43:49 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本燃烧队咋配啊？求大佬推荐四个角色！' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:43:58 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='4.8版本燃烧队咋配啊？求大佬推荐四个角色！' game=genshin version=4.8 sources=1 answer='4.8 推荐的燃烧队阵容为艾梅莉埃、托马、班尼特和万叶[1]。托马提供护盾与后台火元素附着，班尼特提供攻击力加成和治疗，'
+2026-12-22 21:44:06 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='艾梅莉埃的大招持续时间跟CD分别是多少呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:44:14 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='艾梅莉埃的大招持续时间跟CD分别是多少呀？' game=genshin version=4.8 sources=1 answer='艾梅莉埃的元素爆发持续 10 秒，冷却 15 秒[1]。'
+2026-12-22 21:44:24 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='胡桃打蒸发队的时候，E和Q咋个放比较顺手啊？求大佬指点下输出循环～' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:44:34 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='胡桃打蒸发队的时候，E和Q咋个放比较顺手啊？求大佬指点下输出循环～' game=genshin version=4.8 sources=1 answer='胡桃的输出循环为：钟离长按元素战技套盾，行秋元素爆发接元素战技，夜兰元素爆发接元素战技，胡桃元素战技后连续重击[1]。胡'
+2026-12-22 21:44:42 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='永冻队打啥怪最吃力啊大佬？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:44:50 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='永冻队打啥怪最吃力啊大佬？' game=genshin version=4.8 sources=1 answer='永冻队对不能冻结的首领无效，需要根据深渊怪物配置灵活调整[1]。'
+2026-12-22 21:44:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='双岩共鸣有啥用啊？大佬求问～' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:45:07 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='双岩共鸣有啥用啊？大佬求问～' game=genshin version=4.8 sources=1 answer='双岩共鸣提供 15% 护盾强效和护盾下 15% 增伤[2]。结晶队以娜维娅为核心，搭配钟离、班尼特和香菱，通过双岩共鸣提'
+2026-12-22 21:45:16 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问4.8版本深渊12层上半和下半各给多长时间啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:45:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问4.8版本深渊12层上半和下半各给多长时间啊？' game=genshin version=4.8 sources=1 answer='4.8 深渊 12 层时间限制上半 90 秒、下半 90 秒[1]。'
+2026-12-22 21:45:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='万叶E技能长按之后CD变多少秒呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:45:40 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='万叶E技能长按之后CD变多少秒呀？' game=genshin version=4.8 sources=1 answer='万叶的元素战技冷却 6 秒，长按可以聚怪并造成更高扩散伤害，但冷却延长到 9 秒[1]。'
+2026-12-22 21:45:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8欢夏活动每天最多能领多少张欢夏礼券呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:45:56 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='4.8欢夏活动每天最多能领多少张欢夏礼券呀？' game=genshin version=4.8 sources=1 answer='每日通过小游戏和剧情任务最多获得 1200 张欢夏礼券[1]。'
+2026-12-22 21:46:04 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问欢夏礼券商店全清空要多少张礼券呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:46:12 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问欢夏礼券商店全清空要多少张礼券呀？' game=genshin version=4.8 sources=1 answer='活动商店总需求为 12000 张欢夏礼券[1]。'
+2026-12-22 21:46:20 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，希穆兰卡是哪三个地方组成的呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:46:28 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，希穆兰卡是哪三个地方组成的呀？' game=genshin version=4.8 sources=1 answer='希穆兰卡分为「星轨王城」「赐福森林」「积木矿窟」三个区域[1]。'
+2026-12-22 21:46:36 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='星轨王城那个纸蛙谜题咋过啊大佬？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:46:46 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='星轨王城那个纸蛙谜题咋过啊大佬？' game=genshin version=4.8 sources=1 answer='星轨王城的纸蛙跳跳解谜位置在传送锚点东南方向的屋顶，按顺序踩下三块发光的积木即可[1]。'
+2026-12-22 21:46:54 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，苦离果在地图上一共有几个刷新点呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:47:02 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，苦离果在地图上一共有几个刷新点呀？' game=genshin version=4.8 sources=1 answer='苦离果集中在柔灯港西北侧山坡，全图共 74 个点位[1]。'
+2026-12-22 21:47:11 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，初露之源在哪个传送点下水捞啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:47:19 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，初露之源在哪个传送点下水捞啊？' game=genshin version=4.8 sources=1 answer='初露之源位于莫尔泰区水下，建议从「希望之路」传送点下水，沿遗迹外围逆时针采集[1]。'
+2026-12-22 21:47:27 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='枫丹声望刷到8级有啥奖励呀？大佬求问！' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:47:36 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='枫丹声望刷到8级有啥奖励呀？大佬求问！' game=genshin version=4.8 sources=1 answer='枫丹声望等级达到 8 级可以领取「柔灯挽歌」的武器图纸和全新的晶蝶诱捕装置[1]。'
+2026-12-22 21:47:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本更新维护给多少原石补偿呀？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:47:53 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='4.8版本更新维护给多少原石补偿呀？' game=genshin version=4.8 sources=1 answer='版本更新的维护补偿为 300 原石[1]。'
+2026-12-22 21:48:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='欢夏礼券没用完的话，会咋样啊？大佬们知道不？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:48:10 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='欢夏礼券没用完的话，会咋样啊？大佬们知道不？' game=genshin version=4.8 sources=1 answer='未使用的欢夏礼券会按 1 比 10 转换为摩拉，非常不划算[2]。'
+2026-12-22 21:48:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，裁断的突破材料“幽邃刻像”是在哪儿掉啊？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-22 21:48:26 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，裁断的突破材料“幽邃刻像”是在哪儿掉啊？' game=genshin version=4.8 sources=1 answer='「裁断」的突破材料为「幽邃刻像」，由枫丹发条机关掉落，可以在枫丹廷东侧的遗迹群刷取[1]。'
+2026-12-22 21:48:35 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0新角色夜魂加持要吃啥材料才能一直开着呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:48:43 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0新角色夜魂加持要吃啥材料才能一直开着呀？' game=genshin version=5.0 sources=2 answer='夜魂加持状态不消耗材料，而是持续消耗夜魂值[1]；夜魂值耗尽后退出状态，部分角色可通过普通攻击或元素战技重新积攒[2]。'
+2026-12-22 21:48:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='祝圣之霜这装备几个能指定一次主词条啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:49:01 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='祝圣之霜这装备几个能指定一次主词条啊？' game=genshin version=5.0 sources=1 answer='每消耗 4 个祝圣之霜可以指定一次圣遗物主词条[1]。'
+2026-12-22 21:49:11 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，玛拉妮突破要用的浪沫羽鳃在地图上一共能采几个点呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:49:19 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，玛拉妮突破要用的浪沫羽鳃在地图上一共能采几个点呀？' game=genshin version=5.0 sources=1 answer='浪沫羽鳃在流泉之众周边水域共68个点位，每48小时刷新[1]。'
+2026-12-22 21:49:28 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='玛拉妮毕业了生命和爆伤大概要堆多少呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:49:36 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='玛拉妮毕业了生命和爆伤大概要堆多少呀？' game=genshin version=5.0 sources=1 answer='推荐面板为生命值 42000、暴击率 60%、暴击伤害 180%、元素充能效率 130%[2]。'
+2026-12-22 21:49:46 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='玛拉妮用啥四星武器好啊？求推荐几把能用的！' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:49:54 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='玛拉妮用啥四星武器好啊？求推荐几把能用的！' game=genshin version=5.0 sources=1 answer='玛拉妮的四星替代武器是「遗祀玉珑」和「流浪乐章」[1]。'
+2026-12-22 21:50:03 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='基尼奇突破要用的肉龙掌在哪能挖到呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:50:11 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='基尼奇突破要用的肉龙掌在哪能挖到呀？' reason=支持比例不足: 0.00 < 0.8
+2026-12-22 21:50:20 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='基尼奇的天赋增伤是靠谁来触发啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:50:28 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='基尼奇的天赋增伤是靠谁来触发啊？' game=genshin version=5.0 sources=1 answer='基尼奇的天赋增伤由艾梅莉埃的燃烧伤害稳定触发[2]。'
+2026-12-22 21:50:36 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑曜秘典这本大书，大佬们觉得给谁用比较香啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:50:47 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黑曜秘典这本大书，大佬们觉得给谁用比较香啊？' game=genshin version=5.0 sources=1 answer='黑曜秘典四件套只对能够进入夜魂加持的角色生效，玛拉妮和基尼奇是主要使用者[3]。玛拉妮推荐「黑曜秘典」四件套：两件套提升'
+2026-12-22 21:50:55 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本了，合成台现在能搞哪些装备啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:51:04 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0版本了，合成台现在能搞哪些装备啊？' game=genshin version=5.0 sources=1 answer='5.0 的圣遗物合成台可以合成「回声之林夜话」和「未竟的遐思」，但「黑曜秘典」与「烬城勇者绘卷」在 5.0 版本无法通过'
+2026-12-22 21:51:12 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='纪行50级送的那个祝圣之霜，大佬们一般都咋用啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:51:40 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='纪行50级送的那个祝圣之霜，大佬们一般都咋用啊？' game=genshin version=5.0 sources=1 answer='纪行达到 50 级后获得的祝圣之霜不要急着使用，等确定主输出角色后再指定主词条[1]。'
+2026-12-22 21:51:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='纳塔的角色打怪时用的是燃素吗呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:51:56 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='纳塔的角色打怪时用的是燃素吗呀？' game=genshin version=5.0 sources=1 answer='战斗中纳塔角色不直接消耗燃素，而是消耗夜魂值，因此燃素不足不会影响输出循环[1]。'
+2026-12-22 21:52:06 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='夜兰打燃素护盾破盾快不快啊？比普通角色破得快多少倍呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:52:07 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='夜兰打燃素护盾破盾快不快啊？比普通角色破得快多少倍呀？' answer='信息不足，无法回答'
+2026-12-22 21:52:15 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='玛拉妮开了夜魂加持后，最多能撞几下啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:52:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='玛拉妮开了夜魂加持后，最多能撞几下啊？' game=genshin version=5.0 sources=1 answer='玛拉妮的元素战技冷却6秒，夜魂加持状态下最多冲撞3次，每次消耗20点夜魂值[1]。'
+2026-12-22 21:52:33 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='玛拉妮队里香菱充能要堆多少呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:52:41 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='玛拉妮队里香菱充能要堆多少呀？' game=genshin version=5.0 sources=1 answer='香菱需要 220% 元素充能效率才能稳定循环[2]。'
+2026-12-22 21:52:51 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='基尼奇的夜魂条满格是多少啊？每次转一下要扣多少夜魂呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:53:00 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='基尼奇的夜魂条满格是多少啊？每次转一下要扣多少夜魂呀？' game=genshin version=5.0 sources=1 answer='基尼奇的夜魂值上限为 80 点，每次旋转消耗 10 点[1]。'
+2026-12-22 21:53:08 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='基尼奇打燃烧队，常规四人组都是谁呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:53:17 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='基尼奇打燃烧队，常规四人组都是谁呀？' game=genshin version=5.0 sources=1 answer='基尼奇的推荐阵容为基尼奇、艾梅莉埃、托马和班尼特[1]。'
+2026-12-22 21:53:25 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0深渊祝福最多能叠几层啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:53:33 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0深渊祝福最多能叠几层啊？' game=genshin version=5.0 sources=1 answer='5.0深渊12层的祝福为「夜魂祝福」：角色触发夜魂相关反应时，队伍全员获得15%伤害加成，持续8秒，最多叠加2层[1]。'
+2026-12-22 21:53:42 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们请问下，5.0深渊下半那个首领怪，打啥元素最疼啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:53:50 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们请问下，5.0深渊下半那个首领怪，打啥元素最疼啊？' game=genshin version=5.0 sources=1 answer='5.0 深渊下半的单体首领「深邃拟态的魔像」弱点是草元素和火元素[1]。'
+2026-12-22 21:53:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='艾梅莉埃烧队5.0版本伤害涨了多少呀？大佬们有实测对比不？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:54:07 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='艾梅莉埃烧队5.0版本伤害涨了多少呀？大佬们有实测对比不？' game=genshin version=5.0 sources=1 answer='艾梅莉埃在 5.0 获得了基尼奇这个新搭档，燃烧队的整体伤害比 4.8 提升了约 15%[1]。'
+2026-12-22 21:54:16 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本托马和班尼特俩人，大招想开得勤一点，充能堆多少比较够用呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:54:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0版本托马和班尼特俩人，大招想开得勤一点，充能堆多少比较够用呀？' game=genshin version=5.0 sources=1 answer='托马需要 200% 元素充能效率，班尼特需要 220% 元素充能效率[1]。'
+2026-12-22 21:54:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='纳塔巡礼每天最多能拿多少荣光徽记呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:54:40 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='纳塔巡礼每天最多能拿多少荣光徽记呀？' game=genshin version=5.0 sources=1 answer='每日通过三个小游戏最多获取 1400 枚荣光徽记[1]。'
+2026-12-22 21:54:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='纳塔巡礼商店里有啥值得换的好东西呀？大佬们帮忙看看！' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:54:59 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='纳塔巡礼商店里有啥值得换的好东西呀？大佬们帮忙看看！' game=genshin version=5.0 sources=1 answer='纳塔巡礼商店奖励包括四星武器「虹彩的尽头」及其精炼材料、1000 原石、智识之冕 1 个、大英雄的经验 25 本和摩拉 '
+2026-12-22 21:55:06 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='部族试炼全通了额外给啥奖励呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:55:15 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='部族试炼全通了额外给啥奖励呀？' game=genshin version=5.0 sources=1 answer='部族试炼全部通关额外获得 1 个智识之冕[1]。'
+2026-12-22 21:55:23 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问万火之瓯地图里一共藏了多少个宝箱和火神瞳呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:55:32 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问万火之瓯地图里一共藏了多少个宝箱和火神瞳呀？' game=genshin version=5.0 sources=1 answer='万火之瓯是主城区域，共有 24 个宝箱和 6 个火神瞳[1]。'
+2026-12-22 21:55:40 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，5.0版本燧石之火这玩意儿最多能升到多少级啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:55:49 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，5.0版本燧石之火这玩意儿最多能升到多少级啊？' game=genshin version=5.0 sources=1 answer='5.0 版本最高可以升到 10 级[2]。'
+2026-12-22 21:55:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，肉龙掌在悬木人那边哪儿能采到啊？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:56:06 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='大佬请问下，肉龙掌在悬木人那边哪儿能采到啊？' reason=支持比例不足: 0.00 < 0.8
+2026-12-22 21:56:15 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，虹彩晶石是打哪个怪掉的呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:56:23 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，虹彩晶石是打哪个怪掉的呀？' game=genshin version=5.0 sources=1 answer='虹彩晶石是5.0新增的武器突破材料，由纳塔地区的精英怪「熔岩游像」掉落，掉率约为每次2到3个[1]。'
+2026-12-22 21:56:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0新出的周常本深邃拟态在哪儿呀？大佬求指路！' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:56:40 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='5.0新出的周常本深邃拟态在哪儿呀？大佬求指路！' reason=支持比例不足: 0.00 < 0.8
+2026-12-22 21:56:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问部族声望升到4级能领啥奖励呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:56:56 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问部族声望升到4级能领啥奖励呀？' game=genshin version=5.0 sources=1 answer='部族声望升到4级可以解锁新的风之翼外观[1]。'
+2026-12-22 21:57:05 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='纳塔探索度拉满有啥奖励呀？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-22 21:57:15 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='纳塔探索度拉满有啥奖励呀？' game=genshin version=5.0 sources=1 answer='纳塔探索度达到 100% 可以领取 300 原石、2 个「相遇之缘」和 1 个「祝圣之霜」[1]。探索度按宝箱、神瞳、传'
+2026-12-22 21:57:23 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，1.6上半卡池抽的是哪俩五星啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:57:31 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，1.6上半卡池抽的是哪俩五星啊？' game=starrail version=1.6 sources=1 answer='1.6 版本上半卡池为阮·梅与刃[1]。'
+2026-12-22 21:57:40 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='阮梅的天赋加伤有上限吗呀？大佬求问！' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:57:49 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='阮梅的天赋加伤有上限吗呀？大佬求问！' game=starrail version=1.6 sources=1 answer='阮·梅的天赋增伤与自身击破特攻挂钩，每 10% 击破特攻提供 0.6% 全队增伤，击破特攻达到 180% 时吃满 36%'
+2026-12-22 21:57:56 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='阮梅的专武叫啥呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:58:05 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='阮梅的专武叫啥呀？' game=starrail version=1.6 sources=1 answer='阮·梅的光锥首选专武是「镜中故我」[1]。'
+2026-12-22 21:58:13 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='阮梅的速堆和血量到底该堆多少呀？大佬求问！' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:58:21 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='阮梅的速堆和血量到底该堆多少呀？大佬求问！' game=starrail version=1.6 sources=1 answer='阮·梅的速堆建议134以上，生命值需5000以上[3]。'
+2026-12-22 21:58:30 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，真理医生要叠几个负面状态才能把追加攻击吃满呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:58:38 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，真理医生要叠几个负面状态才能把追加攻击吃满呀？' game=starrail version=1.6 sources=1 answer='真理医生的追加攻击需要敌人身上有 3 个负面效果才能吃满倍率[1]。'
+2026-12-22 21:58:47 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们请问下，真理医生用啥武器毕业啊？有没有好用的四星平替呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:58:55 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们请问下，真理医生用啥武器毕业啊？有没有好用的四星平替呀？' game=starrail version=1.6 sources=1 answer='真理医生没有专武，光锥首选「纯粹思维的洗礼」，四星替代为「论剑」和「星海巡航」[2]。'
+2026-12-22 21:59:04 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们请问下，真理医生练到毕业的话，攻击力和爆伤爆率大概要堆多少呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:59:14 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们请问下，真理医生练到毕业的话，攻击力和爆伤爆率大概要堆多少呀？' game=starrail version=1.6 sources=1 answer='真理医生的毕业面板目标为攻击力 3200、暴击率 70%、暴击伤害 180%、速度 110[2]。遗器主词条选择暴击率或'
+2026-12-22 21:59:22 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='雪衣这角色主要靠啥打输出呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:59:31 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='雪衣这角色主要靠啥打输出呀？' game=starrail version=1.6 sources=1 answer='雪衣的核心机制是削减敌人韧性，削韧值越高造成的量子伤害越高，适合在击破队中担任副输出[2]。'
+2026-12-22 21:59:40 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='停云的大招给队友加啥buff呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 21:59:49 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='停云的大招给队友加啥buff呀？' game=starrail version=1.6 sources=1 answer='停云的终结技可以为队友恢复 50 点能量并提高 50% 攻击力[1]。'
+2026-12-22 21:59:56 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='量子属性破盾会挂啥debuff呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:00:03 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='量子属性破盾会挂啥debuff呀？' game=starrail version=1.6 sources=1 answer='量子属性击破会附加「纠缠」状态，使敌人行动延迟并造成额外伤害[2]。'
+2026-12-22 22:00:10 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='虚数属性打击破禁锢的时候，能减多少移速呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:00:17 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='虚数属性打击破禁锢的时候，能减多少移速呀？' game=starrail version=1.6 sources=1 answer='虚数属性击破会附加「禁锢」，降低敌人速度 30%[1]。'
+2026-12-22 22:00:23 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='阮梅的结界能加多少击破和破韧？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:00:30 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='阮梅的结界能加多少击破和破韧？' game=starrail version=1.6 sources=1 answer='阮·梅的终结技结界可以让全队击破特攻提高 50%，并使敌人全属性抗性降低 25%，持续 2 回合[1]。结界不提供破韧加'
+2026-12-22 22:00:37 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们，1.6版本打击破队，四人组一般都带谁呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:00:44 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们，1.6版本打击破队，四人组一般都带谁呀？' game=starrail version=1.6 sources=1 answer='1.6版本推荐击破队阵容为雪衣、阮·梅、同谐开拓者、罗刹[1]。另一套低配击破队为雪衣、阮·梅、停云和罗刹[1]。'
+2026-12-22 22:00:51 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='托帕的“负债证明”这玩意儿能加多少伤害啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:00:57 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='托帕的“负债证明”这玩意儿能加多少伤害啊？' game=starrail version=1.6 sources=1 answer='托帕的「负债证明」使敌人受到的追加攻击伤害提高 50%[1]。'
+2026-12-22 22:01:04 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='佩拉大招能减敌人多少防御啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:01:10 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='佩拉大招能减敌人多少防御啊？' game=starrail version=1.6 sources=1 answer='佩拉的终结技可以降低敌人 40% 防御并施加负面效果[1]。'
+2026-12-22 22:01:17 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='卡芙卡1.6版本，大佬求问下她堆多少速度和攻击比较合适呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:01:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='卡芙卡1.6版本，大佬求问下她堆多少速度和攻击比较合适呀？' game=starrail version=1.6 sources=1 answer='卡芙卡的速度建议达到 160，攻击力 3500[1]。'
+2026-12-22 22:01:30 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，1.6版本混沌回忆里那个“记忆紊流”效果到底是啥呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:01:37 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，1.6版本混沌回忆里那个“记忆紊流”效果到底是啥呀？' game=starrail version=1.6 sources=1 answer='混沌回忆的记忆紊流效果为：角色击破敌人弱点后，全队速度提高 10%，持续 2 回合，最多叠加 2 层[1]。'
+2026-12-22 22:01:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，1.6版本混沌回忆满星总共能打几回合啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-22 22:01:51 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，1.6版本混沌回忆满星总共能打几回合啊？' game=starrail version=1.6 sources=1 answer='满星要求每层在 20 个回合内完成，总回合数不超过 30[1]。'
+2026-12-22 22:01:57 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，黄金与机械这个周常本一共掉几个骰子呀？' game=starrail version=1.6 mode=full pool=15 parents=3

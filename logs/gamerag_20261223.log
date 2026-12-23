@@ -1,0 +1,1584 @@
+2026-12-23 08:38:41 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 08:38:43 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 08:38:45 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 08:38:45 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 08:38:45 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 08:38:55 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，黄金与机械这个周常本一共掉几个骰子呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:38:58 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 08:39:04 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，黄金与机械这个周常本一共掉几个骰子呀？' game=starrail version=1.6 sources=1 answer='黄金与机械玩法共有 12 个自定义骰子[1]。'
+2026-12-23 08:39:10 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，黄金与机械5难度掉几个自塑尘脂啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:39:16 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，黄金与机械5难度掉几个自塑尘脂啊？' game=starrail version=1.6 sources=1 answer='通关难度 5 可以解锁全部奖励，包括 2 个「自塑尘脂」[1]。'
+2026-12-23 08:39:22 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，扰动等级每升1级，怪的属性会涨多少呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:39:29 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，扰动等级每升1级，怪的属性会涨多少呀？' game=starrail version=1.6 sources=1 answer='扰动等级每提高 1 级，敌人属性提升 8%[1]。'
+2026-12-23 08:39:35 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，异宠拾遗里一共有几种造物呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:39:42 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，异宠拾遗里一共有几种造物呀？' game=starrail version=1.6 sources=1 answer='活动每天解锁一个新造物配方，共有 24 种造物[1]。'
+2026-12-23 08:39:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='禁闭舱段里一共有多少个宝箱和次元扑满呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:39:55 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='禁闭舱段里一共有多少个宝箱和次元扑满呀？' game=starrail version=1.6 sources=1 answer='禁闭舱段共有 18 个宝箱和 4 个次元扑满[1]。'
+2026-12-23 08:40:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='1.6版本后开拓力最多能攒多少啊？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:40:08 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='1.6版本后开拓力最多能攒多少啊？' game=starrail version=1.6 sources=1 answer='1.6 版本的开拓力上限从 180 点提升到 240 点，超过上限的部分会以 1 比 1 的比例储存，最多储存 2400'
+2026-12-23 08:40:15 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='1.6版本能肝到多少星琼呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:40:21 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='1.6版本能肝到多少星琼呀？' game=starrail version=1.6 sources=1 answer='1.6 版本的星琼收入预计为 12000 到 14000 星琼[1]。'
+2026-12-23 08:40:27 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，模拟宇宙的沉浸器最多能装几个呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:40:34 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，模拟宇宙的沉浸器最多能装几个呀？' game=starrail version=1.6 sources=1 answer='模拟宇宙的「沉浸器」上限为 8 个，超过上限将无法继续领取奖励[1]。'
+2026-12-23 08:40:41 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='历战余响这周能打几次呀？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:40:47 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='历战余响这周能打几次呀？' game=starrail version=1.6 sources=1 answer='历战余响每周可以挑战三次[1]。'
+2026-12-23 08:40:54 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，黑天鹅的奥迹最多能叠几层呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:41:00 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，黑天鹅的奥迹最多能叠几层呀？' game=starrail version=2.0 sources=1 answer='黑天鹅的奥迹最多叠加 50 层[2]。'
+2026-12-23 08:41:06 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，黑天鹅奥迹每层加多少伤害啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:41:13 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，黑天鹅奥迹每层加多少伤害啊？' game=starrail version=2.0 sources=1 answer='黑天鹅的奥迹每层使敌人受到的风属性持续伤害提高 12%，最多叠加 50 层[2]。'
+2026-12-23 08:41:19 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，黑天鹅的专武是啥呀？四星能用啥武器替代呢？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:41:26 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，黑天鹅的专武是啥呀？四星能用啥武器替代呢？' game=starrail version=2.0 sources=1 answer='黑天鹅的光锥首选专武「重塑时光之忆」，四星替代为「猎物视线」和「晚安与睡颜」[2]。'
+2026-12-23 08:41:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们请问下，黑天鹅毕业配装的攻击和速度大概堆多少合适呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:41:39 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们请问下，黑天鹅毕业配装的攻击和速度大概堆多少合适呀？' game=starrail version=2.0 sources=1 answer='黑天鹅毕业面板目标为攻击力 3200、速度 134[3]。'
+2026-12-23 08:41:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='花火的爆伤能给队友加多少爆伤啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:41:52 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='花火的爆伤能给队友加多少爆伤啊？' game=starrail version=2.0 sources=1 answer='花火的暴击伤害会按 24% 的比例转化为队友的暴击伤害加成[3]。'
+2026-12-23 08:41:57 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='花火的大招能回几个E技能点啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:42:04 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='花火的大招能回几个E技能点啊？' game=starrail version=2.0 sources=1 answer='花火的终结技可以恢复 4 个战技点[2]。'
+2026-12-23 08:42:10 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='花火毕业了，双爆和速度到底堆多少合适啊？求大佬指点！' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:42:17 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='花火毕业了，双爆和速度到底堆多少合适啊？求大佬指点！' game=starrail version=2.0 sources=1 answer='花火的暴击伤害需达到200%，超过后收益下降，应转向堆叠速度[2]；速度需达到160以上，才能将24%的暴击伤害转化效果'
+2026-12-23 08:42:23 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='米沙的大招最高倍率要攒几个E技能点啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:42:30 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='米沙的大招最高倍率要攒几个E技能点啊？' game=starrail version=2.0 sources=1 answer='米沙的终结技需要消耗 2 个战技点才能打出最高倍率[1]。'
+2026-12-23 08:42:36 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='饮月复刻池子开了，大佬们这期抽啥武器最香啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:42:43 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='饮月复刻池子开了，大佬们这期抽啥武器最香啊？' reason=支持比例不足: 0.00 < 0.8
+2026-12-23 08:42:49 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，黑天鹅奥迹每回合掉几层呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:42:55 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，黑天鹅奥迹每回合掉几层呀？' game=starrail version=2.0 sources=1 answer='黑天鹅的「奥迹」在目标回合开始时不会立即清空，而是每回合减少 3 层[1]。'
+2026-12-23 08:43:02 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='死水深潜的先驱四件套效果咋触发啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:43:09 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='死水深潜的先驱四件套效果咋触发啊？' game=starrail version=2.0 sources=2 answer='「死水深潜的先驱」四件套效果需要在装备者对拥有3个及以上负面效果的敌人造成伤害时触发，暴击伤害提高24%[3]。该效果要'
+2026-12-23 08:43:15 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问2.0版本里打持续伤害的主流四人队都是谁呀？大佬们一般咋配的？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:43:23 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问2.0版本里打持续伤害的主流四人队都是谁呀？大佬们一般咋配的？' game=starrail version=2.0 sources=1 answer='2.0版本主流持续伤害队为黑天鹅、卡芙卡、阮·梅和罗刹[1]。标准循环是阮·梅战技增伤并开启终结技，黑天鹅战技叠满5层奥'
+2026-12-23 08:43:30 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，黑天鹅的大招最好在奥迹几层放呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:43:37 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，黑天鹅的大招最好在奥迹几层放呀？' game=starrail version=2.0 sources=1 answer='黑天鹅的终结技可以使奥迹额外叠加 3 层并立即触发一次伤害，建议在奥迹叠到 20 层以上时释放[1]。'
+2026-12-23 08:43:43 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问2.0版本饮月姐打直伤的配队咋搭呀？大佬们有推荐吗？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:43:56 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问2.0版本饮月姐打直伤的配队咋搭呀？大佬们有推荐吗？' game=starrail version=2.0 sources=1 answer='2.0版本推荐的直伤队阵容为丹恒·饮月、花火、停云和罗刹[1]。标准循环为：停云终结技给饮月恢复能量，花火战技拉条饮月，'
+2026-12-23 08:44:02 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们，2.0版本真理医生换了新装备后伤害涨了多少呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:44:09 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们，2.0版本真理医生换了新装备后伤害涨了多少呀？' game=starrail version=2.0 sources=1 answer='真理医生追击队换装「死水深潜的先驱」四件套后，对拥有3个负面效果的敌人暴击伤害提高24%，对单伤害提升约12%[1]。'
+2026-12-23 08:44:16 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，梦境护盾开着的时候，怪是不是会减伤啊？减多少呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:44:23 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，梦境护盾开着的时候，怪是不是会减伤啊？减多少呀？' game=starrail version=2.0 sources=1 answer='梦境护盾存在时受到的伤害降低 50%[1]。'
+2026-12-23 08:44:29 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，2.0版本混沌回忆里的记忆紊流效果是啥呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:44:36 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，2.0版本混沌回忆里的记忆紊流效果是啥呀？' game=starrail version=2.0 sources=1 answer='2.0 混沌回忆第十二层的记忆紊流为「持续伤害与追加攻击伤害提高 30%」[1]。'
+2026-12-23 08:44:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='卡芙卡和黑天鹅组持续伤害队，他俩谁跑得更快啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:44:51 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='卡芙卡和黑天鹅组持续伤害队，他俩谁跑得更快啊？' game=starrail version=2.0 sources=1 answer='卡芙卡的速度建议达到 160，黑天鹅的速度建议达到 134，因此卡芙卡跑得更快[2]。'
+2026-12-23 08:44:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='哈努兄弟越狱记这个活动每天最多能拿多少梦境筹码呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:45:05 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='哈努兄弟越狱记这个活动每天最多能拿多少梦境筹码呀？' game=starrail version=2.0 sources=1 answer='哈努兄弟越狱记活动每日最多获得 1500 枚梦境筹码[1]。'
+2026-12-23 08:45:11 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问钟表把戏里要调几个NPC呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:45:17 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问钟表把戏里要调几个NPC呀？' game=starrail version=2.0 sources=1 answer='钟表把戏需要玩家在匹诺康尼地图上寻找12个可调整情绪的NPC[1]。'
+2026-12-23 08:45:23 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，梦境迷钟一共有几个解谜关呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:45:30 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，梦境迷钟一共有几个解谜关呀？' game=starrail version=2.0 sources=1 answer='梦境迷钟共有 18 个解谜关卡[1]。'
+2026-12-23 08:45:37 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='匹诺康尼四个区总共藏了多少宝箱和折纸小鸟啊？求大佬帮忙数一数！' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:45:46 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='匹诺康尼四个区总共藏了多少宝箱和折纸小鸟啊？求大佬帮忙数一数！' game=starrail version=2.0 sources=1 answer='匹诺康尼地图共有155个宝箱和60只折纸小鸟[1]。黄金的时刻有45个宝箱和20只折纸小鸟，筑梦边境有38个宝箱和15只'
+2026-12-23 08:45:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='折纸小鸟全收集完最后给啥奖励呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:46:00 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='折纸小鸟全收集完最后给啥奖励呀？' game=starrail version=2.0 sources=1 answer='折纸小鸟收集到 60 只时的最终奖励为 1 个「命运的足迹」和限定头像[1]。'
+2026-12-23 08:46:07 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='美梦脆筒每天能买几个呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:46:14 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='美梦脆筒每天能买几个呀？' game=starrail version=2.0 sources=1 answer='美梦脆筒每天可以在黄金的时刻购买 3 个[1]。'
+2026-12-23 08:46:21 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，2.0版本的周常本打三次一共要多少开拓力呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:46:28 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='请问大佬，2.0版本的周常本打三次一共要多少开拓力呀？' reason=支持比例不足: 0.00 < 0.8
+2026-12-23 08:46:35 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='2.0版本星琼总共能拿多少呀？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:46:42 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='2.0版本星琼总共能拿多少呀？' game=starrail version=2.0 sources=1 answer='2.0 版本的星琼总收入预计为 15000 到 17000 星琼，足够进行一次大保底[1]。'
+2026-12-23 08:46:48 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，模拟宇宙的积分是每周几重置啊？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:46:55 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问下，模拟宇宙的积分是每周几重置啊？' game=starrail version=2.0 sources=1 answer='模拟宇宙积分每周一凌晨 4 点重置[1]。'
+2026-12-23 08:47:02 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑风山那个大boss，打的时候有啥讲究不啊？比如先打哪个小怪、再打哪个呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:47:10 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黑风山那个大boss，打的时候有啥讲究不啊？比如先打哪个小怪、再打哪个呀？' game=wukong version=1.0 sources=1 answer='黑风山的首领挑战顺序为：牯护院、幽魂、广智、广谋、黑风大王、黑熊精[1]。黑熊精是第一章最终首领，推荐角色等级12以上['
+2026-12-23 08:47:17 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑熊精第一阶段啥时候能打呀？大佬求问输出时机！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:47:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黑熊精第一阶段啥时候能打呀？大佬求问输出时机！' game=wukong version=1.0 sources=1 answer='黑熊精一阶段以挥爪三连和冲撞为主，挥爪第三下后会有约 2 秒硬直，是输出的最佳窗口[1]。'
+2026-12-23 08:47:30 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黄风大圣周常本推多少级打比较稳呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:47:37 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黄风大圣周常本推多少级打比较稳呀？' game=wukong version=1.0 sources=1 answer='黄风大圣是第二章最终首领，推荐角色等级 25 以上[1]。'
+2026-12-23 08:47:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黄风大圣三阶段那些分身里，到底哪个才是本体啊？大佬求指条明路！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:47:52 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黄风大圣三阶段那些分身里，到底哪个才是本体啊？大佬求指条明路！' game=wukong version=1.0 sources=1 answer='只有本体可以被定身术定住，建议先用聚形散气隐身观察，再对本体使用定身术输出[1]。'
+2026-12-23 08:47:59 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问亢金龙的弱点在哪儿啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:48:05 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬请问亢金龙的弱点在哪儿啊？' game=wukong version=1.0 sources=1 answer='亢金龙的弱点是头部[1]。'
+2026-12-23 08:48:12 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黄眉是第三章的boss吗？打他推荐多少级呀大佬？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:48:19 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黄眉是第三章的boss吗？打他推荐多少级呀大佬？' game=wukong version=1.0 sources=1 answer='黄眉是第三章最终首领，推荐角色等级 38 以上[1]。'
+2026-12-23 08:48:26 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='毒敌大王那个毒伤，每层每秒掉多少血啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:48:33 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='毒敌大王那个毒伤，每层每秒掉多少血啊？' game=wukong version=1.0 sources=1 answer='毒敌大王每次攻击会附加持续 10 秒的毒伤，每秒损失 2% 最大生命值，最多叠加 3 层[1]。'
+2026-12-23 08:48:41 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='毒敌大王打哪儿最疼啊？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:48:48 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='毒敌大王打哪儿最疼啊？大佬求问！' game=wukong version=1.0 sources=1 answer='毒敌大王的弱点是尾部的毒囊，绕到背后攻击毒囊可以造成双倍伤害[1]。'
+2026-12-23 08:48:55 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬们，猴王1.0版本打首领战连跪三次了，有啥靠谱的过法没呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:49:08 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='大佬们，猴王1.0版本打首领战连跪三次了，有啥靠谱的过法没呀？' game=wukong version=1.0 sources=1 answer='建议先回到土地庙购买「铁中血」强化武器，或者提升 3 到 5 级再挑战[1]。首领战失败通常因贪刀、不熟悉二阶段技能或装'
+2026-12-23 08:49:16 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑熊精打完掉啥啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:49:24 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='黑熊精打完掉啥啊？' game=wukong version=1.0 sources=1 answer='击败黑熊精可以获得「黑熊精的精魄」和「避火罩」，避火罩可以减免 30% 火焰伤害，是后续火焰山地图的必备道具[1]。'
+2026-12-23 08:49:33 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='毒敌大王的精魄有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:49:50 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:51:27 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的劈棍重击伤害咋算啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:51:40 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:51:47 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，孙悟空开大招（立棍）的时候有啥效果和副作用呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:51:48 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:51:55 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的戳棍技能往前冲大概多远啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:51:57 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:52:05 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，定身术打首领怪能定住多久啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:52:18 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:52:25 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的身外身法这个技能要耗啥资源啊？能变出几个分身呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:52:38 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:52:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='禁字法这个技能啊，加的是啥伤害？有啥限制不？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:52:46 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:52:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='猴哥变身能持续多久啊？下一次变身要等多久呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:52:53 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:52:59 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，初始葫芦能喝几口啊？每口回多少血呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:53:01 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:53:07 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，大力套四件套有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:53:08 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:53:14 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，wukong前三章里各有多少个土地庙呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:53:28 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:53:34 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑风山那个钟楼隐藏区域咋进去啊大佬？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:53:47 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:53:53 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='九转还魂丹每周常本固定掉几个呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:53:54 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:54:00 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='广智的试炼咋触发啊？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:54:02 - Game RAG - ERROR - rag_system.py:104:generate_answer - LLM 调用失败: Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpcore\_sync\http_proxy.py", line 297, in handle_request
+    raise ProxyError(msg)
+httpcore.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    response = self._send_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 478, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_client.py", line 456, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 964, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\Anaconda\envs\EduRAG_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 502 Bad Gateway
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1880, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\openai\_base_client.py", line 1072, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\PythonProject\GameRAG\game_rag\core\rag_system.py", line 102, in generate_answer
+    answer = (self.llm.invoke(prompt_text).content or "").strip()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 1885, in _generate
+    _handle_openai_api_error(e)
+  File "D:\Anaconda\envs\EduRAG_env\Lib\site-packages\langchain_openai\chat_models\base.py", line 674, in _handle_openai_api_error
+    raise OpenAIConnectionError(message=e.message, request=e.request) from e
+langchain_openai.chat_models.base.OpenAIConnectionError: Connection error.
+
+2026-12-23 08:54:09 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='浮屠塔打四天王幻影能掉啥呀？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:54:27 - Game RAG - INFO - rag_system.py:120:generate_answer - 引用核验未通过拒答: query='浮屠塔打四天王幻影能掉啥呀？大佬求问！' reason=支持比例不足: 0.00 < 0.8
+2026-12-23 08:54:33 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问wukong里一共有多少个精魄能装呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:54:40 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问wukong里一共有多少个精魄能装呀？' game=wukong version=1.0 sources=2 answer='全游戏共有 12 个精魄可以装备[2]。每个精魄只能携带一个[1]。'
+2026-12-23 08:54:46 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='二周目怪的等级涨了多少呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:54:54 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='二周目怪的等级涨了多少呀？' game=wukong version=1.0 sources=1 answer='二周目的敌人等级提高 30%[1]。'
+2026-12-23 08:55:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='请问大佬，想打吴空的真结局，得满足啥条件啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:55:10 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='请问大佬，想打吴空的真结局，得满足啥条件啊？' game=wukong version=1.0 sources=1 answer='需要完成所有隐藏支线并击败隐藏首领，最终在第六章触发真结局动画[1]。'
+2026-12-23 08:55:17 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本怎么获得火神瞳？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-23 08:55:18 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='4.8版本怎么获得火神瞳？' answer='信息不足，无法回答'
+2026-12-23 08:55:24 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本玛拉妮怎么冲浪？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-23 08:55:26 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='4.8版本玛拉妮怎么冲浪？' answer='信息不足，无法回答'
+2026-12-23 08:55:33 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本黑熊精怎么打？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-23 08:55:35 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='4.8版本黑熊精怎么打？' answer='信息不足，无法回答'
+2026-12-23 08:55:41 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='4.8版本纳塔部族声望怎么提升？' game=genshin version=4.8 mode=full pool=15 parents=3
+2026-12-23 08:55:42 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='4.8版本纳塔部族声望怎么提升？' answer='信息不足，无法回答'
+2026-12-23 08:55:49 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本苦离果在哪里采集？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 08:55:49 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='5.0版本苦离果在哪里采集？' answer='信息不足，无法回答'
+2026-12-23 08:55:56 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本艾梅莉埃的专武是什么？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 08:55:57 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='5.0版本艾梅莉埃的专武是什么？' answer='信息不足，无法回答'
+2026-12-23 08:56:04 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本胡桃蒸发队怎么配队？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 08:56:12 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0版本胡桃蒸发队怎么配队？' game=genshin version=5.0 sources=1 answer='胡桃蒸发队在5.0深渊下半可以打出满星成绩，推荐用于单体首领「深邃拟态的魔像」，其弱点是草元素和火元素[1]。4.8的蒸'
+2026-12-23 08:56:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='5.0版本娜维娅带哪套新圣遗物？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 08:56:25 - Game RAG - INFO - rag_system.py:173:generate_answer - RAG 回答成功 query='5.0版本娜维娅带哪套新圣遗物？' game=genshin version=5.0 sources=1 answer='娜维娅在5.0版本没有新圣遗物提升，「回声之林夜话」的强度依旧在线[1]。'
+2026-12-23 08:56:32 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='原神6.0版本什么时候更新？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 08:56:34 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='原神6.0版本什么时候更新？' answer='信息不足，无法回答'
+2026-12-23 08:56:40 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='1.6版本黑天鹅的奥迹怎么叠加？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:56:41 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='1.6版本黑天鹅的奥迹怎么叠加？' answer='信息不足，无法回答'
+2026-12-23 08:56:47 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='1.6版本花火需要多少速度？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:56:48 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='1.6版本花火需要多少速度？' answer='信息不足，无法回答'
+2026-12-23 08:56:54 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='1.6版本匹诺康尼有多少个宝箱？' game=starrail version=1.6 mode=full pool=15 parents=3
+2026-12-23 08:56:55 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='1.6版本匹诺康尼有多少个宝箱？' answer='信息不足，无法回答'
+2026-12-23 08:57:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='2.0版本阮·梅需要多少击破特攻？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:57:02 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='2.0版本阮·梅需要多少击破特攻？' answer='信息不足，无法回答'
+2026-12-23 08:57:08 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='2.0版本黄金与机械怎么通关？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:57:09 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='2.0版本黄金与机械怎么通关？' answer='信息不足，无法回答'
+2026-12-23 08:57:15 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='2.0版本雪衣怎么获得？' game=starrail version=2.0 mode=full pool=15 parents=3
+2026-12-23 08:57:15 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='2.0版本雪衣怎么获得？' answer='信息不足，无法回答'
+2026-12-23 08:57:22 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑神话悟空1.0怎么联机？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:57:23 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='黑神话悟空1.0怎么联机？' answer='信息不足，无法回答'
+2026-12-23 08:57:30 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑神话悟空1.0怎么切换中文语音？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:57:31 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='黑神话悟空1.0怎么切换中文语音？' answer='信息不足，无法回答'
+2026-12-23 08:57:37 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='二郎神杨戬怎么打？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:57:39 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='二郎神杨戬怎么打？' answer='信息不足，无法回答'
+2026-12-23 08:57:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑神话悟空1.0有没有DLC新地图？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:57:46 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='黑神话悟空1.0有没有DLC新地图？' answer='信息不足，无法回答'
+2026-12-23 08:57:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='帮我写一首关于孙悟空的诗' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:57:53 - Game RAG - INFO - rag_system.py:109:generate_answer - 模型判断证据不足: query='帮我写一首关于孙悟空的诗' answer='信息不足，无法回答'
+2026-12-23 08:58:51 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 08:58:53 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 08:58:55 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 08:58:55 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 08:58:55 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 08:59:01 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='毒敌大王的精魄有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:05 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 08:59:12 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='毒敌大王的精魄有啥效果呀？' game=wukong version=1.0 sources=1 answer='毒敌大王的精魄使用后可以召唤毒敌大王协助战斗 20 秒，并附加毒属性伤害[2]。'
+2026-12-23 08:59:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的劈棍重击伤害咋算啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:25 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的劈棍重击伤害咋算啊？' game=wukong version=1.0 sources=1 answer='劈棍重击消耗 3 段棍势可以打出「劈棍·断」，伤害倍率为普通轻棍的 6 倍[1]。灵光点中优先点满「棍势」分支，可以让劈'
+2026-12-23 08:59:31 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，孙悟空开大招（立棍）的时候有啥效果和副作用呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:38 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，孙悟空开大招（立棍）的时候有啥效果和副作用呀？' game=wukong version=1.0 sources=1 answer='立棍可以让角色跳到棍子顶端，躲避地面范围攻击，立棍期间免疫地面伤害，但会持续消耗气力，气力耗尽后自动落下[1]。'
+2026-12-23 08:59:45 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的戳棍技能往前冲大概多远啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 08:59:51 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的戳棍技能往前冲大概多远啊？' game=wukong version=1.0 sources=1 answer='戳棍是向前突进约 8 米的攻击[1]。'
+2026-12-23 08:59:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，定身术打首领怪能定住多久啊？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:04 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，定身术打首领怪能定住多久啊？' game=wukong version=1.0 sources=1 answer='定身术可以定住敌人6秒，对首领的有效时间减半为3秒[1]。'
+2026-12-23 09:00:12 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，悟空的身外身法这个技能要耗啥资源啊？能变出几个分身呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:18 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，悟空的身外身法这个技能要耗啥资源啊？能变出几个分身呀？' game=wukong version=1.0 sources=1 answer='身外身法消耗所有棍势，制造 3 个分身协助战斗[1]。'
+2026-12-23 09:00:25 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='禁字法这个技能啊，加的是啥伤害？有啥限制不？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:32 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='禁字法这个技能啊，加的是啥伤害？有啥限制不？大佬求问！' game=wukong version=1.0 sources=1 answer='禁字法使用后20秒内无法使用其他法术，但普通攻击和棍法伤害提高40%，专门用于打破黄眉的金身[1]。'
+2026-12-23 09:00:39 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='猴哥变身能持续多久啊？下一次变身要等多久呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:45 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='猴哥变身能持续多久啊？下一次变身要等多久呀？' game=wukong version=1.0 sources=1 answer='变身持续 30 秒，冷却 120 秒[1]。'
+2026-12-23 09:00:52 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，初始葫芦能喝几口啊？每口回多少血呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:00:58 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，初始葫芦能喝几口啊？每口回多少血呀？' game=wukong version=1.0 sources=1 answer='初始葫芦可以喝 3 口，每口恢复 35% 最大生命值[1]。'
+2026-12-23 09:01:05 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，大力套四件套有啥效果呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:11 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，大力套四件套有啥效果呀？' game=wukong version=1.0 sources=1 answer='大力套四件套提供 30% 防御力并让铜头铁臂反击伤害翻倍[1]。'
+2026-12-23 09:01:18 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='大佬请问下，wukong前三章里各有多少个土地庙呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:25 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='大佬请问下，wukong前三章里各有多少个土地庙呀？' game=wukong version=1.0 sources=1 answer='第一章黑风山有5个土地庙，第二章黄风岭有7个，第三章小西天有9个[1]。'
+2026-12-23 09:01:31 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黑风山那个钟楼隐藏区域咋进去啊大佬？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:38 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='黑风山那个钟楼隐藏区域咋进去啊大佬？' game=wukong version=1.0 sources=1 answer='在黑风山「观音禅院」的土地庙可以通过敲钟三次进入隐藏区域「钟楼」[1]。'
+2026-12-23 09:01:44 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='九转还魂丹每周常本固定掉几个呀？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:01:51 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='九转还魂丹每周常本固定掉几个呀？' game=wukong version=1.0 sources=1 answer='九转还魂丹是复活道具，每周目固定获得 3 个，分别位于黑风山观音禅院宝箱、黄风岭隐藏洞窟和小西天雪山顶[1]。'
+2026-12-23 09:01:58 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='广智的试炼咋触发啊？大佬求问！' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 09:02:04 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='广智的试炼咋触发啊？大佬求问！' game=wukong version=1.0 sources=1 answer='在广智战斗前先去观音禅院敲钟三次，可以进入隐藏区域获得「避火罩」的升级材料[3]。'
+2026-12-23 09:02:42 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 09:02:42 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 09:02:42 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 09:02:42 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 09:02:42 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 09:02:42 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 09:02:42 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 09:02:45 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 09:02:46 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 09:02:46 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 09:02:46 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 09:02:46 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 09:02:47 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 09:02:47 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 09:02:47 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 09:02:47 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 09:02:47 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 09:02:47 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 09:02:47 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 09:02:53 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '玛拉妮带什么圣遗物？' -> '玛拉妮带什么圣遗物？'
+2026-12-23 09:02:53 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_exact] query='玛拉妮带什么圣遗物？'
+2026-12-23 09:02:53 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅需要堆多少效果命中？' best='黑天鹅需要多少效果命中？' bm25=4.823 softmax=0.868 overlap=0.67
+2026-12-23 09:02:53 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_bm25] query='黑天鹅需要堆多少效果命中？'
+2026-12-23 09:02:58 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='玛拉妮毕业面板要求是多少？' best='原神深渊满星要求是什么？' bm25=2.360 softmax=0.268 overlap=0.25
+2026-12-23 09:03:04 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='玛拉妮毕业面板要求是多少？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 09:03:08 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 09:03:15 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='玛拉妮毕业面板要求是多少？' game=genshin version=5.0 sources=1 answer='玛拉妮推荐面板为生命值 42000、暴击率 60%、暴击伤害 180%、元素充能效率 130%[1]。'
+2026-12-23 09:03:15 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='原神6.0版本什么时候更新？' best='原神5.0的新角色有哪些？' bm25=1.124 softmax=0.120 overlap=0.25
+2026-12-23 09:03:21 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='原神6.0版本什么时候更新？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 09:03:21 - Game RAG - INFO - rag_system.py:117:generate_answer - 模型判断证据不足: query='原神6.0版本什么时候更新？' answer='信息不足，无法回答'
+2026-12-23 09:03:27 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
+2026-12-23 09:03:31 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '黄眉的金身怎么破？' -> '黄眉的金身怎么破？'
+2026-12-23 09:03:31 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_exact] query='黄眉的金身怎么破？'
+2026-12-23 09:03:31 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
+2026-12-23 09:27:25 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 09:27:25 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 09:27:25 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 09:27:27 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 09:27:29 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 09:27:29 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 09:27:29 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 09:29:22 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='原神4.8版本最好用的角色是谁' best='原神5.0的新角色有哪些？' bm25=3.484 softmax=0.474 overlap=0.29
+2026-12-23 09:29:31 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='原神4.8版本最好用的角色是谁' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 09:29:35 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 09:29:36 - Game RAG - INFO - rag_system.py:117:generate_answer - 模型判断证据不足: query='原神4.8版本最好用的角色是谁' answer='信息不足，无法回答'
+2026-12-23 14:24:54 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 14:24:54 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 14:24:54 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 14:24:56 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 14:24:58 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 14:24:58 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 14:24:58 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 14:27:29 - Game RAG - INFO - redis_client.py:26:__init__ - Redis 连接成功: 192.168.88.101:6379/1
+2026-12-23 14:27:29 - Game RAG - INFO - faq_matcher.py:40:_load_and_build_redis_index - FAQ 精确索引构建完成: 69 条问题, 69 个归一化键
+2026-12-23 14:27:29 - Game RAG - INFO - models.py:19:__init__ - 加载 BGE-M3 嵌入模型: D:\PythonProject\GameRAG\models/bge-m3 (device=cpu)
+2026-12-23 14:27:32 - Game RAG - INFO - models.py:26:__init__ - 加载 BGE-Reranker 重排模型: D:\PythonProject\GameRAG\models/bge-reranker-large
+2026-12-23 14:27:34 - Game RAG - INFO - models.py:28:__init__ - 模型加载完成
+2026-12-23 14:27:34 - Game RAG - INFO - vector_store.py:49:_ensure_collection - 加载已有集合: gamerag_doc
+2026-12-23 14:27:34 - Game RAG - INFO - bm25_index.py:34:build - BM25 索引构建完成: 107 个子块, 5 个分组
+2026-12-23 14:27:38 - Game RAG - INFO - faq_matcher.py:140:match - FAQ 精确命中: '玛拉妮带什么圣遗物？' -> '玛拉妮带什么圣遗物？'
+2026-12-23 14:27:38 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_exact] query='玛拉妮带什么圣遗物？'
+2026-12-23 14:27:38 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
+2026-12-23 14:28:13 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黑天鹅需要堆多少效果命中？' best='黑天鹅需要多少效果命中？' bm25=4.823 softmax=0.868 overlap=0.67
+2026-12-23 14:28:13 - Game RAG - INFO - qa_system.py:68:query - FAQ 直接回答[faq_bm25] query='黑天鹅需要堆多少效果命中？'
+2026-12-23 14:28:13 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
+2026-12-23 14:28:26 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='黄眉金身阶段应该用什么法术？' best='黄眉的金身怎么破？' bm25=2.371 softmax=0.226 overlap=0.17
+2026-12-23 14:28:36 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 mode=full pool=15 parents=3
+2026-12-23 14:28:40 - Game RAG - INFO - llm_provider.py:22:get_llm - LLM 已创建: qwen-plus
+2026-12-23 14:28:47 - Game RAG - INFO - rag_system.py:181:generate_answer - RAG 回答成功 query='黄眉金身阶段应该用什么法术？' game=wukong version=1.0 sources=1 answer='黄眉金身阶段需要使用「禁字法」暂时封印自己的法术，才能打破它的金身[1]。'
+2026-12-23 14:28:47 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
+2026-12-23 14:30:52 - Game RAG - INFO - faq_matcher.py:124:_bm25_search - FAQ BM25 匹配: query='原神6.0版本什么时候更新？' best='原神5.0的新角色有哪些？' bm25=1.124 softmax=0.120 overlap=0.25
+2026-12-23 14:30:59 - Game RAG - INFO - retriever.py:134:retrieve - 检索完成 query='原神6.0版本什么时候更新？' game=genshin version=5.0 mode=full pool=15 parents=3
+2026-12-23 14:31:11 - Game RAG - INFO - rag_system.py:117:generate_answer - 模型判断证据不足: query='原神6.0版本什么时候更新？' answer='信息不足，无法回答'
+2026-12-23 14:31:11 - Game RAG - INFO - rag_api.py:203:websocket_endpoint - WebSocket 客户端断开
