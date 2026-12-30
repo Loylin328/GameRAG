@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30 16:55:27",
+  "docs": {
+    "genshin|4.8|genshin_4.8_build": {
+      "game_id": "genshin",
+      "version": "4.8",
+      "doc_id": "genshin_4.8_build",
+      "title": "原神 4.8 角色养成与配装指南",
+      "category": "角色养成",
+      "source_file": "genshin/4.8/build_guide.md",
+      "updated_at": "2026-07-10",
+      "doc_hash": "1d3a5404c00a58c8e901c55bb4df4be4c80dedae8a920a1a4a157c550c5e9bef",
+      "chunks": {
+        "genshin_4.8_build_p0_c0": "7bcf6bf22d89484ea75317acef26edb5446d0b14ad268d196097053f6b547a85",
+        "genshin_4.8_build_p0_c1": "820a2b926ef61c7c05fbaabc46a693b0dc00ff0c5aa53fd059095e4c28bf5153",
+        "genshin_4.8_build_p0_c2": "20ab167fc800358f28e1c0cf728068177437a6117ba52b57fcba1d06d189cdd7",
+        "genshin_4.8_build_p0_c3": "080697df121e399518758622fa9415d312c877e5d1455f1ef4ee4aec50556950",
+        "genshin_4.8_build_p1_c0": "5457eede394453268f324d4a7679f5299c03d0f8b3f124567d641341537f5fe0",
+        "genshin_4.8_build_p1_c1": "ca5e049e7c3f9acdb7db1a330e3ccc808db5477fc25d8808045cdc1d893a194e",
+        "genshin_4.8_build_p1_c2": "1585a8f8d42eec56d4f5da56597c887e7930dd7fe99bb704fe3ce62a5fb200fb",
+        "genshin_4.8_build_p1_c3": "5e655feaf39e2184d7943df7b3d6f74399077449c200e17d389b09a74c054a1a",
+        "genshin_4.8_build_p1_c4": "e13a0a4885b3dcb526acc9133270c36265c1aa1a101b33b92630dac7b8bbf8c1"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|4.8|genshin_4.8_combat": {
+      "game_id": "genshin",
+      "version": "4.8",
+      "doc_id": "genshin_4.8_combat",
+      "title": "原神 4.8 元素反应与配队速查",
+      "category": "战斗配队",
+      "source_file": "genshin/4.8/combat_guide.md",
+      "updated_at": "2026-07-10",
+      "doc_hash": "44eabb47973f1f6739b6aa56e0edfd71f79ddd002cc928843a0c081f63a49c58",
+      "chunks": {
+        "genshin_4.8_combat_p0_c0": "97d59b612a106f5c860a04c45df56e5ecf3172c6b7b4ee6c303e8aa47d1e5f79",
+        "genshin_4.8_combat_p0_c1": "c0b784c8737b5d6dbdc1164bf013fe1b61e0404e4110f6cb6b2b758ea3a709b0",
+        "genshin_4.8_combat_p0_c2": "91c2f46b96e2688688cf67c1fde1c1f05f2acc9c9ad944b82b24f5957a64305d",
+        "genshin_4.8_combat_p1_c0": "1d54f65b4225579953686228b30465a0c064cf4be66cb7c75bc99a45dff5f0f4",
+        "genshin_4.8_combat_p1_c1": "868c49a3d0203596c67314c9af37d940cc8d9342b8696d95ce0a83ce20e30cb3",
+        "genshin_4.8_combat_p1_c2": "d29970c00fd95d27076abc0814c719514a7cfcdbafce5494e61f90b6820858e3"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|4.8|genshin_4.8_explore": {
+      "game_id": "genshin",
+      "version": "4.8",
+      "doc_id": "genshin_4.8_explore",
+      "title": "原神 4.8 版本活动与材料采集指南",
+      "category": "探索采集",
+      "source_file": "genshin/4.8/exploration_event.md",
+      "updated_at": "2026-07-10",
+      "doc_hash": "fe502fbdb047ee5a127c40812e2c33a696dba613583c1ff81ce4bc1d57cb9023",
+      "chunks": {
+        "genshin_4.8_explore_p0_c0": "4cdeca4ec7d9866cafcac5c3c59d9da7d6dcab98bd6d821f8681478856729768",
+        "genshin_4.8_explore_p0_c1": "d1ec620c7bbf78de188026175d597c9ec3d7be8f46a0066414a77b7a8b633d3d",
+        "genshin_4.8_explore_p0_c2": "5e4cf00f9ddc0f372def907652d44117e3b6f5c474d0fef29307857f75abd377",
+        "genshin_4.8_explore_p1_c0": "ea249533b5caac19ecfe2916c3218433dc46a2adf93b439293c6cd282aeb4328",
+        "genshin_4.8_explore_p1_c1": "b4611a3bca4aeb39c5d4b553022e34ef78486cf31981d012b916ee7b9a304ab9",
+        "genshin_4.8_explore_p1_c2": "07f25299c65020009710da9da8ee90e5d7580767279aa6a564ff3a669be13301"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|5.0|genshin_5.0_build": {
+      "game_id": "genshin",
+      "version": "5.0",
+      "doc_id": "genshin_5.0_build",
+      "title": "原神 5.0 纳塔角色养成与配装指南",
+      "category": "角色养成",
+      "source_file": "genshin/5.0/build_guide.md",
+      "updated_at": "2026-09-12",
+      "doc_hash": "d0392fe329d4c8ddb9cc1fe9c3daeedb2a9882abc89d9cbcb22199f24b967d84",
+      "chunks": {
+        "genshin_5.0_build_p0_c0": "47373f9fc5f406c3ee47471b2ecf17009141b4a33d27c736ffb10b9d7d5ddefd",
+        "genshin_5.0_build_p0_c1": "b285dc96bf5835b766b04fd275b3374cb361523233029552be2c03e852aa34c3",
+        "genshin_5.0_build_p0_c2": "9a2d429da32f994901d5244895d1b56676b261c5210a3d0545b68b17679a75e1",
+        "genshin_5.0_build_p1_c0": "b9943b32d7a8b2bff2c377a5f32d845017e738196da2c9a5f729bd00eb71d381",
+        "genshin_5.0_build_p1_c1": "c54e3d1ea04518b958fd754aae32dd9bd9872de3e3e9ae414bd9477ea30ce540",
+        "genshin_5.0_build_p1_c2": "b81888518fc6bed990cd0f31fe411d781701feb149254f7102d4ac765f78a1b1",
+        "genshin_5.0_build_p1_c3": "72be30f0ec01f643b71d0c1b2d35bf566a780e7bac1c4334c6665f58aacfb13b"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|5.0|genshin_5.0_combat": {
+      "game_id": "genshin",
+      "version": "5.0",
+      "doc_id": "genshin_5.0_combat",
+      "title": "原神 5.0 夜魂体系配队与深渊攻略",
+      "category": "战斗配队",
+      "source_file": "genshin/5.0/combat_guide.md",
+      "updated_at": "2026-09-12",
+      "doc_hash": "d63137049e4c327b4913c865e643eab6d91075161416e3ccd5d23a86a69e7842",
+      "chunks": {
+        "genshin_5.0_combat_p0_c0": "807eeae43390e90dacb62eb0f4125db7ae2263e2e2718b868b380c860af903d6",
+        "genshin_5.0_combat_p0_c1": "fd95685ce967a864ac8478cf56818d5363292c512f5d87bf3bec6ec5363ba2c6",
+        "genshin_5.0_combat_p0_c2": "be77a3d62e20c3530c9061a4093991be04392195cc23c5d6f4fde9f6793cfa87",
+        "genshin_5.0_combat_p0_c3": "4581a84e0780e31f52f9343c6ec479112d35fcdb86a501f18b5b412e70c71a7a",
+        "genshin_5.0_combat_p1_c0": "f436d1e0392c81021d9e416031dc585abf9beda6d01bc00eec067e41c81e7330",
+        "genshin_5.0_combat_p1_c1": "c577d4965ddffd489e39a3c3c5320396812a305b5a8a66f88ab923320f039880",
+        "genshin_5.0_combat_p1_c2": "b35a242afdcdc86603f60556a42b7fabe081a93282346805699984cf9204377e"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|5.0|genshin_5.0_explore": {
+      "game_id": "genshin",
+      "version": "5.0",
+      "doc_id": "genshin_5.0_explore",
+      "title": "原神 5.0 纳塔探索与版本活动指南",
+      "category": "探索采集",
+      "source_file": "genshin/5.0/exploration_event.md",
+      "updated_at": "2026-09-12",
+      "doc_hash": "d9edf2a6ba549ff02fc4e9411684dc1062a88f3d4b5d719548022ab954ab5d8c",
+      "chunks": {
+        "genshin_5.0_explore_p0_c0": "9c472326f5ece30438679e37abc54bf457e57a8d91adbe7f6b21882b5dcff0c1",
+        "genshin_5.0_explore_p0_c1": "a80f5fa60a16a62ad81fd7971ea97c4f6308b7773aae6113a65977b114b82717",
+        "genshin_5.0_explore_p0_c2": "f59a333b964b97295396b4926dab0f7000d60c72eb6907ecbdb81814704b0f2b",
+        "genshin_5.0_explore_p0_c3": "8ccc799618e54b1e3c63ece0a7b3722071fcd695e6357718659851baae18c6bb",
+        "genshin_5.0_explore_p1_c0": "914fd9f3514a5cf7b18133b1b82daecdcfe0ca6940c6c738a5ec276e8bc15c96",
+        "genshin_5.0_explore_p1_c1": "3d2c8d27cf9bf40f9730666e5f1501950346b0648979e0a8c1ab72709d011108",
+        "genshin_5.0_explore_p1_c2": "d76e192da27c55577dc416a58e6626b45c48aef710e0a8b17859ce7a83c9025f",
+        "genshin_5.0_explore_p1_c3": "e39e51df04dec695dfb24288085f335f2301a3ee5e9b86048c27d9c74e75ecf5"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|7.3|genshin_7.3_build": {
+      "game_id": "genshin",
+      "version": "7.3",
+      "doc_id": "genshin_7.3_build",
+      "title": "原神 7.3 她所眷爱的世界：冰雷双系角色养成与配装指南",
+      "category": "角色养成",
+      "source_file": "genshin/7.3/build_guide.md",
+      "updated_at": "2026-12-30",
+      "doc_hash": "5573fd8ce5f11b52e2051cb8fed1ab119f7c2d4d42bf5847e6573700c9cfb0f3",
+      "chunks": {
+        "genshin_7.3_build_p0_c0": "c195ece4a1296b547d9279a336e426cf02a31be03fadea1a9bdbc32143e33938",
+        "genshin_7.3_build_p0_c1": "b6978e4a8c09509a7fa8eb836e450c96c777a418ec3c0478cd59624462e28e9e",
+        "genshin_7.3_build_p0_c2": "90e1d4d6a6805d97b0abe8ce371b9d4bdd729ef00f57cc3e9782db7b5e2a7cb1",
+        "genshin_7.3_build_p0_c3": "c22bf4fa6ff5e07d72ee16a7dd491c9e00d894e65687a55ce521887035684134",
+        "genshin_7.3_build_p1_c0": "f59f09e2b43ad192637df70876d82899ae8f84dec46cf70fd8ea1d97efb13b50",
+        "genshin_7.3_build_p1_c1": "049bb5f804e4e906e5c9e591d40952f1ef592f8b07a2b8f36c6cda57eeea1f71",
+        "genshin_7.3_build_p1_c2": "0708d8293e11df3d5870cb878ff82a0223fcc5eccdbe26a67ee9ac48f9bb2b1f",
+        "genshin_7.3_build_p2_c0": "72416cc98e9ff10059fe7d123a00f8aec16d02a595bedf39e5af80f0ad8e9a5f",
+        "genshin_7.3_build_p2_c1": "2354961df9411794598f0eb2c69bc176e7b88cb2c79f1d5a5ac57e2063b51b48",
+        "genshin_7.3_build_p2_c2": "2c1e6707d7c1fadde9b292573355dd5de8e3116c426f6ba0e98d233c57f18d1d",
+        "genshin_7.3_build_p2_c3": "370c579b52122428a4ae7470e90f9c72af2d0bf4c84285daab921887d30907cf"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|7.3|genshin_7.3_combat": {
+      "game_id": "genshin",
+      "version": "7.3",
+      "doc_id": "genshin_7.3_combat",
+      "title": "原神 7.3 星烁反应体系配队与深渊攻略",
+      "category": "战斗配队",
+      "source_file": "genshin/7.3/combat_guide.md",
+      "updated_at": "2026-12-30",
+      "doc_hash": "9593a10754091c303fae904a03b7faaba9f749c1a529a9353f1aaf969a977503",
+      "chunks": {
+        "genshin_7.3_combat_p0_c0": "cf15019ea0a5e1929ea29e9bcf800d1b0fa0d22efb97e32e50166aee4df8a1ce",
+        "genshin_7.3_combat_p0_c1": "e90af06f310f44a5cc51662277eedd6ac34536c932f31422529f3c08bf4308e7",
+        "genshin_7.3_combat_p0_c2": "838c9e128c425d9b29ba64a9bd34f705ee93bb62fdb842f20e60d9194680a907",
+        "genshin_7.3_combat_p0_c3": "1cea8e0e5a21e247e785ee91b2319e544bf2f38a89f53eabfaf77d0944f84bdf",
+        "genshin_7.3_combat_p1_c0": "b5574a8433304121961361d35c98bc355582a80d2ea6fcc70e67f593a53523d4",
+        "genshin_7.3_combat_p1_c1": "005679805e52ea5042bbafb19e2ba072b784796c6f02f9ad94664a2c2cfbc5a2",
+        "genshin_7.3_combat_p1_c2": "1df231e5866e750c51a8cbe4d011131f9dfc83d9bb167c550fb708dd06868be2",
+        "genshin_7.3_combat_p1_c3": "57a9096fe843002fa0fd3eb1148079aa8f82f5abe808c2f42e5a5e3180233718",
+        "genshin_7.3_combat_p2_c0": "f6a0582fdf06361f222677c26b840888de85448b5ac853760ac248176c98aa41",
+        "genshin_7.3_combat_p2_c1": "7155e520152abd2d59ac8f5ecb470256ce8beb7e128590533ac21823042981e7",
+        "genshin_7.3_combat_p2_c2": "c63f01bd7d210d0569ad17302c3585ca433ebbb1dd994047e741f14a2743e395",
+        "genshin_7.3_combat_p2_c3": "c80ce207909324e5870b211c61007793d0cb3b94908c1b9c765f15b17b3b4e0b"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "genshin|7.3|genshin_7.3_explore": {
+      "game_id": "genshin",
+      "version": "7.3",
+      "doc_id": "genshin_7.3_explore",
+      "title": "原神 7.3 至冬探索与版本内容指南",
+      "category": "探索采集",
+      "source_file": "genshin/7.3/exploration_event.md",
+      "updated_at": "2026-12-30",
+      "doc_hash": "fb5cd881d3cb9c01fedf72a61a51133ba7c1b4425e4e18d3813f2a432e1c75e9",
+      "chunks": {
+        "genshin_7.3_explore_p0_c0": "33b81312fd074d0097b53945763de396a841f135db1394fc660e941a2a98e24b",
+        "genshin_7.3_explore_p0_c1": "5669ee6fb219ce6f5e08ff538ed1901cf5a867235335e7858a3f658584621a37",
+        "genshin_7.3_explore_p0_c2": "c9b8e4be6d723e90b378cb922e9010b64eb0053757bf2258ce5d0fa1601b4cde",
+        "genshin_7.3_explore_p0_c3": "ed4889015101a572ee8b2443272c3d39145dc9829d89e4cb13aed521036a2e72",
+        "genshin_7.3_explore_p0_c4": "c7e7232121d670a92b0041fba795d1327e41f15f1338868994891511248df2a3",
+        "genshin_7.3_explore_p1_c0": "19599bd20b2279870522c2a890104f53fadf7819b962c2e46effe5c726dead7a",
+        "genshin_7.3_explore_p1_c1": "ccf2ca05a9b303397744fdb8fbdd934eaf2a24324a34efd304c1984ecc25a7c5",
+        "genshin_7.3_explore_p1_c2": "d598c6fdf95bc2b7e072b6c45f7333034943e842bcf40cc0f1accbf312b149f6",
+        "genshin_7.3_explore_p1_c3": "099c0d77b4aaf9d51e7f78ce653f1e53c011341fd60ac7868b18002872390fd0"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|1.6|starrail_1.6_build": {
+      "game_id": "starrail",
+      "version": "1.6",
+      "doc_id": "starrail_1.6_build",
+      "title": "崩坏：星穹铁道 1.6 角色养成与配装指南",
+      "category": "角色养成",
+      "source_file": "starrail/1.6/build_guide.md",
+      "updated_at": "2026-06-18",
+      "doc_hash": "72454952027d545820451e01fd0bd74cb77ca8ce9e1cd9bcbeba8c9fe4cfd735",
+      "chunks": {
+        "starrail_1.6_build_p0_c0": "a8027d27d43780d6e861c88d7ab58617c256204d9090e6f7b5ea11c0a2727eea",
+        "starrail_1.6_build_p0_c1": "e6d39ffe8c129d5f5bb7b57f5638b88b6f9ff2d673a662b5bc913bbb6c107448",
+        "starrail_1.6_build_p0_c2": "654d3ed55b2822679506a80d0c26c0a1c2e664383955d15507a9ea97f9531752",
+        "starrail_1.6_build_p0_c3": "ba5f9ce1433ea5a0840bb0c05dd98734c375d1d69ea1a35f9791ebd1222448b5",
+        "starrail_1.6_build_p1_c0": "6313ffd6ed8f71a7726deeca3814a12863755db06c8ae8922e213eb4bf013b0d",
+        "starrail_1.6_build_p1_c1": "38d8ecbb16ec92d796117157d66b2e8f1f1d5e35981b8a9225a27deb7bae8b61",
+        "starrail_1.6_build_p1_c2": "63fa874daafe5effde71b63a79bf044ac3bc6cbcb32aaa753c40bbe3b44f7501",
+        "starrail_1.6_build_p1_c3": "d34c81efb930a511e3b77aaf95b40720f8dedcd698ee525f2239da4840fa6818"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|1.6|starrail_1.6_combat": {
+      "game_id": "starrail",
+      "version": "1.6",
+      "doc_id": "starrail_1.6_combat",
+      "title": "崩坏：星穹铁道 1.6 击破队与追击队配队速查",
+      "category": "战斗配队",
+      "source_file": "starrail/1.6/combat_guide.md",
+      "updated_at": "2026-06-18",
+      "doc_hash": "622c4af3794cc4ea8d0a3e43ccfbeebeb8ab3134aa0e8f700f29c9579bcd5009",
+      "chunks": {
+        "starrail_1.6_combat_p0_c0": "ffafbe386888f8bec1a1476c2551a2684c2e0fe28dbdd29fbabbf907b9b25eca",
+        "starrail_1.6_combat_p0_c1": "7cf749fa500cc75e54836e5a5b987905a7cd1b6340305d09ba0cb08e430495e0",
+        "starrail_1.6_combat_p0_c2": "047fd75683cde2fce46c6016b976b739e26df59138ad12cb8f8458e0b4e0b7cd",
+        "starrail_1.6_combat_p1_c0": "853edebc571b3ab57106df644083e5216618ff3629a73d0344bd95a3b0a4aec0",
+        "starrail_1.6_combat_p1_c1": "9a8dd92b81c9a668ce72e7053fb307e1e7dc911dc48c3e51cc9163d0f7630571",
+        "starrail_1.6_combat_p1_c2": "5ed0a5f9d89263c7b67cd29bf4bf5305db07343120a41debd7c0fc84e29fb3b7"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|1.6|starrail_1.6_event": {
+      "game_id": "starrail",
+      "version": "1.6",
+      "doc_id": "starrail_1.6_event",
+      "title": "崩坏：星穹铁道 1.6 模拟宇宙与活动指南",
+      "category": "版本活动",
+      "source_file": "starrail/1.6/event_guide.md",
+      "updated_at": "2026-06-18",
+      "doc_hash": "d4a4e3df785c4aac241250cacc406ca9339a91a7ce0bf6b593cf8dcf2644a347",
+      "chunks": {
+        "starrail_1.6_event_p0_c0": "21394c10e1811d7ef98793bb8bbb2c8da0b3cb274434a1136f18ab6d220331e2",
+        "starrail_1.6_event_p0_c1": "d64c82d4d51dbde9048ecfdfde33f7ff816226cc838633680f7a52c58ae7ffcc",
+        "starrail_1.6_event_p0_c2": "9413fb938cfd992c68e3f87ce413b3897eed74a74b19e582cd208dfbf8ffc802",
+        "starrail_1.6_event_p0_c3": "c0bfde8caa4bc2d890f97c1720405b55a77e889947a9fca5368e6511f1313c89",
+        "starrail_1.6_event_p1_c0": "f289f22c0dd3ed892e0b40394c99008406413c43e23517b4920af3fb3e5e7e65",
+        "starrail_1.6_event_p1_c1": "0ef071dcf1c788949e39e2e764c8f8f8766448985a5b1839551fbddedab297c2",
+        "starrail_1.6_event_p1_c2": "6c03ebd45f173847a09f6ad847641fe84e0ddfb0a63d25b240bea00226f98ba5"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|2.0|starrail_2.0_build": {
+      "game_id": "starrail",
+      "version": "2.0",
+      "doc_id": "starrail_2.0_build",
+      "title": "崩坏：星穹铁道 2.0 角色养成与配装指南",
+      "category": "角色养成",
+      "source_file": "starrail/2.0/build_guide.md",
+      "updated_at": "2026-08-02",
+      "doc_hash": "4e01b45f35dbad6fe22b46fd1b69933e755b5ebe1805af18a8e16a04a1d2fa95",
+      "chunks": {
+        "starrail_2.0_build_p0_c0": "57d94ab92dcf9cef26f25a6c994747e12157688dae0cc7090b7b56da903ddff1",
+        "starrail_2.0_build_p0_c1": "b24e9e2251ead8e6415b50c0832b6f314a7c6f3f4cfbc81483fce39e0caba40e",
+        "starrail_2.0_build_p0_c2": "e0459e5dd1ca61abc63bbdb370c62d3cf8740bab7f7faaea6e55028a3454d5f6",
+        "starrail_2.0_build_p0_c3": "4c8f1a238e04608c6a2fdfcd5c9306af2f9c9aadc6271e63390408ddbb12b1af",
+        "starrail_2.0_build_p1_c0": "e94b81575799d8b0370ab9484d521c011900465e542ee9e65f00ba29b4492e0d",
+        "starrail_2.0_build_p1_c1": "757f353af8647c7490f97f02b65ac198bb56e9cd9e390c703cdf765e50c3b50c",
+        "starrail_2.0_build_p1_c2": "78e1c8ee70070ba1e41eddeed05320ff5cb6f3140659a863854f78ebe6d69592",
+        "starrail_2.0_build_p1_c3": "427a049b6cdfe49ccaea73ff738f11fde51c8a3d7b343144c784a843b52fc9a4"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|2.0|starrail_2.0_combat": {
+      "game_id": "starrail",
+      "version": "2.0",
+      "doc_id": "starrail_2.0_combat",
+      "title": "崩坏：星穹铁道 2.0 持续伤害队与直伤队配队速查",
+      "category": "战斗配队",
+      "source_file": "starrail/2.0/combat_guide.md",
+      "updated_at": "2026-08-02",
+      "doc_hash": "01d97d0ea7c796757d9bfe07e9c6cefc2a000c029abc85f28d4868a1fa631899",
+      "chunks": {
+        "starrail_2.0_combat_p0_c0": "fa1fd45cc65ede70c1d2edb9032afa0c0225f5a87441585ce2ded79e379a232d",
+        "starrail_2.0_combat_p0_c1": "c72f49dcd26fe7fb1eef16b749fa17779a17239275f3f9e82e690c079fc06170",
+        "starrail_2.0_combat_p0_c2": "fa7aac95e61805c4a633398668a8d27696346a7790210b2d33ed7ca2fadf1417",
+        "starrail_2.0_combat_p1_c0": "2cbd17a449540b9743d1650f223d5e1500c08e8900de72886d67fe9dec3bb2bc",
+        "starrail_2.0_combat_p1_c1": "41834cd59e6625508ed9d5fd0f38dbaae5f02fee78103af7ac984658cc8b36ce",
+        "starrail_2.0_combat_p1_c2": "b2085305b9a502cc2056f54f9c139ceb516bddabcc2439989d4ecf4fd86fe2bb"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "starrail|2.0|starrail_2.0_event": {
+      "game_id": "starrail",
+      "version": "2.0",
+      "doc_id": "starrail_2.0_event",
+      "title": "崩坏：星穹铁道 2.0 匹诺康尼探索与活动指南",
+      "category": "版本活动",
+      "source_file": "starrail/2.0/event_guide.md",
+      "updated_at": "2026-08-02",
+      "doc_hash": "939fd07c42e81fdec28bc16e497596415622d6cdf49db0a92344577245fa2411",
+      "chunks": {
+        "starrail_2.0_event_p0_c0": "8186e68781c472fe63edbca4ffeef6c3c40a18f5ad70e7f3513c09025f2436fa",
+        "starrail_2.0_event_p0_c1": "ade7e82748a33a5af817e00a6cf60fc035f3e93acf848cdc71f7af2a354ac73a",
+        "starrail_2.0_event_p0_c2": "af2c6c7cb94210e9743f516c27d11d0e3ed9b7d6ff492634ab17a33df67bf686",
+        "starrail_2.0_event_p0_c3": "27fc9a9656db7f2f7fa638ee6f61728a7c012c3fb5fb14ce689abbfed1cf7933",
+        "starrail_2.0_event_p1_c0": "dd8310007ba895617883700e20f9ae1d191afc2a1ee0cee8c31406fd0d4d6bb6",
+        "starrail_2.0_event_p1_c1": "c16144e9580ef0455b0ebfe7349dee9546f7e01f41c77f7adb6ac2c0cb6fffbf",
+        "starrail_2.0_event_p1_c2": "67e5b74c33917bd54c7ee8cdb2abad93ced974dc462e7b22e408a5f27f75113a",
+        "starrail_2.0_event_p1_c3": "f81642cee2430dcea87f41e4df23555efcbe01f6297981bb27b386f77717c20a"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "wukong|1.0|wukong_1.0_boss": {
+      "game_id": "wukong",
+      "version": "1.0",
+      "doc_id": "wukong_1.0_boss",
+      "title": "黑神话：悟空 1.0 首领战机制与打法指南",
+      "category": "首领攻略",
+      "source_file": "wukong/1.0/boss_guide.md",
+      "updated_at": "2026-05-20",
+      "doc_hash": "4264c23ed49f374d850b1b847565102c02056cdffb34e443af3c60875d3e6985",
+      "chunks": {
+        "wukong_1.0_boss_p0_c0": "c0e9dad27589c02e0d8d2f31d024f497789e309279a435de8d9f6e02da00aca8",
+        "wukong_1.0_boss_p0_c1": "983240924eba1454a45c0b162203d24b473ae60296a70c13379b01fae2269696",
+        "wukong_1.0_boss_p0_c2": "24be7e1dcc07bb7f09f0c13a7ce1d2e23c05e865c616d64413101e97dadc1102",
+        "wukong_1.0_boss_p1_c0": "b947c3ea09765551eec10db480e54d3188a65f7ac5e46d34e82e518c20e0c778",
+        "wukong_1.0_boss_p1_c1": "c5fb27d25b649ab562040d318ecb6a8c6e3293ce4dbf6023c072283bb667cf06",
+        "wukong_1.0_boss_p1_c2": "b85b3e2825983b55b3dda0752575e04ef6aa9757d304ae55159cefc6197cd8a8"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "wukong|1.0|wukong_1.0_build": {
+      "game_id": "wukong",
+      "version": "1.0",
+      "doc_id": "wukong_1.0_build",
+      "title": "黑神话：悟空 1.0 棍法、法术与装备搭配指南",
+      "category": "角色养成",
+      "source_file": "wukong/1.0/build_guide.md",
+      "updated_at": "2026-05-20",
+      "doc_hash": "4750dbbc15d1c40dda537d57ce8d54f11b9abd640c7f1800a117ceac4bfd5c24",
+      "chunks": {
+        "wukong_1.0_build_p0_c0": "c60988a53f77f5c6a82a03537eba4c947aeb12a46818a31c00b23014f9ecd870",
+        "wukong_1.0_build_p0_c1": "4fbc783b2e4da270eb9599d2eea72415363a9ef7c62c7ed76e0076f7bc0215bb",
+        "wukong_1.0_build_p0_c2": "f233997a0673d97762b391431fbe669c3308a21634a6cc8ba2ebf988287e561c",
+        "wukong_1.0_build_p0_c3": "ffce1d2ab5eb6b6a55003b2e759685c094628d5a32aa8a88db78bdfabfb5126b",
+        "wukong_1.0_build_p1_c0": "666d951a23e5a08d060db1007974f460c4417f1f067ff5404f1914b9e9380ccb",
+        "wukong_1.0_build_p1_c1": "d0c1201f059e6b78d6c882dae3a1f94c712d2380af6983a7e1913e0956b38c94",
+        "wukong_1.0_build_p1_c2": "b9d0132ca678fea17c47290b532298a3739d5bd138af2db7fdc9d45d38eba426",
+        "wukong_1.0_build_p1_c3": "f6e822cf888f06d86977f242b008c27eaa0fe3f95d2fd3514c3e87fcf775ad8b"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    },
+    "wukong|1.0|wukong_1.0_collect": {
+      "game_id": "wukong",
+      "version": "1.0",
+      "doc_id": "wukong_1.0_collect",
+      "title": "黑神话：悟空 1.0 地图探索与材料收集指南",
+      "category": "探索采集",
+      "source_file": "wukong/1.0/collect_guide.md",
+      "updated_at": "2026-05-20",
+      "doc_hash": "fe89e9fe3a5d09af329d43e5a44c7287b110ead0bd2c3a3e9a665e6254bd9a8a",
+      "chunks": {
+        "wukong_1.0_collect_p0_c0": "83d792233025f6f813823293b823226938acd03a14f81d51caebcb2b5cea5f62",
+        "wukong_1.0_collect_p0_c1": "fa2eb20df5ce1177c119fd776f7848b267fa5b21cb1be7532d903431d6406b6f",
+        "wukong_1.0_collect_p0_c2": "56eade828a2121ea24ec5e0579626aa1cca8d96635730239c05d245c79c5c2f7",
+        "wukong_1.0_collect_p0_c3": "688266a655eb1c07e9daf1bbb4006c076c53fea939f30d3c7ddd95f7b63087fc",
+        "wukong_1.0_collect_p1_c0": "e3c6069f6c3d70205d5ce6a4d2cc789a2f8373045b4f9e96a30612f2eb27f734",
+        "wukong_1.0_collect_p1_c1": "6eb74fc3a481829fb1fedecfa5c51fe7c43900ad8ac7791932c5c7e585b4b2ca",
+        "wukong_1.0_collect_p1_c2": "2572a96a2234a9c81511bb474b00eddc41907f352692ca05bf85a277f9cdf753"
+      },
+      "last_synced_at": "2026-12-30 16:55:27"
+    }
+  }
+}

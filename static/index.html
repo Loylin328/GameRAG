@@ -522,7 +522,8 @@ const state = {
   historyLoaded: new Set(),
   stats: null,
   health: { ok: false, status: "loading" },
-  sending: false
+  sending: false,
+  userTouched: false   // 用户是否手动选过游戏/版本；否则服务端返回新版本时自动切到 latest
 };
 
 /* ============================== DOM 引用 ============================== */
@@ -629,6 +630,16 @@ function ensureSelection(){
     state.selectedVersion = g.latest || g.versions.slice(-1)[0];
   }
 }
+function applyGameList(games){
+  state.games = games;
+  if (!state.userTouched) {
+    const g = games.find(x => x.game_id === state.selectedGame) || games[0];
+    state.selectedGame = g.game_id;
+    state.selectedVersion = g.latest || g.versions.slice(-1)[0];
+  } else {
+    ensureSelection();
+  }
+}
 function renderGames(){
   els.gameList.innerHTML = "";
   state.games.forEach(g => {
@@ -654,13 +665,14 @@ function renderVersionPills(){
     btn.className = "ver-pill" + (v === state.selectedVersion ? " active" : "");
     btn.innerHTML = `${v === g.latest ? "<i></i>" : ""}<span>${escapeHtml(v)}</span>`;
     btn.title = v === g.latest ? "最新版本" : "版本 " + v;
-    btn.addEventListener("click", () => { state.selectedVersion = v; renderVersionPills(); updateContextText(); });
+    btn.addEventListener("click", () => { state.userTouched = true; state.selectedVersion = v; renderVersionPills(); updateContextText(); });
     els.versionRow.appendChild(btn);
   });
 }
 function selectGame(gameId){
   const g = state.games.find(x => x.game_id === gameId);
   if (!g) return;
+  state.userTouched = true;
   state.selectedGame = gameId;
   if (!g.versions.includes(state.selectedVersion)) state.selectedVersion = g.latest || g.versions.slice(-1)[0];
   renderGames(); renderVersionPills(); updateContextText();
@@ -676,6 +688,7 @@ function updateContextText(){
 function askExample(ex){
   if (state.sending) { toast("正在生成回答，请稍候"); return; }
   if (state.games.some(g => g.game_id === ex.game)) {
+    state.userTouched = true;
     state.selectedGame = ex.game;
     const g = state.games.find(x => x.game_id === ex.game);
     state.selectedVersion = g.versions.includes(ex.version) ? ex.version : (g.latest || g.versions.slice(-1)[0]);
@@ -1214,6 +1227,19 @@ async function sendMessage(){
   if (!state.health.ok) { toast("服务尚未就绪，请稍候再试"); return; }
   if (!state.selectedGame) { toast("请先选择游戏与版本"); return; }
 
+  // 问题里明确提到某个已收录版本且与当前选择不一致时，自动切换到该版本，避免版本过滤错位
+  const gameObj = state.games.find(g => g.game_id === state.selectedGame);
+  if (gameObj && state.selectedVersion) {
+    const mentioned = Array.from(new Set(text.match(/\d+\.\d+/g) || []))
+      .filter(v => gameObj.versions.includes(v));
+    if (mentioned.length === 1 && mentioned[0] !== state.selectedVersion && !text.includes(state.selectedVersion)) {
+      state.selectedVersion = mentioned[0];
+      state.userTouched = true;
+      renderVersionPills();
+      updateContextText();
+      toast(`检测到问题提及版本 ${state.selectedVersion}，已自动切换版本`);
+    }
+  }
   const token = ++activeSend;
   const sid = state.activeSessionId;
   const gameId = state.selectedGame;
@@ -1423,8 +1449,7 @@ async function init(){
   // 从服务端刷新游戏 / 版本列表（失败时保留内置默认列表）
   fetchWithTimeout("/api/games", {}, 8000).then(res => {
     if (res && Array.isArray(res.games) && res.games.length) {
-      state.games = res.games;
-      ensureSelection();
+      applyGameList(res.games);
       renderGames();
       renderVersionPills();
       updateContextText();

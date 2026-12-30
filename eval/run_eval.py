@@ -560,13 +560,29 @@ def stage_report(items):
             r for r in rag_rows
             if r.get("verification_passed") or (r.get("refusal_reason") or "").startswith("引用核验未通过")
         ]
-        # 答案与 gold_evidence 的字面重合（辅助指标，衡量回答是否切题）
-        evidence_hit = []
+        # 标注一致性指标：
+        # 1) 回答与人工标注证据句一致（归一化后 gold_evidence 是否出现在回答中）
+        # 2) 引用来源命中人工标注 gold_doc_ids
+        # 3) 可回答/不可回答判定与人工标注一致率
+        items_by_id = {it["id"]: it for it in items}
+
+        def _norm(s):
+            return re.sub(r"[\s，。；：、,.;:!?！？「」『』《》()（）\"\'“”‘’]", "", s or "")
+
+        evidence_hit, source_doc_hit = [], []
         for r in returned:
-            ev = next((it.get("gold_evidence") for it in items if it["id"] == r["id"]), None) or []
+            it = items_by_id.get(r["id"]) or {}
+            ev = it.get("gold_evidence") or []
             if ev:
-                ans = r.get("answer") or ""
-                evidence_hit.append(1.0 if any(e and e[:8] in ans for e in ev) else 0.0)
+                ans_norm = _norm(r.get("answer") or "")
+                evidence_hit.append(1.0 if any(_norm(e) and _norm(e) in ans_norm for e in ev) else 0.0)
+            gold_docs = set(it.get("gold_doc_ids") or [])
+            src_docs = {s.get("doc_id") for s in (r.get("sources") or []) if s.get("doc_id")}
+            if gold_docs:
+                source_doc_hit.append(1.0 if (gold_docs & src_docs) else 0.0)
+        unans_refused = sum(1 for r in unans_rows if r["refused"])
+        decision_consistent = len(returned) + unans_refused
+        decision_total = len(rag_rows) + len(unans_rows)
         report["answer"] = {
             "rag_total": len(rag_rows),
             "answered": len(returned),
@@ -587,11 +603,15 @@ def stage_report(items):
             "avg_claim_support_ratio_answered": round(mean([r.get("support_ratio") for r in returned]), 4),
             "avg_semantic_answered": round(mean([r.get("avg_semantic") for r in returned]), 4),
             "unanswerable_total": len(unans_rows),
-            "unanswerable_refused": sum(1 for r in unans_rows if r["refused"]),
+            "unanswerable_refused": unans_refused,
             "unanswerable_refusal_rate": round(
-                sum(1 for r in unans_rows if r["refused"]) / max(1, len(unans_rows)), 4
+                unans_refused / max(1, len(unans_rows)), 4
             ) if unans_rows else 0.0,
             "answer_evidence_hit_rate": round(mean(evidence_hit), 4) if evidence_hit else None,
+            "returned_source_doc_hit_rate": round(mean(source_doc_hit), 4) if source_doc_hit else None,
+            "decision_consistent": decision_consistent,
+            "decision_total": decision_total,
+            "decision_consistency_rate": round(decision_consistent / max(1, decision_total), 4),
             "avg_answer_latency": round(mean([r.get("elapsed") for r in rag_rows]), 2),
             "p95_answer_latency": round(
                 sorted([r.get("elapsed", 0) for r in rag_rows])[int(0.95 * (len(rag_rows) - 1))], 2
@@ -653,9 +673,13 @@ def stage_report(items):
         lines.append(f"| 返回答案平均逐句支持比例 | {pct(a['avg_claim_support_ratio_answered'])} |")
         lines.append(f"| 返回答案平均语义相似度 | {a['avg_semantic_answered']:.4f} |")
         lines.append(f"| 拒答构成 | {json.dumps(a['refusal_breakdown'], ensure_ascii=False)} |")
+        lines.append(f"| 可回答集误拒率 | {pct(a['refusal_rate'])}（{a['refused']}/{a['rag_total']}） |")
         lines.append(f"| 不可回答集拒答率 | {pct(a['unanswerable_refusal_rate'])}（{a['unanswerable_refused']}/{a['unanswerable_total']}） |")
+        lines.append(f"| 判定与人工标注一致率（可回答/不可回答） | {pct(a['decision_consistency_rate'])}（{a['decision_consistent']}/{a['decision_total']}） |")
         if a.get("answer_evidence_hit_rate") is not None:
-            lines.append(f"| 回答命中标注证据句比例（辅助） | {pct(a['answer_evidence_hit_rate'])} |")
+            lines.append(f"| 回答与人工标注证据句一致率 | {pct(a['answer_evidence_hit_rate'])} |")
+        if a.get("returned_source_doc_hit_rate") is not None:
+            lines.append(f"| 引用来源命中标注文档比例 | {pct(a['returned_source_doc_hit_rate'])} |")
         lines.append(f"| 平均回答耗时 | {a['avg_answer_latency']} s（P95 {a['p95_answer_latency']} s） |\n")
 
     with open(os.path.join(EVAL_DIR, "report.md"), "w", encoding="utf-8") as f:

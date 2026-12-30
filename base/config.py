@@ -43,9 +43,16 @@ class Config:
         self.MILVUS_COLLECTION = self.config.get("milvus", "collection_name", fallback="gamerag_doc")
 
         # 数据目录
+        self.DATA_DIR = get_abs_path("game_rag/data")
         self.GUIDES_DIR = get_abs_path(self.config.get("data", "guides_dir", fallback="game_rag/data/guides"))
         self.FAQ_CSV = get_abs_path(self.config.get("data", "faq_csv", fallback="game_rag/data/faq/game_faq.csv"))
         self.EVAL_FILE = get_abs_path(self.config.get("data", "eval_file", fallback="game_rag/data/eval/eval_set.jsonl"))
+        # 增量入库与数据源监控
+        self.INGEST_STATE_FILE = os.path.join(self.DATA_DIR, "ingest_state.json")
+        self.INGEST_REPORT_FILE = get_abs_path("logs/ingest_report.json")
+        self.MANIFEST_FILE = os.path.join(self.DATA_DIR, "manifest.json")
+        self.SOURCES_FILE = os.path.join(self.DATA_DIR, "sources.json")
+        self.WATCH_STATE_FILE = os.path.join(self.DATA_DIR, ".state", "watch_state.json")
 
         # 模型
         self.LLM_MODEL = self.config.get("model", "dashscope_model", fallback="qwen-plus")

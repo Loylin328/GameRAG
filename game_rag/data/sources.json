@@ -1,0 +1,52 @@
+{
+  "note": "版本监控源配置：type=api 时按接口 JSON 解析（items_path 指向列表，字段可配）；type=html 时直接抓页面 HTML 用 version_regex 匹配。官网动态渲染页面请优先配置其数据接口或公告详情页。",
+  "games": {
+    "genshin": {
+      "name": "原神",
+      "sources": [
+        {
+          "name": "官网新闻列表接口（最新）",
+          "type": "api",
+          "url": "https://act-api-takumi-static.mihoyo.com/content_v2_user/app/16471662a82d418a/getContentList",
+          "params": {
+            "iAppId": 43,
+            "iChanId": 719,
+            "iPageSize": 30,
+            "iPage": 1,
+            "sLangKey": "zh-cn"
+          },
+          "headers": {
+            "Referer": "https://ys.mihoyo.com/"
+          },
+          "items_path": "data.list",
+          "id_field": "iInfoId",
+          "title_field": "sTitle",
+          "date_field": "dtStartTime",
+          "version_regex": "(\\d+\\.\\d+)[」】)]?\\s*版本"
+        }
+      ]
+    },
+    "starrail": {
+      "name": "崩坏：星穹铁道",
+      "sources": [
+        {
+          "name": "官网新闻公告",
+          "type": "html",
+          "url": "https://sr.mihoyo.com/news",
+          "version_regex": "(\\d+\\.\\d+)\\s*版本"
+        }
+      ]
+    },
+    "wukong": {
+      "name": "黑神话：悟空",
+      "sources": [
+        {
+          "name": "官网新闻",
+          "type": "html",
+          "url": "https://www.heishenhua.com/",
+          "version_regex": "(\\d+\\.\\d+)\\s*(?:版本|更新)"
+        }
+      ]
+    }
+  }
+}

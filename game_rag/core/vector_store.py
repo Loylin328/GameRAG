@@ -117,6 +117,18 @@ class VectorStore:
         logger.info(f"向量库 upsert {total} 个子块")
         return total
 
+    def delete_ids(self, ids: List[str], batch_size: int = 500) -> int:
+        """按主子块 id 批量删除（增量同步清理已移除/重切后的旧子块）。"""
+        ids = [str(i) for i in ids if i]
+        if not ids:
+            return 0
+        for start in range(0, len(ids), batch_size):
+            batch = ids[start:start + batch_size]
+            self.client.delete(collection_name=self.collection_name, ids=batch)
+        self.client.load_collection(self.collection_name)
+        logger.info(f"向量库删除 {len(ids)} 个子块")
+        return len(ids)
+
     def dense_search(
         self,
         query: str,

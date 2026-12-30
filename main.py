@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import time
 import traceback
 
 current_file = os.path.abspath(__file__)
@@ -9,7 +10,11 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from base import Config, logger
-from game_rag.core.document_loader import load_documents, process_documents
+from game_rag.core.document_loader import load_documents
+from game_rag.core.incremental import (
+    build_manifest, build_plan, build_report, format_plan_lines,
+    load_json, save_json, snapshot_state,
+)
 from game_rag.core.vector_store import VectorStore
 from game_rag.faq.mysql_client import MysqlClient
 from game_rag.faq.redis_client import RedisClient
@@ -27,10 +32,48 @@ def init_faq_only():
     mysql.close()
 
 
-def ingest(data_dir: str = None, rebuild: bool = False):
-    """离线数据处理：FAQ 入库 → 攻略文档切分 → BGE-M3 向量化入 Milvus。"""
-    logger.info("========== 开始离线数据处理 ==========")
-    # 1. FAQ：MySQL + Redis
+def ingest(data_dir: str = None, rebuild: bool = False, dry_run: bool = False):
+    """离线数据处理（增量）：FAQ 入库 → 文档哈希对比 → 只重算变化子块入 Milvus。
+
+    - 默认增量：按文档/子块内容哈希与上次状态比对，未变化文档完全跳过（不加载模型、不写库）
+    - --rebuild：删除重建 Milvus 集合并全量重算
+    - --dry-run：只输出变更清单，不写 MySQL/Redis/Milvus/状态文件
+    """
+    started = time.time()
+    logger.info("========== 开始离线数据处理（增量模式） ==========")
+
+    # 1. 文档加载 + 增量计划（纯切分，不加载模型）
+    docs = load_documents(data_dir) if data_dir else load_documents()
+    state = load_json(Config.INGEST_STATE_FILE, {"version": 1, "docs": {}})
+    plan = build_plan(docs, state, rebuild=rebuild)
+
+    parent_map, bad_child = {}, []
+    for chunks in plan["doc_chunks"].values():
+        for c in chunks:
+            parent_map.setdefault(c["parent_id"], c["parent_content"])
+            if not (Config.CHILD_CHUNK_MIN <= len(c["text"]) <= Config.CHILD_CHUNK_MAX):
+                bad_child.append(c["id"])
+    bad_parent = [p for p, t in parent_map.items()
+                  if not (Config.PARENT_CHUNK_MIN <= len(t) <= Config.PARENT_CHUNK_MAX)]
+    all_chunks = [c for chunks in plan["doc_chunks"].values() for c in chunks]
+    logger.info(
+        f"切分统计: 文档 {len(docs)} 篇, 父块 {len(parent_map)} 个, 子块 {len(all_chunks)} 个, "
+        f"越界父块 {len(bad_parent)}, 越界子块 {len(bad_child)}"
+    )
+    if bad_parent or bad_child:
+        raise RuntimeError(f"切分越界: parents={bad_parent[:3]}, children={bad_child[:3]}")
+
+    plan_lines = format_plan_lines(plan, len(docs))
+    for line in plan_lines:
+        print(line)
+
+    if dry_run:
+        print("DRY-RUN：未写入 FAQ / Milvus / 状态文件。")
+        report = build_report(plan, len(docs), started, rebuild, True, 0, 0, None)
+        save_json(Config.INGEST_REPORT_FILE, report)
+        return report
+
+    # 2. FAQ：MySQL + Redis（数量小，直接幂等导入）
     mysql = MysqlClient()
     n_faq = mysql.import_faq_csv(Config.FAQ_CSV)
     redis = RedisClient()
@@ -38,30 +81,40 @@ def ingest(data_dir: str = None, rebuild: bool = False):
     FaqMatcher(mysql, redis)
     mysql.close()
 
-    # 2. 攻略文档加载与分层切分
-    docs = load_documents(data_dir) if data_dir else load_documents()
-    chunks = process_documents(docs)
-    parent_map = {}
-    for c in chunks:
-        parent_map.setdefault(c["parent_id"], c["parent_content"])
-    bad_parent = [p for p, t in parent_map.items() if not (Config.PARENT_CHUNK_MIN <= len(t) <= Config.PARENT_CHUNK_MAX)]
-    bad_child = [c["id"] for c in chunks if not (Config.CHILD_CHUNK_MIN <= len(c["text"]) <= Config.CHILD_CHUNK_MAX)]
-    logger.info(
-        f"切分统计: 文档 {len(docs)} 篇, 父块 {len(parent_map)} 个, 子块 {len(chunks)} 个, "
-        f"越界父块 {len(bad_parent)}, 越界子块 {len(bad_child)}"
-    )
-    if bad_parent or bad_child:
-        raise RuntimeError(f"切分越界: parents={bad_parent[:3]}, children={bad_child[:3]}")
-
-    # 3. Milvus 入库
-    store = VectorStore()
+    # 3. Milvus：仅当有变更（或全量重建）时才加载模型并写库
+    store, embedded, deleted, count = None, 0, 0, None
     if rebuild:
+        store = VectorStore()
         store.drop_collection()
-    added = store.add_chunks(chunks)
-    print(
-        f"数据处理完成: FAQ {n_faq} 条, 文档 {len(docs)} 篇, 父块 {len(parent_map)} 个, "
-        f"子块 {added} 个, Milvus 集合 {Config.MILVUS_COLLECTION} 当前约 {store.count()} 条"
-    )
+        embedded = store.add_chunks(plan["upsert_chunks"])
+    elif plan["upsert_chunks"] or plan["delete_chunk_ids"]:
+        store = VectorStore()
+        if plan["delete_chunk_ids"]:
+            deleted = store.delete_ids(plan["delete_chunk_ids"])
+        if plan["upsert_chunks"]:
+            embedded = store.add_chunks(plan["upsert_chunks"])
+    if store is not None:
+        count = store.count()
+    else:
+        count = sum(len(chunks) for chunks in plan["doc_chunks"].values())
+
+    # 4. 更新入库状态 / 清单 / 报告
+    now = time.strftime("%Y-%m-%d %H:%M:%S")
+    save_json(Config.INGEST_STATE_FILE, snapshot_state(docs, plan, now))
+    save_json(Config.MANIFEST_FILE, build_manifest(docs, plan, now))
+    report = build_report(plan, len(docs), started, rebuild, False, embedded, deleted, count)
+    save_json(Config.INGEST_REPORT_FILE, report)
+
+    if not (plan["upsert_chunks"] or plan["delete_chunk_ids"]):
+        print(f"增量同步完成：无文档变更，跳过全部子块重算；知识库共 {count} 个子块（{report['elapsed_sec']}s）。")
+    else:
+        mode = "全量重建" if rebuild else "增量更新"
+        print(
+            f"{mode}完成：FAQ {n_faq} 条，文档 {len(docs)} 篇（无变化 {len(plan['unchanged'])}，修改 {len(plan['changed'])}，"
+            f"新增 {len(plan['new'])}，删除 {len(plan['removed'])}）；"
+            f"重算子块 {embedded} 个 / 当前共 {count} 个，删除旧子块 {deleted} 个（{report['elapsed_sec']}s）。"
+        )
+    return report
 
 
 def interactive_query():
@@ -90,16 +143,17 @@ def interactive_query():
 
 def cmd_run():
     parser = argparse.ArgumentParser(description="GameRAG 启动入口")
-    parser.add_argument("--data", action="store_true", help="离线数据处理（FAQ + 攻略入库）")
+    parser.add_argument("--data", action="store_true", help="离线数据处理（默认增量：只更新变化的文档/子块）")
     parser.add_argument("--faq", action="store_true", help="只初始化 FAQ")
-    parser.add_argument("--rebuild", action="store_true", help="清空并重建 Milvus 集合")
+    parser.add_argument("--rebuild", action="store_true", help="清空并重建 Milvus 集合（全量重算）")
+    parser.add_argument("--dry-run", action="store_true", help="只输出变更清单，不写入 MySQL/Redis/Milvus/状态")
     parser.add_argument("--dir", default=None, help="自定义攻略目录")
     parser.add_argument("--query", action="store_true", help="命令行交互问答")
     args = parser.parse_args()
     if args.faq:
         init_faq_only()
     elif args.data:
-        ingest(data_dir=args.dir, rebuild=args.rebuild)
+        ingest(data_dir=args.dir, rebuild=args.rebuild, dry_run=args.dry_run)
     else:
         interactive_query()
 

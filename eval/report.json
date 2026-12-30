@@ -74,6 +74,10 @@
     "unanswerable_refused": 18,
     "unanswerable_refusal_rate": 0.9,
     "answer_evidence_hit_rate": 0.8296,
+    "returned_source_doc_hit_rate": 0.9481,
+    "decision_consistent": 153,
+    "decision_total": 162,
+    "decision_consistency_rate": 0.9444,
     "avg_answer_latency": 15.56,
     "p95_answer_latency": 18.66
   }
